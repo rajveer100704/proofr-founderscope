@@ -251,8 +251,12 @@ Structure: personalised subject → opening that cites the startup's focus *usin
   configured origins (no wildcard) and the `Content-Type` and token headers; API responses are `no-store` with `nosniff` and frame denial.
 - **What this is not:** a user-account system. There is no login or recovery, and whoever holds a workspace token controls that
   workspace. It isolates anonymous workspaces from each other; it has not been penetration-tested.
-- **Deployment (prepared, see README):** `render.yaml` for the API, Vercel for the frontend. The free-tier disk is ephemeral, so the
-  database re-seeds automatically on start. Pointing `DATABASE_URL` at free Supabase Postgres makes workspaces persistent.
+- **Deployment (prepared, see README):** `render.yaml` for the API (free plan, `DEMO_ONLY=true`, 7-day workspace TTL), Vercel for the
+  frontend. **Persistence:** the founder dataset ships in the repository and is re-imported automatically whenever the database is empty,
+  so it survives every restart (verified by simulating a wiped disk: 39 / 91 / 220 / 38 re-seeded, no duplicates on a normal restart).
+  **Demo and user workspaces do not survive a restart on the free tier**, because Render's free disk is ephemeral and SQLite lives on it.
+  Persistent workspaces **require PostgreSQL** (e.g. a free Supabase project) set through `DATABASE_URL`. The code is Postgres-ready
+  (SQLAlchemy, `psycopg2-binary`, `postgres://` URL normalisation) but has not yet been run against a live Postgres server.
 
 ## 10. Cost and scalability
 
@@ -307,7 +311,8 @@ Postgres plus an always-on API would be the first real cost, at an order of magn
 - **CV parsing is heuristic.** It works well on standard single-column resumes but may mis-split multi-column layouts or scanned PDFs
   (scanned PDFs are rejected with a clear message). Every field is editable for this reason.
 - **No user accounts.** Workspaces are isolated by an unguessable per-workspace token, not by login. Clearing browser storage loses access to a workspace (it is then purged by the TTL). The in-memory rate limiter is per instance. For the public demo, `DEMO_ONLY=true` is recommended.
-- **Free-tier infrastructure** sleeps, and SQLite on an ephemeral disk resets user workspaces on restart (the seed data persists).
+- **Free-tier infrastructure** sleeps after inactivity. With SQLite on Render's ephemeral disk, every restart deletes all workspaces (the
+  seed data is re-imported automatically). Persistent workspaces need PostgreSQL via `DATABASE_URL`; this path is not yet tested live.
 
 ## 12. Beyond Mapped — roadmap (future work)
 

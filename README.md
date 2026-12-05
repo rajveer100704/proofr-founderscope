@@ -123,10 +123,14 @@ cd frontend && npm run build              # type-check + lint + production build
 
 ## Deployment (free tiers)
 1. **Backend on Render:** New → Blueprint → this repo (uses [`render.yaml`](render.yaml), free plan, `DEMO_ONLY=true`). After the
-   frontend deploys, set `CORS_ORIGINS` to the exact Vercel URL. The founder dataset is re-imported from the repo on every cold start,
-   so it always survives restarts; demo workspaces are temporary on the free tier's ephemeral disk. To keep workspaces, set
-   `DATABASE_URL` to a free Supabase Postgres connection string.
-2. **Frontend on Vercel:** import the repo, set **Root Directory = `frontend`**, add `NEXT_PUBLIC_API_URL=https://<your-render-service>.onrender.com`, deploy.
+   frontend deploys, set `CORS_ORIGINS` to the exact Vercel URL (no trailing slash).
+   - **Dataset persistence:** automatic. The founder dataset is in the repo and is re-imported whenever the database is empty, so it
+     survives every restart and redeploy.
+   - **Workspace persistence requires PostgreSQL.** On the free plan the SQLite file sits on an ephemeral disk, so demo workspaces are
+     wiped on every restart or spin-down (the browser then simply starts a new demo). To keep workspaces, set `DATABASE_URL` to a
+     PostgreSQL connection string, e.g. a free Supabase project. (Postgres support is implemented but not yet tested against a live server.)
+2. **Frontend on Vercel:** import the repo, set **Root Directory = `frontend`** (framework preset Next.js, default build command), add
+   `NEXT_PUBLIC_API_URL=https://<your-render-service>.onrender.com` *before* the first build (it is baked in at build time), deploy.
 3. Open the Vercel URL and click **Explore in demo mode**. The free Render service may take 30–60 s to wake up.
 
 ## Safety and privacy
