@@ -78,6 +78,10 @@ class ProfileOut(ProfileIn, ORM):
     updated_at: datetime
 
 
+class ProfileCreatedOut(ProfileOut):
+    workspace_token: str   # returned once at creation; the server stores only its hash
+
+
 # ------------------------------------------------------------------ data
 class SourceOut(ORM):
     id: int

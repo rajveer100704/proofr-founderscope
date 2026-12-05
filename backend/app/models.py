@@ -118,6 +118,7 @@ class Profile(Base):
     outreach_purpose: Mapped[str] = mapped_column(String(40), default="job")
     outreach_note: Mapped[str | None] = mapped_column(Text)
     is_demo: Mapped[bool] = mapped_column(default=False)
+    token_hash: Mapped[str | None] = mapped_column(String(64))   # sha256 of the workspace token; never the token itself
     created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=utcnow)
     updated_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=utcnow, onupdate=utcnow)
 

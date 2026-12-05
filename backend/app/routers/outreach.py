@@ -9,6 +9,7 @@ from pydantic import BaseModel
 from sqlalchemy import func, select
 from sqlalchemy.orm import Session, selectinload
 
+from ..auth import WorkspaceToken
 from ..db import get_db
 from ..matching import rank
 from ..models import Activity, EmailDraft, Founder, Outreach, SavedFounder, Startup
@@ -29,8 +30,8 @@ class SaveIn(BaseModel):
 
 # ------------------------------------------------------------------ saved founders
 @router.get("/saved", response_model=list[FounderCard])
-def list_saved(profile_id: int, db: Session = Depends(get_db)):
-    profile = get_profile(db, profile_id)
+def list_saved(profile_id: int, token: WorkspaceToken = None, db: Session = Depends(get_db)):
+    profile = get_profile(db, profile_id, token)
     rows = db.scalars(select(SavedFounder).where(SavedFounder.profile_id == profile_id)
                       .order_by(SavedFounder.created_at.desc())
                       .options(selectinload(SavedFounder.founder).selectinload(Founder.startup)
@@ -40,8 +41,8 @@ def list_saved(profile_id: int, db: Session = Depends(get_db)):
 
 
 @router.post("/saved", status_code=201)
-def save_founder(body: SaveIn, db: Session = Depends(get_db)):
-    get_profile(db, body.profile_id)
+def save_founder(body: SaveIn, token: WorkspaceToken = None, db: Session = Depends(get_db)):
+    get_profile(db, body.profile_id, token)
     f = get_founder(db, body.founder_id)
     exists = db.scalar(select(SavedFounder).where(SavedFounder.profile_id == body.profile_id,
                                                   SavedFounder.founder_id == f.id))
@@ -54,7 +55,8 @@ def save_founder(body: SaveIn, db: Session = Depends(get_db)):
 
 
 @router.delete("/saved/{profile_id}/{founder_id}")
-def unsave_founder(profile_id: int, founder_id: int, db: Session = Depends(get_db)):
+def unsave_founder(profile_id: int, founder_id: int, token: WorkspaceToken = None, db: Session = Depends(get_db)):
+    get_profile(db, profile_id, token)
     row = db.scalar(select(SavedFounder).where(SavedFounder.profile_id == profile_id,
                                                SavedFounder.founder_id == founder_id))
     if not row:
@@ -66,6 +68,17 @@ def unsave_founder(profile_id: int, founder_id: int, db: Session = Depends(get_d
 
 
 # ------------------------------------------------------------------ outreach tracker
+def _owned_outreach(db: Session, outreach_id: int, token: str | None) -> Outreach:
+    o = db.get(Outreach, outreach_id)
+    if o is not None:
+        try:
+            get_profile(db, o.profile_id, token)
+            return o
+        except HTTPException:
+            pass
+    raise HTTPException(404, "Outreach record not found")
+
+
 def _o(o: Outreach) -> dict:
     return {**{c: getattr(o, c) for c in ("id", "profile_id", "founder_id", "draft_id", "subject", "status",
                                           "next_follow_up", "notes", "last_activity", "created_at")},
@@ -74,8 +87,9 @@ def _o(o: Outreach) -> dict:
 
 
 @router.get("/outreach", response_model=list[OutreachOut])
-def list_outreach(profile_id: int, status: str | None = None, q: str | None = None, db: Session = Depends(get_db)):
-    get_profile(db, profile_id)
+def list_outreach(profile_id: int, status: str | None = None, q: str | None = None, token: WorkspaceToken = None,
+                  db: Session = Depends(get_db)):
+    get_profile(db, profile_id, token)
     stmt = (select(Outreach).join(Outreach.founder).join(Founder.startup)
             .where(Outreach.profile_id == profile_id).order_by(Outreach.last_activity.desc())
             .options(selectinload(Outreach.founder).selectinload(Founder.startup)))
@@ -90,8 +104,8 @@ def list_outreach(profile_id: int, status: str | None = None, q: str | None = No
 
 
 @router.post("/outreach", response_model=OutreachOut, status_code=201)
-def create_outreach(body: OutreachCreate, db: Session = Depends(get_db)):
-    get_profile(db, body.profile_id)
+def create_outreach(body: OutreachCreate, token: WorkspaceToken = None, db: Session = Depends(get_db)):
+    get_profile(db, body.profile_id, token)
     f = get_founder(db, body.founder_id)
     o = upsert_outreach(db, body.profile_id, f, body.status, only_if_earlier=False, notes=body.notes,
                         next_follow_up=body.next_follow_up)
@@ -102,10 +116,9 @@ def create_outreach(body: OutreachCreate, db: Session = Depends(get_db)):
 
 
 @router.patch("/outreach/{outreach_id}", response_model=OutreachOut)
-def update_outreach(outreach_id: int, body: OutreachUpdate, db: Session = Depends(get_db)):
-    o = db.get(Outreach, outreach_id)
-    if not o:
-        raise HTTPException(404, "Outreach record not found")
+def update_outreach(outreach_id: int, body: OutreachUpdate, token: WorkspaceToken = None,
+                    db: Session = Depends(get_db)):
+    o = _owned_outreach(db, outreach_id, token)
     if body.status and body.status != o.status:
         log(db, o.profile_id, "status",
             f"{o.founder.name}: {STATUS_LABELS.get(o.status, o.status)} → {STATUS_LABELS[body.status]}", o.founder_id)
@@ -124,23 +137,26 @@ def update_outreach(outreach_id: int, body: OutreachUpdate, db: Session = Depend
 
 
 @router.delete("/outreach/{outreach_id}", status_code=204)
-def delete_outreach(outreach_id: int, db: Session = Depends(get_db)):
-    o = db.get(Outreach, outreach_id)
-    if not o:
-        raise HTTPException(404, "Outreach record not found")
+def delete_outreach(outreach_id: int, token: WorkspaceToken = None, db: Session = Depends(get_db)):
+    o = _owned_outreach(db, outreach_id, token)
     db.delete(o)
     db.commit()
 
 
 # ------------------------------------------------------------------ dashboard
 @router.get("/activity", response_model=list[ActivityOut])
-def activity(profile_id: int, limit: int = 20, db: Session = Depends(get_db)):
+def activity(profile_id: int, limit: int = 20, token: WorkspaceToken = None, db: Session = Depends(get_db)):
+    get_profile(db, profile_id, token)
+    return _activity(db, profile_id, limit)
+
+
+def _activity(db: Session, profile_id: int, limit: int):
     return db.scalars(select(Activity).where(Activity.profile_id == profile_id)
                       .order_by(Activity.created_at.desc(), Activity.id.desc()).limit(min(limit, 100))).all()
 
 
 @router.get("/dashboard")
-def dashboard(profile_id: int | None = None, db: Session = Depends(get_db)):
+def dashboard(profile_id: int | None = None, token: WorkspaceToken = None, db: Session = Depends(get_db)):
     out = {
         "startups": db.scalar(select(func.count(Startup.id))) or 0,
         "founders": db.scalar(select(func.count(Founder.id))) or 0,
@@ -149,7 +165,7 @@ def dashboard(profile_id: int | None = None, db: Session = Depends(get_db)):
     }
     if not profile_id:
         return out
-    profile = get_profile(db, profile_id)
+    profile = get_profile(db, profile_id, token)
     out["saved"] = db.scalar(select(func.count(SavedFounder.id)).where(SavedFounder.profile_id == profile_id)) or 0
     out["drafts"] = db.scalar(select(func.count(EmailDraft.id)).where(EmailDraft.profile_id == profile_id)) or 0
     rows = db.scalars(select(Outreach).where(Outreach.profile_id == profile_id)).all()
@@ -158,7 +174,7 @@ def dashboard(profile_id: int | None = None, db: Session = Depends(get_db)):
     out["follow_ups_due"] = sum(1 for o in rows if o.next_follow_up and o.next_follow_up <= date.today()
                                 and o.status != "closed")
     out["recent_activity"] = [ActivityOut.model_validate(a).model_dump(mode="json")
-                              for a in activity(profile_id, 8, db)]
+                              for a in _activity(db, profile_id, 8)]
     founders = db.scalars(select(Founder).options(selectinload(Founder.startup).selectinload(Startup.contacts))).all()
     saved = saved_ids_for(db, profile_id)
     out["top_matches"] = [FounderCard.model_validate(founder_card(f, profile, saved, m)).model_dump(mode="json")

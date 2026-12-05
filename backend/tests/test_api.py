@@ -97,7 +97,9 @@ def test_test_send_policy(client, profile_id):
 
 
 def test_test_send_rejects_startup_domain_even_if_profile_uses_it(client):
-    pid = client.post("/api/profiles", json=dict(PROFILE, test_email="me@alpha.example.com")).json()["id"]
+    created = client.post("/api/profiles", json=dict(PROFILE, test_email="me@alpha.example.com")).json()
+    pid = created["id"]
+    client.headers["X-Workspace-Token"] = created["workspace_token"]
     fid = _founder_id(client)
     d = client.post("/api/drafts/generate", json={"profile_id": pid, "founder_id": fid}).json()
     assert client.post(f"/api/drafts/{d['id']}/test-send", json={"to_address": "me@alpha.example.com"}).status_code == 403
@@ -124,7 +126,8 @@ def test_demo_mode_creates_isolated_workspace(client):
     a = client.post("/api/demo").json()
     b = client.post("/api/demo").json()
     assert a["id"] != b["id"] and a["is_demo"]
-    assert len(client.get("/api/saved", params={"profile_id": a["id"]}).json()) == 3
+    assert len(client.get("/api/saved", params={"profile_id": a["id"]},
+                          headers={"X-Workspace-Token": a["workspace_token"]}).json()) == 3
 
 
 def test_database_stats_and_export(client):

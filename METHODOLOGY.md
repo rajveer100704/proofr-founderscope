@@ -59,7 +59,7 @@ Profile-driven discovery, a person page with background, per-person drafts and a
 | Source rows | **220** (129 startup-level + 91 founder citations), across **55** distinct domains |
 | Founders with a self-published email | **2** (2%) |
 | Startups with an official company inbox | **25** |
-| Contact addresses total | **38** (36 company inboxes, 2 founder-published) |
+| Contact addresses total | **38**: **36 company inboxes** (shared `hello@`/`contact@`-style addresses, never presented as a founder's email) and **2 founder-published** addresses |
 | Founders with LinkedIn URL *linked from an official page* | **16** |
 | Founders with a sourced professional background | **45** |
 
@@ -118,12 +118,13 @@ User-workspace tables: `profiles`, `saved_founders`, `email_drafts`, `outreach`,
 3. **Merge and curate** (`backend/scripts/build_dataset.py`). Duplicates are merged (Darwinbox was researched twice).
    Every manual decision is written in code with its reason, for example:
    - Whatfix co-founder Khadim Batti appears on the official page *In Memoriam*, so he is **excluded as an outreach target**.
-   - `ankit@signoz.io` is printed on the page, but its `mailto:` link points to a different address, so confidence is lowered to *medium* with a review note.
+   - `ankit@signoz.io` is printed on the page, but its `mailto:` link points to `pranay@signoz.io` (re-checked on 5 Dec 2026), so its status is downgraded to *Public source, unconfirmed* and its confidence to *medium*, with the review note shown in the UI.
    - 21 startup-level notes on conflicts: renamed companies (LambdaTest → TestMu AI, Hasura → PromptQL), dual HQs, disputed founder counts (DeepTek), ambiguous titles (Skyroot), subsidiaries (Setu/Pine Labs).
 4. **Validated import** (`app/importer.py`). A Pydantic schema enforces a source URL on every startup and founder, known sectors and stages,
    and `linkedin.com` hosts for LinkedIn fields. Duplicate detection checks website domain, normalised company name, founder within startup and email.
-5. **Independent audit.** A separate reviewer re-fetched a random sample of 14 founder claims and 12 email claims.
-   Result: **25 supported, 1 partial (the SigNoz address already flagged), 0 unsupported** (`data/AUDIT.md`).
+5. **Independent audit (sample, not the full dataset).** A separate reviewer re-fetched a random sample of **26 claims**: 14 founder claims and 12 email claims.
+   Result: **25 supported, 1 partial (the SigNoz address already flagged), 0 unsupported** (`data/AUDIT.md`). The audit covers that sample only.
+   Separately, an automated completeness check confirms that all 39 startups and all 91 founders carry a source URL and a verbatim evidence quote.
 
 ### Missing, outdated and conflicting records
 - **Missing** values are stored as `NULL` and shown in the UI as *Not publicly available*. Nothing is filled in to look complete.
@@ -134,7 +135,10 @@ User-workspace tables: `profiles`, `saved_founders`, `email_drafts`, `outreach`,
 
 **What we publish:** only addresses that appear on an official page, typed as either
 - `founder_public`: a founder's own address published by the company or the founder (2 in the dataset, both on SigNoz's About page), or
-- `company_general`: `hello@`, `contact@`, `sales@`, `support@` and similar from an official contact page (36).
+- `company_general`: `hello@`, `contact@`, `sales@`, `support@` and similar from an official contact page (36). These are shared
+  company inboxes. The UI labels them *Company inbox only* on cards and *Company general inbox: not this founder's personal email*
+  on founder pages, and never counts them as founder emails. Discover filters separately on *Founder-published email* (2 founders)
+  and *Company inbox only* (63 founders across 25 startups).
 
 **What we never do:** guess `firstname@domain` patterns, use paid enrichment APIs, run SMTP mailbox probes against real servers, or scrape
 login-protected platforms.
@@ -151,8 +155,10 @@ login-protected platforms.
 | Source URL + evidence quote present | Provenance |
 | Optional MX lookup (`mx_lookup`, dnspython) | Offline maintenance check only |
 
-Status: **verified_public_source** when published on the official site with a matching domain (37/38), and **sourced_unconfirmed**
-otherwise (1/38). Confidence levels are high, medium or low.
+Status describes the **address and its source**, not the person: **verified_public_source** (*Published on official source*) when it is
+published on the official site with a matching domain and no recorded conflict (36/38), and **sourced_unconfirmed** (*Public source,
+unconfirmed*) otherwise (2/38: `sales@madstreetden.com`, whose domain differs from the product site, and `ankit@signoz.io`, whose page
+link conflicts). Confidence levels are high, medium or low. No status means "this founder reads this inbox".
 
 **What the checks cannot guarantee:** that a mailbox exists, that a founder personally reads it, or that a message will be delivered.
 **An MX record only shows that the domain accepts mail; it says nothing about deliverability to a specific address.** Markup-only
@@ -232,10 +238,19 @@ Structure: personalised subject → opening that cites the startup's focus *usin
 ```
 
 - **Frontend:** App Router pages for Landing, Dashboard, Profile, Discover, Founder, Saved, Email Workspace, Outreach Tracker and
-  Database. A typed API client handles loading, error and empty states throughout. The active workspace id lives in `localStorage`.
-- **Backend:** 29 REST endpoints, Swagger at `/docs`. CV files are parsed in memory and never written to disk (5 MB limit,
-  type and magic-byte checks).
-- **Identity:** deliberately none for the MVP. Demo mode clones the fictional profile into a fresh, isolated workspace per click.
+  Database. A typed API client handles loading, error and empty states throughout. The workspace id and its secret token live in `localStorage`.
+- **Backend:** 30 REST endpoints, Swagger at `/docs`. CV files are parsed in memory and never written to disk (5 MB limit,
+  type and magic-byte checks, 15-page PDF limit, DOCX decompression-size guard).
+- **Workspace isolation (no accounts):** creating a profile or demo returns a random 256-bit **workspace token** once; the server stores
+  only its SHA-256 hash. Every endpoint that touches workspace data (profile, saved founders, drafts, test export, tracker, activity,
+  dashboard, personalised founder views) requires the token in `X-Workspace-Token` and checks that the profile, draft or outreach record
+  belongs to it. A wrong or missing token gets the same 404 as a non-existent id, so ids cannot be enumerated. 18 automated
+  cross-workspace attack cases cover this. Users can delete their workspace (all rows) from the profile page.
+- **Public-deployment controls:** `WORKSPACE_TTL_DAYS` purges inactive workspaces; per-IP hourly rate limits on workspace creation and CV
+  parsing; `DEMO_ONLY=true` disables custom profiles and CV upload entirely so a public server holds no personal data; CORS allows only
+  configured origins (no wildcard) and the `Content-Type` and token headers; API responses are `no-store` with `nosniff` and frame denial.
+- **What this is not:** a user-account system. There is no login or recovery, and whoever holds a workspace token controls that
+  workspace. It isolates anonymous workspaces from each other; it has not been penetration-tested.
 - **Deployment (prepared, see README):** `render.yaml` for the API, Vercel for the frontend. The free-tier disk is ephemeral, so the
   database re-seeds automatically on start. Pointing `DATABASE_URL` at free Supabase Postgres makes workspaces persistent.
 
@@ -291,7 +306,7 @@ Postgres plus an always-on API would be the first real cost, at an order of magn
 - **Drafts are templated.** They are honest but less fluent than an LLM. The trade-off was intentional: no paid API, no hallucination.
 - **CV parsing is heuristic.** It works well on standard single-column resumes but may mis-split multi-column layouts or scanned PDFs
   (scanned PDFs are rejected with a clear message). Every field is editable for this reason.
-- **No authentication.** Workspaces are isolated by id in `localStorage`, which is fine for a demo and not secure for real user data.
+- **No user accounts.** Workspaces are isolated by an unguessable per-workspace token, not by login. Clearing browser storage loses access to a workspace (it is then purged by the TTL). The in-memory rate limiter is per instance. For the public demo, `DEMO_ONLY=true` is recommended.
 - **Free-tier infrastructure** sleeps, and SQLite on an ephemeral disk resets user workspaces on restart (the seed data persists).
 
 ## 12. Beyond Mapped — roadmap (future work)
@@ -311,14 +326,16 @@ Postgres plus an always-on API would be the first real cost, at an order of magn
 ## 13. Testing and validation
 
 **Automated (all passing at submission time)**
-- **Backend: 36 pytest tests.** These cover the matching engine (weights, determinism, bounds, aliases, neutral unknown stage, custom weights),
+- **Backend: 64 pytest tests.** These cover the matching engine (weights, determinism, bounds, aliases, neutral unknown stage, custom weights),
   data pipeline (validation, duplicate startups, founders and emails, rejection of unsourced founders and fake LinkedIn hosts,
   contact status rules, registrable-domain logic, and a test that the **real shipped dataset imports with zero rejections**), API
   (profile CRUD and validation errors, search, filters and ranking order, founder detail provenance, save and unsave, draft
   generate, edit, persist and regenerate, test-send recipient policy, blocked founder send, outreach CRUD, dashboard counts, demo isolation,
-  empty database, CV upload success, 415, 422 and 413 errors) and email-generator honesty.
-- **Frontend: 11 Vitest + Testing Library tests.** These cover the API client (query building, error flattening, unreachable backend,
-  multipart upload) and components (match breakdown math, accessible score ring, founder card honesty, tag input, chip select).
+  empty database, CV upload success, 415, 422 and 413 errors), email-generator honesty, and **security** (token issued once and stored
+  hashed, 18 parametrised cross-workspace attacks on every workspace endpoint, identical 404s for foreign and missing ids, workspace
+  deletion, TTL purge, demo-only mode, rate limiting, CORS and security headers, PDF page limit, conflict-flagged contacts downgraded).
+- **Frontend: 14 Vitest + Testing Library tests.** These cover the API client (query building, error flattening, unreachable backend,
+  multipart upload, workspace-token header, email-type filter) and components (match breakdown math, accessible score ring, founder card honesty, company inbox never shown as a founder email, tag input, chip select).
 - **Production build:** `next build` passes type-checking and lint.
 
 **Manual end-to-end (Chrome, against the production build)**
@@ -327,6 +344,11 @@ provenance) → draft → regenerate → **send to founder: blocked** → export
 profile → export: `[TEST]` .eml generated and tracker moved to *Test prepared* → tracker status *Replied* and note persisted after reload →
 database page → leave workspace → upload a fictional CV → profile created → re-ranked results. The console showed no errors.
 Mobile layout was checked at 390 px, and an overflow bug found there was fixed.
+Re-run on 5 Dec 2026 after the security changes, on a freshly created database (39 / 91 / 220 / 38 seeded): demo → *Founder-published
+email* filter (2 SigNoz founders) → Ankit Nayan page shows *Public source, unconfirmed* with the review note → draft → blocked founder send
+(logged) → regenerate → export to a startup address refused (403) → `[TEST]` .eml to the profile address → tracker status persisted after
+reload → another workspace's data returned 404 from the browser → fictional CV upload created a new workspace → *Delete this workspace*
+removed it. No console errors.
 
 **Known gaps:** no automated browser E2E suite (the flows were run manually), and no load testing.
 

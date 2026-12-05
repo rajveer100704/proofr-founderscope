@@ -10,6 +10,8 @@ from sqlalchemy.orm import Session, selectinload
 
 from ..config import MATCH_WEIGHTS
 from ..contact_validation import STATUS_LABELS
+from .. import config
+from ..auth import WorkspaceToken
 from ..db import get_db
 from ..email_gen import PURPOSES
 from ..matching import profile_features, score_match
@@ -28,6 +30,7 @@ def meta(db: Session = Depends(get_db)):
         "sectors": SECTORS, "stages": STAGES, "locations": cities,
         "outreach_statuses": OUTREACH_STATUSES, "purposes": {k: v[0] for k, v in PURPOSES.items()},
         "match_weights": MATCH_WEIGHTS, "contact_status_labels": STATUS_LABELS,
+        "demo_only": config.DEMO_ONLY, "workspace_ttl_days": config.WORKSPACE_TTL_DAYS,
     }
 
 
@@ -57,7 +60,10 @@ def list_founders(
     location: str | None = None,
     stage: str | None = None,
     profile_id: int | None = None,
+    token: WorkspaceToken = None,
     saved_only: bool = False,
+    email: Literal["any", "founder", "company", "none"] | None = Query(
+        None, description="founder = founder-published address; company = company inbox only; any = either"),
     has_email: bool = False,
     sort: Literal["match", "name", "startup"] = "match",
     limit: int = Query(100, ge=1, le=500),
@@ -78,12 +84,19 @@ def list_founders(
     if location:
         loc = normalize_city(location)
         founders = [f for f in founders if normalize_city(f.startup.headquarters) == loc]
-    profile = get_profile(db, profile_id) if profile_id else None
+    profile = get_profile(db, profile_id, token) if profile_id else None
     saved = saved_ids_for(db, profile_id)
     if saved_only:
         founders = [f for f in founders if f.id in saved]
-    if has_email:
-        founders = [f for f in founders if f.startup.contacts]
+    if has_email and not email:
+        email = "any"
+    if email:
+        def kind(f):
+            if any(c.founder_id == f.id for c in f.startup.contacts):
+                return "founder"
+            return "company" if any(c.founder_id is None for c in f.startup.contacts) else "none"
+        want = {"any": {"founder", "company"}, "founder": {"founder"}, "company": {"company"}, "none": {"none"}}[email]
+        founders = [f for f in founders if kind(f) in want]
 
     pf = profile_features(profile) if profile else None
     rows = [(f, score_match(pf, f, f.startup) if pf else None) for f in founders]
@@ -98,9 +111,10 @@ def list_founders(
 
 
 @router.get("/founders/{founder_id}", response_model=FounderDetail)
-def founder_detail(founder_id: int, profile_id: int | None = None, db: Session = Depends(get_db)):
+def founder_detail(founder_id: int, profile_id: int | None = None, token: WorkspaceToken = None,
+                   db: Session = Depends(get_db)):
     f = get_founder(db, founder_id)
-    profile = get_profile(db, profile_id) if profile_id else None
+    profile = get_profile(db, profile_id, token) if profile_id else None
     card = founder_card(f, profile, saved_ids_for(db, profile_id))
     sources = db.scalars(select(Source).where(Source.startup_id == f.startup_id)
                          .where(or_(Source.founder_id == f.id, Source.founder_id.is_(None)))).all()

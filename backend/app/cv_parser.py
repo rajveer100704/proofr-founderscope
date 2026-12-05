@@ -7,9 +7,12 @@ from __future__ import annotations
 
 import io
 import re
+import zipfile
 
+from .config import MAX_PDF_PAGES
 from .vocabulary import CONCEPTS, extract_concepts
 
+MAX_DOCX_UNCOMPRESSED = 50 * 1024 * 1024
 PDF_MAGIC = b"%PDF"
 DOCX_MAGIC = b"PK\x03\x04"
 
@@ -58,6 +61,8 @@ def extract_text(filename: str, content: bytes) -> str:
             with fitz.open(stream=content, filetype="pdf") as doc:
                 if doc.is_encrypted:
                     raise CVParseError("The PDF is password protected.")
+                if doc.page_count > MAX_PDF_PAGES:
+                    raise CVParseError(f"The PDF has {doc.page_count} pages. Resumes up to {MAX_PDF_PAGES} pages are supported.")
                 text = "\n".join(page.get_text("text") for page in doc)
         except CVParseError:
             raise
@@ -71,8 +76,13 @@ def extract_text(filename: str, content: bytes) -> str:
         except ImportError as exc:
             raise CVParseError("DOCX support is not installed on the server; please upload a PDF.") from exc
         try:
+            with zipfile.ZipFile(io.BytesIO(content)) as z:
+                if sum(i.file_size for i in z.infolist()) > MAX_DOCX_UNCOMPRESSED:
+                    raise CVParseError("The Word document is too large once decompressed.")
             d = docx.Document(io.BytesIO(content))
             text = "\n".join(p.text for p in d.paragraphs)
+        except CVParseError:
+            raise
         except Exception as exc:
             raise CVParseError("The Word document could not be read.") from exc
     else:

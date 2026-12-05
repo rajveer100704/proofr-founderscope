@@ -78,6 +78,9 @@ def client(db_session):
         finally:
             db.close()
 
+    from app.auth import create_limiter, parse_limiter
+    create_limiter.hits.clear()
+    parse_limiter.hits.clear()
     app.dependency_overrides[get_db] = _get_db
     yield TestClient(app)
     app.dependency_overrides.clear()
@@ -87,4 +90,5 @@ def client(db_session):
 def profile_id(client):
     r = client.post("/api/profiles", json=PROFILE)
     assert r.status_code == 201, r.text
+    client.headers["X-Workspace-Token"] = r.json()["workspace_token"]   # act as this workspace's owner
     return r.json()["id"]

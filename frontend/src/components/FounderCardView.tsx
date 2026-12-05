@@ -74,7 +74,7 @@ export function FounderCardView({
         </a>
         <span className="inline-flex items-center gap-1 text-ink-3">
           <Mail className="size-3" aria-hidden />
-          {f.has_public_email ? "Founder email" : f.has_company_email ? "Company email" : "No public email"}
+          {f.has_public_email ? "Founder-published email" : f.has_company_email ? "Company inbox only" : "No public email"}
         </span>
       </div>
     </Card>

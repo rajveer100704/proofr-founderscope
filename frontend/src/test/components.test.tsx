@@ -69,6 +69,14 @@ describe("FounderCardView", () => {
     fireEvent.click(screen.getByRole("button", { name: "Save Test Founder" }));
     expect(onToggle).toHaveBeenCalledWith(founder);
   });
+
+  it("never presents a company inbox as a founder email", () => {
+    const { rerender } = render(<FounderCardView f={{ ...founder, has_company_email: true }} onToggleSave={() => {}} />);
+    expect(screen.getByText("Company inbox only")).toBeInTheDocument();
+    expect(screen.queryByText(/Founder-published/)).not.toBeInTheDocument();
+    rerender(<FounderCardView f={{ ...founder, has_public_email: true, has_company_email: true }} onToggleSave={() => {}} />);
+    expect(screen.getByText("Founder-published email")).toBeInTheDocument();
+  });
 });
 
 function TagHarness() {

@@ -229,9 +229,12 @@ def import_records(db: Session, records: list[dict], dry_run: bool = False) -> I
             if c.confidence_override and RANK.get(c.confidence_override, 9) < RANK[confidence]:
                 confidence = c.confidence_override
             checks = dict(v["checks"], review_note=c.review_note) if c.review_note else v["checks"]
+            status = v["status"]
+            if c.review_note and status == "verified_public_source":
+                status = "sourced_unconfirmed"   # a recorded conflict means the address is not cleanly confirmed
             startup.contacts.append(FounderContact(
                 founder=founder, email=v["email"], contact_type=c.contact_type, source_url=str(c.source_url),
-                evidence=c.evidence, verification_status=v["status"], confidence=confidence,
+                evidence=c.evidence, verification_status=status, confidence=confidence,
                 checks=checks, last_verified=TODAY,
             ))
             rep.contacts_added += 1

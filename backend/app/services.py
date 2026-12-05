@@ -13,11 +13,10 @@ from .matching import score_match
 from .models import Activity, Founder, Outreach, Profile, SavedFounder, Startup
 
 
-def get_profile(db: Session, profile_id: int) -> Profile:
-    p = db.get(Profile, profile_id)
-    if not p:
-        raise HTTPException(404, f"Profile {profile_id} not found")
-    return p
+def get_profile(db: Session, profile_id: int | None, token: str | None) -> Profile:
+    """Load a workspace profile, enforcing that the caller holds its token (see auth.py)."""
+    from .auth import authorize
+    return authorize(db, profile_id, token)
 
 
 def get_founder(db: Session, founder_id: int) -> Founder:

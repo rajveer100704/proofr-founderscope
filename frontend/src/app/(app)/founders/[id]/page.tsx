@@ -49,6 +49,9 @@ function ContactRow({ c, labels }: { c: Contact; labels: Record<string, string> 
         <Badge tone={c.confidence === "high" ? "good" : c.confidence === "medium" ? "warn" : "bad"}>confidence: {c.confidence}</Badge>
       </div>
       <div className="mt-2 grid gap-1 text-xs text-ink-3">
+        {c.contact_type === "company_general" && (
+          <div>Shared company address published by the startup. It is not this founder&apos;s personal email.</div>
+        )}
         {c.evidence && <div>Evidence: “{c.evidence}”</div>}
         <div>
           Checks: syntax {c.checks.syntax_valid ? "✓" : "✗"} · domain matches website {c.checks.domain_matches_website ? "✓" : "✗"} · on official site{" "}

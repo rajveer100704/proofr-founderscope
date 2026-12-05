@@ -24,6 +24,7 @@ export type ProfileInput = {
   outreach_note: string | null;
 };
 export type Profile = ProfileInput & { id: number; is_demo: boolean; created_at: string; updated_at: string };
+export type CreatedProfile = Profile & { workspace_token: string };
 export type ParsedCV = Partial<ProfileInput> & {
   meta: { characters: number; sections_found: string[]; detected_skill_concepts: string[]; note: string };
 };
@@ -147,6 +148,8 @@ export type Dashboard = {
   top_matches: FounderCard[];
 };
 export type Meta = {
+  demo_only?: boolean;
+  workspace_ttl_days?: number;
   sectors: string[];
   stages: string[];
   locations: string[];
@@ -189,13 +192,19 @@ function errorMessage(status: number, body: unknown): string {
   return `Request failed (${status})`;
 }
 
+/** Capability token for the current workspace. Sent on every request; the API only stores its hash. */
+let workspaceToken: string | null = null;
+export function setWorkspaceToken(token: string | null) {
+  workspaceToken = token;
+}
+
 async function request<T>(path: string, init?: RequestInit): Promise<T> {
   let res: Response;
+  const headers: Record<string, string> = { ...(init?.headers as Record<string, string> | undefined) };
+  if (!(init?.body instanceof FormData)) headers["Content-Type"] = "application/json";
+  if (workspaceToken) headers["X-Workspace-Token"] = workspaceToken;
   try {
-    res = await fetch(`${API_URL}${path}`, {
-      ...init,
-      headers: init?.body instanceof FormData ? init?.headers : { "Content-Type": "application/json", ...init?.headers },
-    });
+    res = await fetch(`${API_URL}${path}`, { ...init, headers });
   } catch {
     throw new ApiError(0, `Cannot reach the FounderScope API at ${API_URL}. Is the backend running?`);
   }
@@ -222,9 +231,10 @@ export const api = {
   startups: () => request<Startup[]>("/api/startups"),
   dashboard: (profileId?: number | null) => request<Dashboard>(`/api/dashboard${qs({ profile_id: profileId })}`),
 
-  startDemo: () => request<Profile>("/api/demo", { method: "POST" }),
+  startDemo: () => request<CreatedProfile>("/api/demo", { method: "POST" }),
   getProfile: (id: number) => request<Profile>(`/api/profiles/${id}`),
-  createProfile: (p: ProfileInput) => request<Profile>("/api/profiles", { method: "POST", body: json(p) }),
+  createProfile: (p: ProfileInput) => request<CreatedProfile>("/api/profiles", { method: "POST", body: json(p) }),
+  deleteProfile: (id: number) => request<void>(`/api/profiles/${id}`, { method: "DELETE" }),
   updateProfile: (id: number, p: ProfileInput) => request<Profile>(`/api/profiles/${id}`, { method: "PUT", body: json(p) }),
   parseCv: (file: File) => {
     const fd = new FormData();

@@ -1,5 +1,5 @@
 import { describe, expect, it, vi } from "vitest";
-import { api, ApiError, qs } from "@/lib/api";
+import { api, ApiError, qs, setWorkspaceToken } from "@/lib/api";
 
 function mockFetch(status: number, body: unknown) {
   return vi.spyOn(globalThis, "fetch").mockResolvedValue(
@@ -41,6 +41,22 @@ describe("api client", () => {
     await api.parseCv(new File(["%PDF"], "cv.pdf", { type: "application/pdf" }));
     const init = f.mock.calls[0][1] as RequestInit;
     expect(init.body).toBeInstanceOf(FormData);
-    expect(init.headers).toBeUndefined();
+    expect((init.headers as Record<string, string>)["Content-Type"]).toBeUndefined(); // browser sets the multipart boundary
+  });
+
+  it("sends the workspace token header only when a workspace is active", async () => {
+    const f = mockFetch(200, {});
+    setWorkspaceToken("secret-token");
+    await api.getProfile(7);
+    expect((f.mock.calls[0][1]?.headers as Record<string, string>)["X-Workspace-Token"]).toBe("secret-token");
+    setWorkspaceToken(null);
+    await api.meta();
+    expect((f.mock.calls[1][1]?.headers as Record<string, string>)["X-Workspace-Token"]).toBeUndefined();
+  });
+
+  it("passes the founder vs company email filter through", async () => {
+    const f = mockFetch(200, { total: 0, items: [] });
+    await api.founders({ email: "founder" });
+    expect(String(f.mock.calls[0][0])).toMatch(/\/api\/founders\?email=founder$/);
   });
 });

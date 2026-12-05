@@ -18,8 +18,12 @@ function toInput(p: Partial<ProfileInput>): ProfileInput {
 
 export default function ProfilePage() {
   const router = useRouter();
-  const { profile, setProfile, loading: wsLoading, startDemo } = useWorkspace();
+  const { profile, setProfile, loading: wsLoading, startDemo, deleteWorkspace } = useWorkspace();
+  const [deleting, setDeleting] = useState(false);
+  const [confirmDelete, setConfirmDelete] = useState(false);
   const meta = useAsync(() => api.meta(), []);
+  const demoOnly = !!meta.data?.demo_only;
+  const ttl = meta.data?.workspace_ttl_days ?? 0;
   const [form, setForm] = useState<ProfileInput>(emptyProfile());
   const [parsed, setParsed] = useState<ParsedCV["meta"] | null>(null);
   const [uploading, setUploading] = useState(false);
@@ -85,6 +89,24 @@ export default function ProfilePage() {
   const stages = (meta.data?.stages ?? []).filter((s) => s !== "Unknown");
   const locations = [...(meta.data?.locations ?? []), "Remote"];
 
+  if (demoOnly && !profile) {
+    return (
+      <>
+        <PageHeader title="Create your profile" subtitle="Custom profiles are disabled on this public deployment." />
+        <div className="rounded-lg border border-line bg-surface px-4 py-4 text-sm text-ink-2" role="status">
+          <p>
+            This deployment runs in <strong>demo-only mode</strong>: custom profiles and CV upload are turned off so that no
+            personal data is stored on the public server. Explore with the fictional demo profile, or run FounderScope
+            locally (see the README) to use your own CV.
+          </p>
+          <Button type="button" className="mt-3" onClick={async () => { await startDemo(); router.push("/dashboard"); }}>
+            <Sparkles className="size-4" /> Explore in demo mode
+          </Button>
+        </div>
+      </>
+    );
+  }
+
   return (
     <form onSubmit={save} className="space-y-5" noValidate>
       <PageHeader
@@ -105,6 +127,14 @@ export default function ProfilePage() {
         </div>
       )}
 
+      {demoOnly && !profile?.is_demo && (
+        <div className="rounded-lg border border-line bg-surface px-4 py-3 text-sm text-ink-2" role="status">
+          This public deployment runs in <strong>demo-only mode</strong>: custom profiles and CV upload are disabled so no
+          personal data is stored here. Use the demo profile, or run FounderScope locally to try it with your own CV.
+        </div>
+      )}
+
+      {!demoOnly && (
       <Section title="Upload CV" hint="PDF or DOCX, up to 5 MB. Parsed locally on the server with PyMuPDF; the file itself is never stored.">
         <div
           onDragOver={(e) => { e.preventDefault(); setDragOver(true); }}
@@ -130,6 +160,7 @@ export default function ProfilePage() {
           </div>
         )}
       </Section>
+      )}
 
       <Section title="Basics">
         <div className="grid gap-4 sm:grid-cols-2">
@@ -259,6 +290,42 @@ export default function ProfilePage() {
         {savedAt && !saveErr && <span className="text-sm text-good" role="status">Saved.</span>}
         {saveErr && <div className="flex-1"><ErrorBox message={saveErr} /></div>}
       </div>
+
+      {profile && (
+        <Section
+          title="Your data"
+          hint={`This workspace is private to this browser: the API only accepts requests that carry its secret key, which is stored here and nowhere else.${ttl > 0 ? ` Workspaces inactive for ${ttl} days are deleted automatically.` : ""}`}
+        >
+          {confirmDelete ? (
+            <div className="flex flex-wrap items-center gap-2 text-sm">
+              <span className="text-ink-2">Delete this profile, saved founders, drafts and tracker permanently?</span>
+              <Button
+                type="button"
+                variant="danger"
+                size="sm"
+                loading={deleting}
+                onClick={async () => {
+                  setDeleting(true);
+                  try {
+                    await deleteWorkspace();
+                    router.push("/");
+                  } catch (err) {
+                    setSaveErr(err instanceof Error ? err.message : String(err));
+                    setDeleting(false);
+                  }
+                }}
+              >
+                Yes, delete everything
+              </Button>
+              <Button type="button" variant="ghost" size="sm" onClick={() => setConfirmDelete(false)}>Cancel</Button>
+            </div>
+          ) : (
+            <Button type="button" variant="secondary" size="sm" onClick={() => setConfirmDelete(true)}>
+              <Trash2 className="size-4" /> Delete this workspace
+            </Button>
+          )}
+        </Section>
+      )}
     </form>
   );
 }

@@ -7,6 +7,7 @@ from fastapi import APIRouter, Depends, HTTPException
 from sqlalchemy import select
 from sqlalchemy.orm import Session, selectinload
 
+from ..auth import WorkspaceToken
 from ..contact_validation import domain_of, same_org
 from ..db import get_db
 from ..email_gen import build_eml, generate_email
@@ -26,16 +27,21 @@ def _out(d: EmailDraft) -> dict:
             "founder": d.founder, "startup_name": d.founder.startup.name if d.founder else None}
 
 
-def _get(db: Session, draft_id: int) -> EmailDraft:
+def _get(db: Session, draft_id: int, token: str | None) -> EmailDraft:
+    """Load a draft only if the caller's workspace token owns it (404 otherwise, same as a missing id)."""
     d = db.get(EmailDraft, draft_id)
     if not d:
         raise HTTPException(404, "Draft not found")
+    try:
+        get_profile(db, d.profile_id, token)
+    except HTTPException:
+        raise HTTPException(404, "Draft not found") from None
     return d
 
 
 @router.post("/generate", response_model=DraftOut)
-def generate(body: DraftGenerateIn, db: Session = Depends(get_db)):
-    profile = get_profile(db, body.profile_id)
+def generate(body: DraftGenerateIn, token: WorkspaceToken = None, db: Session = Depends(get_db)):
+    profile = get_profile(db, body.profile_id, token)
     founder = get_founder(db, body.founder_id)
     existing = db.scalar(select(EmailDraft).where(EmailDraft.profile_id == profile.id,
                                                   EmailDraft.founder_id == founder.id))
@@ -62,21 +68,21 @@ def generate(body: DraftGenerateIn, db: Session = Depends(get_db)):
 
 
 @router.get("", response_model=list[DraftOut])
-def list_drafts(profile_id: int, db: Session = Depends(get_db)):
-    get_profile(db, profile_id)
+def list_drafts(profile_id: int, token: WorkspaceToken = None, db: Session = Depends(get_db)):
+    get_profile(db, profile_id, token)
     rows = db.scalars(select(EmailDraft).where(EmailDraft.profile_id == profile_id)
                       .order_by(EmailDraft.updated_at.desc())).all()
     return [_out(d) for d in rows]
 
 
 @router.get("/{draft_id}", response_model=DraftOut)
-def read_draft(draft_id: int, db: Session = Depends(get_db)):
-    return _out(_get(db, draft_id))
+def read_draft(draft_id: int, token: WorkspaceToken = None, db: Session = Depends(get_db)):
+    return _out(_get(db, draft_id, token))
 
 
 @router.put("/{draft_id}", response_model=DraftOut)
-def update_draft(draft_id: int, body: DraftUpdateIn, db: Session = Depends(get_db)):
-    d = _get(db, draft_id)
+def update_draft(draft_id: int, body: DraftUpdateIn, token: WorkspaceToken = None, db: Session = Depends(get_db)):
+    d = _get(db, draft_id, token)
     d.subject, d.body, d.edited = body.subject.strip(), body.body, True
     upsert_outreach(db, d.profile_id, d.founder, None, subject=d.subject)
     log(db, d.profile_id, "draft", f"Edited draft for {d.founder.name}", d.founder_id)
@@ -86,8 +92,8 @@ def update_draft(draft_id: int, body: DraftUpdateIn, db: Session = Depends(get_d
 
 
 @router.delete("/{draft_id}", status_code=204)
-def delete_draft(draft_id: int, db: Session = Depends(get_db)):
-    d = _get(db, draft_id)
+def delete_draft(draft_id: int, token: WorkspaceToken = None, db: Session = Depends(get_db)):
+    d = _get(db, draft_id, token)
     db.delete(d)
     db.commit()
 
@@ -107,10 +113,10 @@ def _assert_safe_recipient(db: Session, profile_test_email: str | None, to_addr:
 
 
 @router.post("/{draft_id}/test-send", response_model=TestSendOut)
-def test_send(draft_id: int, body: TestSendIn, db: Session = Depends(get_db)):
+def test_send(draft_id: int, body: TestSendIn, token: WorkspaceToken = None, db: Session = Depends(get_db)):
     """Prepare a TEST message to the user's own address: returns an .eml file and a mailto: link. Nothing is sent."""
-    d = _get(db, draft_id)
-    profile = get_profile(db, d.profile_id)
+    d = _get(db, draft_id, token)
+    profile = get_profile(db, d.profile_id, token)
     _assert_safe_recipient(db, profile.test_email, str(body.to_address))
     to = str(body.to_address).lower()
     eml = build_eml(to, to, d.subject, d.body)
@@ -124,9 +130,9 @@ def test_send(draft_id: int, body: TestSendIn, db: Session = Depends(get_db)):
 
 
 @router.post("/{draft_id}/send", status_code=403)
-def send_to_founder(draft_id: int, db: Session = Depends(get_db)):
+def send_to_founder(draft_id: int, token: WorkspaceToken = None, db: Session = Depends(get_db)):
     """Always refused: real founder outreach is disabled by policy."""
-    d = _get(db, draft_id)
+    d = _get(db, draft_id, token)
     log(db, d.profile_id, "blocked", f"Blocked attempt to send to {d.founder.name} (test-only policy)", d.founder_id)
     db.commit()
     raise HTTPException(403, SEND_POLICY)

@@ -2,7 +2,7 @@ from __future__ import annotations
 
 from collections.abc import Iterator
 
-from sqlalchemy import create_engine, event
+from sqlalchemy import create_engine, event, inspect, text
 from sqlalchemy.orm import DeclarativeBase, Session, sessionmaker
 
 from .config import DATABASE_URL
@@ -41,3 +41,12 @@ def get_db() -> Iterator[Session]:
 def init_db(bind=None) -> None:
     from . import models  # noqa: F401  (register tables)
     Base.metadata.create_all(bind=bind or engine)
+    _migrate(bind or engine)
+
+
+def _migrate(bind) -> None:
+    """Additive, idempotent column migrations for databases created by earlier versions."""
+    cols = {c["name"] for c in inspect(bind).get_columns("profiles")}
+    if "token_hash" not in cols:
+        with bind.begin() as conn:
+            conn.execute(text("ALTER TABLE profiles ADD COLUMN token_hash VARCHAR(64)"))

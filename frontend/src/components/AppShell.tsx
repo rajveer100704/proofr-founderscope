@@ -84,7 +84,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
             }}
             className="mt-2 inline-flex items-center gap-1 text-ink-3 hover:text-ink cursor-pointer"
           >
-            <LogOut className="size-3" aria-hidden /> Leave workspace
+            <LogOut className="size-3" aria-hidden /> Leave workspace (this browser forgets it)
           </button>
         </>
       ) : (

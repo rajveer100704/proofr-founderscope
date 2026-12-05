@@ -17,7 +17,7 @@ export default function DiscoverPage() {
   const [sector, setSector] = useState("");
   const [location, setLocation] = useState("");
   const [stage, setStage] = useState("");
-  const [hasEmail, setHasEmail] = useState(false);
+  const [email, setEmail] = useState<"" | "any" | "founder" | "company">("");
   const [sort, setSort] = useState<"match" | "name" | "startup">("match");
 
   useEffect(() => {
@@ -26,8 +26,8 @@ export default function DiscoverPage() {
   }, [q]);
 
   const list = useAsync(
-    () => api.founders({ q: debounced, sector, location, stage, has_email: hasEmail, profile_id: profileId, sort: profileId ? sort : sort === "match" ? "name" : sort }),
-    [debounced, sector, location, stage, hasEmail, sort, profileId],
+    () => api.founders({ q: debounced, sector, location, stage, email: email || undefined, profile_id: profileId, sort: profileId ? sort : sort === "match" ? "name" : sort }),
+    [debounced, sector, location, stage, email, sort, profileId],
     !wsLoading,
   );
   const { toggle, pending } = useSaveToggle((f: FounderCard) =>
@@ -35,7 +35,7 @@ export default function DiscoverPage() {
   );
 
   const select = "input !w-auto !py-1.5 pr-8";
-  const filtersActive = q || sector || location || stage || hasEmail;
+  const filtersActive = q || sector || location || stage || email;
 
   return (
     <>
@@ -70,10 +70,12 @@ export default function DiscoverPage() {
           <option value="name">Sort: founder name</option>
           <option value="startup">Sort: startup</option>
         </select>
-        <label className="inline-flex items-center gap-1.5 text-sm text-ink-2">
-          <input type="checkbox" checked={hasEmail} onChange={(e) => setHasEmail(e.target.checked)} className="accent-[var(--color-accent)]" />
-          Has public email
-        </label>
+        <select aria-label="Email availability" className={select} value={email} onChange={(e) => setEmail(e.target.value as typeof email)}>
+          <option value="">Any email status</option>
+          <option value="any">Has a published address</option>
+          <option value="founder">Founder-published email</option>
+          <option value="company">Company inbox only</option>
+        </select>
       </div>
 
       {list.error && <ErrorBox message={list.error} onRetry={list.reload} />}
@@ -83,7 +85,7 @@ export default function DiscoverPage() {
           <div className="mb-3 text-xs text-ink-3" aria-live="polite">
             {list.data.total} founder{list.data.total === 1 ? "" : "s"}
             {filtersActive && (
-              <button className="ml-2 text-accent hover:underline cursor-pointer" onClick={() => { setQ(""); setSector(""); setLocation(""); setStage(""); setHasEmail(false); }}>
+              <button className="ml-2 text-accent hover:underline cursor-pointer" onClick={() => { setQ(""); setSector(""); setLocation(""); setStage(""); setEmail(""); }}>
                 Clear filters
               </button>
             )}
