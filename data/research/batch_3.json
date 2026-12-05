@@ -1,0 +1,791 @@
+[
+  {
+    "name": "Razorpay",
+    "website": "https://razorpay.com",
+    "description": "Full-stack financial solutions company for businesses, offering payment acceptance and disbursement APIs, current accounts and working capital loans.",
+    "sector": "Fintech Infrastructure",
+    "stage": "Unknown",
+    "headquarters": "Bengaluru",
+    "profile_url": "https://www.ycombinator.com/companies/razorpay",
+    "source_url": "https://www.ycombinator.com/companies/razorpay",
+    "founders": [
+      {
+        "name": "Harshil Mathur",
+        "designation": "Founder/CEO",
+        "background": "Alumnus of IIT Roorkee, where he met co-founder Shashank Kumar.",
+        "linkedin_url": null,
+        "other_links": [],
+        "source_url": "https://www.ycombinator.com/companies/razorpay",
+        "evidence": "Harshil Mathur, Founder/CEO. I met Shashank during our time at IIT Roorkee, and our collaboration began there."
+      },
+      {
+        "name": "Shashank Kumar",
+        "designation": "MD & Co-Founder",
+        "background": "Alumnus of IIT Roorkee (per founder bio on YC page).",
+        "linkedin_url": null,
+        "other_links": [],
+        "source_url": "https://www.ycombinator.com/companies/razorpay",
+        "evidence": "MD & Co-Founder"
+      }
+    ],
+    "contacts": [],
+    "sources": [
+      {
+        "url": "https://www.ycombinator.com/companies/razorpay",
+        "source_name": "Y Combinator company page",
+        "supports": "name, description, HQ (Bengaluru), founders, batch W15",
+        "evidence": "India's only full-stack financial solutions company for businesses.",
+        "date_checked": "2026-12-05"
+      },
+      {
+        "url": "https://razorpay.com/about/",
+        "source_name": "Razorpay About page",
+        "supports": "description, HQ address in Bengaluru, founders as IIT Roorkee alumni",
+        "evidence": "Founded by IIT Roorkee alumni, Razorpay aims to revolutionize money management for online businesses.",
+        "date_checked": "2026-12-05"
+      }
+    ]
+  },
+  {
+    "name": "Setu",
+    "website": "https://setu.co",
+    "description": "Builds payments, verification and credit APIs aimed at rebuilding and future-proofing India's fintech architecture; a Pine Labs subsidiary since 2022.",
+    "sector": "Fintech Infrastructure",
+    "stage": "Unknown",
+    "headquarters": "Bengaluru",
+    "profile_url": null,
+    "source_url": "https://setu.co/about",
+    "founders": [
+      {
+        "name": "Sahil Kini",
+        "designation": "Co-founder and CEO",
+        "background": null,
+        "linkedin_url": null,
+        "other_links": [],
+        "source_url": "https://setu.co/blog/setu-is-now-a-part-of-pine-labs",
+        "evidence": "Co-founder and CEO at Setu"
+      },
+      {
+        "name": "Nikhil Kumar",
+        "designation": "Co-founder",
+        "background": "Alumnus of Visvesvaraya Technological University; previously co-founded customer feedback platform Voyce, acquired by Exotel in 2015. Reported to have stepped down from day-to-day operations.",
+        "linkedin_url": null,
+        "other_links": [],
+        "source_url": "https://setu.co/blog/setu-is-now-a-part-of-pine-labs",
+        "evidence": "Co-founder at Setu"
+      }
+    ],
+    "contacts": [],
+    "sources": [
+      {
+        "url": "https://setu.co/about",
+        "source_name": "Setu About page",
+        "supports": "name, description",
+        "evidence": "We are rebuilding and future-proofing India's fintech architecture.",
+        "date_checked": "2026-12-05"
+      },
+      {
+        "url": "https://setu.co/blog/setu-is-now-a-part-of-pine-labs",
+        "source_name": "Setu blog: Setu is now a part of Pine Labs",
+        "supports": "founders, Pine Labs acquisition",
+        "evidence": "we signed a partnership with Pine Labs to become a fully owned subsidiary.",
+        "date_checked": "2026-12-05"
+      },
+      {
+        "url": "https://inc42.com/buzz/pine-labs-owned-setus-cofounder-nikhil-kumar-steps-down/",
+        "source_name": "Inc42",
+        "supports": "HQ (Bengaluru), founding year 2018, Nikhil Kumar background",
+        "evidence": "The Bengaluru-based startup",
+        "date_checked": "2026-12-05"
+      }
+    ]
+  },
+  {
+    "name": "Juspay",
+    "website": "https://juspay.io",
+    "description": "Payments technology company that engineers payment orchestration and global payment coverage for large enterprises.",
+    "sector": "Fintech Infrastructure",
+    "stage": "Series C+",
+    "headquarters": "Bengaluru",
+    "profile_url": null,
+    "source_url": "https://juspay.io/about",
+    "founders": [
+      {
+        "name": "Vimal Kumar",
+        "designation": "Co-founder & CEO",
+        "background": "Per Juspay, he saw UPI when it was still a concept and committed to helping build the system.",
+        "linkedin_url": null,
+        "other_links": [],
+        "source_url": "https://juspay.io/about.md",
+        "evidence": "The company was co-founded by Vimal Kumar (CEO) and Sheetal Lalwani (COO), and is headquartered in Bengaluru, India."
+      },
+      {
+        "name": "Sheetal Lalwani",
+        "designation": "Co-founder & COO",
+        "background": null,
+        "linkedin_url": null,
+        "other_links": [],
+        "source_url": "https://juspay.io/about.md",
+        "evidence": "Sheetal Lalwani, Co-founder & COO, Juspay"
+      }
+    ],
+    "contacts": [],
+    "sources": [
+      {
+        "url": "https://juspay.io/about",
+        "source_name": "Juspay About page",
+        "supports": "description, HQ",
+        "evidence": "Headquartered in Bangalore",
+        "date_checked": "2026-12-05"
+      },
+      {
+        "url": "https://juspay.io/about.md",
+        "source_name": "Juspay About page (markdown)",
+        "supports": "founders, HQ, stage (Series D follow-on, Jan 2026)",
+        "evidence": "$50 million Series D follow-on round led by WestBridge Capital, valuing Juspay at $1.2 billion.",
+        "date_checked": "2026-12-05"
+      }
+    ]
+  },
+  {
+    "name": "Cashfree Payments",
+    "website": "https://www.cashfree.com",
+    "description": "Digital payments provider for Indian businesses offering payment gateway, payouts, UPI, virtual accounts and bank account verification.",
+    "sector": "Fintech Infrastructure",
+    "stage": "Unknown",
+    "headquarters": "Bengaluru",
+    "profile_url": "https://www.ycombinator.com/companies/cashfree",
+    "source_url": "https://www.cashfree.com/about-us/",
+    "founders": [
+      {
+        "name": "Akash Sinha",
+        "designation": "CEO/Co-Founder",
+        "background": null,
+        "linkedin_url": null,
+        "other_links": [],
+        "source_url": "https://www.cashfree.com/about-us/",
+        "evidence": "Akash Sinha: CEO/Co-Founder"
+      },
+      {
+        "name": "Reeju Datta",
+        "designation": "Co-Founder",
+        "background": null,
+        "linkedin_url": null,
+        "other_links": [],
+        "source_url": "https://www.cashfree.com/about-us/",
+        "evidence": "Reeju Datta: Co-Founder"
+      }
+    ],
+    "contacts": [],
+    "sources": [
+      {
+        "url": "https://www.cashfree.com/about-us/",
+        "source_name": "Cashfree About page",
+        "supports": "name, description, founders",
+        "evidence": "Cashfree Payments is a leader in India's payments landscape",
+        "date_checked": "2026-12-05"
+      },
+      {
+        "url": "https://www.ycombinator.com/companies/cashfree",
+        "source_name": "Y Combinator company page",
+        "supports": "HQ (Bengaluru), founders, batch S17",
+        "evidence": "Next-gen digital payments provider for India.",
+        "date_checked": "2026-12-05"
+      }
+    ]
+  },
+  {
+    "name": "M2P Fintech",
+    "website": "https://m2pfintech.com",
+    "description": "Fintech infrastructure company founded in 2014 that acts as a technology layer between banks, fintechs and financial institutions, helping businesses embed financial services.",
+    "sector": "Fintech Infrastructure",
+    "stage": "Unknown",
+    "headquarters": "Chennai",
+    "profile_url": null,
+    "source_url": "https://m2pfintech.com/about-us/",
+    "founders": [
+      {
+        "name": "Madhusudanan R",
+        "designation": "Co-Founder",
+        "background": null,
+        "linkedin_url": null,
+        "other_links": [],
+        "source_url": "https://m2pfintech.com/about-us/",
+        "evidence": "Madhusudanan R, Co-Founder"
+      },
+      {
+        "name": "Muthukumar A",
+        "designation": "Co-Founder",
+        "background": null,
+        "linkedin_url": null,
+        "other_links": [],
+        "source_url": "https://m2pfintech.com/about-us/",
+        "evidence": "Muthukumar A, Co-Founder"
+      },
+      {
+        "name": "Prabhu R",
+        "designation": "Co-Founder",
+        "background": "Heads Ops and InfoSec at M2P (per company page).",
+        "linkedin_url": null,
+        "other_links": [],
+        "source_url": "https://m2pfintech.com/about-us/",
+        "evidence": "A deep space tech enthusiast, Prabhu heads Ops and InfoSec."
+      }
+    ],
+    "contacts": [
+      {
+        "founder_name": null,
+        "email": "help@m2pfintech.com",
+        "contact_type": "company_general",
+        "source_url": "https://m2pfintech.com/contact-us/",
+        "evidence": "Please reach out to help@m2pfintech.com to subscribe to our newsletter."
+      }
+    ],
+    "sources": [
+      {
+        "url": "https://m2pfintech.com/about-us/",
+        "source_name": "M2P About page",
+        "supports": "description, founders",
+        "evidence": "Founded in 2014 by industry insiders with a passion for all things fintech",
+        "date_checked": "2026-12-05"
+      },
+      {
+        "url": "https://m2pfintech.com/contact-us/",
+        "source_name": "M2P Contact page",
+        "supports": "HQ (registered address Chennai), email",
+        "evidence": "M2P Fintech (Registered Address) 3rd Floor, MM Complex 30/10 Hopman Street, 2nd Street Alandur, Chennai - 600016",
+        "date_checked": "2026-12-05"
+      }
+    ]
+  },
+  {
+    "name": "Signzy",
+    "website": "https://www.signzy.com",
+    "description": "Provides tools for businesses to verify users, fight fraud and stay compliant while keeping onboarding effortless.",
+    "sector": "Fintech Infrastructure",
+    "stage": "Unknown",
+    "headquarters": "Bengaluru",
+    "profile_url": null,
+    "source_url": "https://www.signzy.com/about-us",
+    "founders": [
+      {
+        "name": "Ankit Ratan",
+        "designation": "Co-founder and CEO",
+        "background": "Came up with the idea for Signzy while working on a Coursera project.",
+        "linkedin_url": null,
+        "other_links": [],
+        "source_url": "https://www.signzy.com/about-us",
+        "evidence": "came up with 'Signzy' while working on a Coursera project."
+      },
+      {
+        "name": "Arpit Ratan",
+        "designation": "Co-founder and CBO",
+        "background": null,
+        "linkedin_url": null,
+        "other_links": [],
+        "source_url": "https://www.signzy.com/about-us",
+        "evidence": "Arpit Ratan, co-founder and CBO"
+      },
+      {
+        "name": "Ankur Pandey",
+        "designation": "Co-founder and CTO",
+        "background": null,
+        "linkedin_url": null,
+        "other_links": [],
+        "source_url": "https://www.signzy.com/about-us",
+        "evidence": "Ankur Pandey, co-founder and CTO"
+      }
+    ],
+    "contacts": [
+      {
+        "founder_name": null,
+        "email": "connect@signzy.com",
+        "contact_type": "company_general",
+        "source_url": "https://www.signzy.com/contact-us",
+        "evidence": "For any business inquiries, contact us at connect@signzy.com"
+      }
+    ],
+    "sources": [
+      {
+        "url": "https://www.signzy.com/about-us",
+        "source_name": "Signzy About page",
+        "supports": "description, founders, HQ",
+        "evidence": "Our headquarters is in Bengaluru, India.",
+        "date_checked": "2026-12-05"
+      },
+      {
+        "url": "https://www.signzy.com/contact-us",
+        "source_name": "Signzy Contact page",
+        "supports": "email",
+        "evidence": "For any business inquiries, contact us at connect@signzy.com",
+        "date_checked": "2026-12-05"
+      }
+    ]
+  },
+  {
+    "name": "Decentro",
+    "website": "https://decentro.tech",
+    "description": "API platform for banking integrations that lets businesses integrate banking APIs and SDKs and go live within days.",
+    "sector": "Fintech Infrastructure",
+    "stage": "Unknown",
+    "headquarters": "Bengaluru",
+    "profile_url": "https://www.ycombinator.com/companies/decentro",
+    "source_url": "https://www.ycombinator.com/companies/decentro",
+    "founders": [
+      {
+        "name": "Rohit Taneja",
+        "designation": "Co-Founder & CEO",
+        "background": "IIT Delhi graduate who worked at Sony Japan and founded Mypoolin, which was sold to Wibmo and then PayU.",
+        "linkedin_url": "https://www.linkedin.com/in/rohit-taneja-69b30b13/",
+        "other_links": [],
+        "source_url": "https://decentro.tech/about",
+        "evidence": "Fintech entrepreneur with experience across payments, banking & security."
+      },
+      {
+        "name": "Pratik Daudkhane",
+        "designation": "Co-Founder",
+        "background": "Former venture capitalist at Guild Capital with 6+ years in data analytics, finance and investment banking.",
+        "linkedin_url": "https://www.linkedin.com/in/pratikdaudkhane",
+        "other_links": [],
+        "source_url": "https://decentro.tech/about",
+        "evidence": "Ex-Venture Capitalist from Guild Capital with 6+ years of experience in data analytics, finance and investment banking."
+      }
+    ],
+    "contacts": [
+      {
+        "founder_name": null,
+        "email": "hello@decentro.tech",
+        "contact_type": "company_general",
+        "source_url": "https://decentro.tech/",
+        "evidence": "hello@decentro.tech (Business & Partnerships)"
+      },
+      {
+        "founder_name": null,
+        "email": "support@decentro.tech",
+        "contact_type": "company_general",
+        "source_url": "https://decentro.tech/",
+        "evidence": "support@decentro.tech (All Other Support)"
+      }
+    ],
+    "sources": [
+      {
+        "url": "https://www.ycombinator.com/companies/decentro",
+        "source_name": "Y Combinator company page",
+        "supports": "description, HQ (Bengaluru), batch S20",
+        "evidence": "API Platform for Banking Integrations (Plaid for India and APAC)",
+        "date_checked": "2026-12-05"
+      },
+      {
+        "url": "https://decentro.tech/about",
+        "source_name": "Decentro About page",
+        "supports": "founders, backgrounds, LinkedIn links",
+        "evidence": "Fintech entrepreneur with experience across payments, banking & security.",
+        "date_checked": "2026-12-05"
+      },
+      {
+        "url": "https://decentro.tech/",
+        "source_name": "Decentro homepage",
+        "supports": "description, emails, registered address (Gurugram)",
+        "evidence": "a one-stop platform where you can integrate with desired banking APIs or SDKs",
+        "date_checked": "2026-12-05"
+      }
+    ]
+  },
+  {
+    "name": "IDfy",
+    "website": "https://www.idfy.com",
+    "description": "Identity verification and trust infrastructure provider that helps businesses manage the trust lifecycle of customers, workforce and partners.",
+    "sector": "Fintech Infrastructure",
+    "stage": "Series C+",
+    "headquarters": "Mumbai",
+    "profile_url": null,
+    "source_url": "https://www.idfy.com/",
+    "founders": [
+      {
+        "name": "Ashok Hariharan",
+        "designation": "Co-founder & Chief Executive Officer",
+        "background": null,
+        "linkedin_url": null,
+        "other_links": [],
+        "source_url": "https://inc42.com/?p=548632",
+        "evidence": "Founded in 2011 by Hariharan and Vineet Jawa"
+      },
+      {
+        "name": "Vineet Jawa",
+        "designation": "Co-founder",
+        "background": null,
+        "linkedin_url": null,
+        "other_links": [],
+        "source_url": "https://inc42.com/?p=548632",
+        "evidence": "Founded in 2011 by Hariharan and Vineet Jawa"
+      }
+    ],
+    "contacts": [
+      {
+        "founder_name": null,
+        "email": "support@idfy.com",
+        "contact_type": "company_general",
+        "source_url": "https://www.idfy.com/idfy-contact-us/",
+        "evidence": "support@idfy.com"
+      }
+    ],
+    "sources": [
+      {
+        "url": "https://www.idfy.com/",
+        "source_name": "IDfy homepage",
+        "supports": "name, description, email",
+        "evidence": "Asia's leading TrustStack.",
+        "date_checked": "2026-12-05"
+      },
+      {
+        "url": "https://www.idfy.com/idfy-story/",
+        "source_name": "IDfy story page",
+        "supports": "founders (first names)",
+        "evidence": "Ashok and Vineet decided to bring this idea into reality.",
+        "date_checked": "2026-12-05"
+      },
+      {
+        "url": "https://www.idfy.com/team-overview/",
+        "source_name": "IDfy team page",
+        "supports": "Ashok Hariharan title",
+        "evidence": "Ashok Hariharan, Chief Executive Officer",
+        "date_checked": "2026-12-05"
+      },
+      {
+        "url": "https://inc42.com/?p=548632",
+        "source_name": "Inc42 (Feb 2026)",
+        "supports": "HQ (Mumbai), founders, stage (Series F)",
+        "evidence": "The Mumbai-based fraud detection startup",
+        "date_checked": "2026-12-05"
+      },
+      {
+        "url": "https://www.idfy.com/idfy-contact-us/",
+        "source_name": "IDfy Contact page",
+        "supports": "email, Mumbai office",
+        "evidence": "Skyline Icon, Unit no. 801 – 804, Chimat Pada, Marol, Andheri East, Mumbai – 400059",
+        "date_checked": "2026-12-05"
+      }
+    ]
+  },
+  {
+    "name": "CleverTap",
+    "website": "https://clevertap.com",
+    "description": "All-in-one customer engagement platform that unifies interactions between people, processes and technology.",
+    "sector": "Marketing Tech",
+    "stage": "Series C+",
+    "headquarters": "Mumbai",
+    "profile_url": null,
+    "source_url": "https://clevertap.com/about-us/",
+    "founders": [
+      {
+        "name": "Sunil Thomas",
+        "designation": "Co-founder & CEO",
+        "background": "Previously held C-suite positions; former employers include Infospace, Infomedia18, Microsoft, CNBC and Hewlett-Packard.",
+        "linkedin_url": "https://www.linkedin.com/in/sunil-thomas-a67846/",
+        "other_links": [],
+        "source_url": "https://clevertap.com/about-us/",
+        "evidence": "Sunil Thomas, Co-founder & CEO"
+      },
+      {
+        "name": "Anand Jain",
+        "designation": "Co-founder & Chief Marketing Officer",
+        "background": "Former CTO at Infomedia18 and co-founder of Burrp; earlier CleverTap's Chief Product Officer & Chief Strategic Officer.",
+        "linkedin_url": "https://www.linkedin.com/in/anand-jain-07a8012/",
+        "other_links": [],
+        "source_url": "https://clevertap.com/about-us/",
+        "evidence": "Anand Jain, Co-founder & Chief Marketing Officer"
+      },
+      {
+        "name": "Suresh Kondamudi",
+        "designation": "Co-founder & CTO",
+        "background": "Previously held leadership roles at ngpay and was Chief Architect at Network18.",
+        "linkedin_url": "https://www.linkedin.com/in/suresh-kondamudi-43bbb25/",
+        "other_links": [],
+        "source_url": "https://clevertap.com/about-us/",
+        "evidence": "Suresh Kondamudi, Co-founder & CTO"
+      }
+    ],
+    "contacts": [],
+    "sources": [
+      {
+        "url": "https://clevertap.com/about-us/",
+        "source_name": "CleverTap About page",
+        "supports": "description, founders, LinkedIn links, stage (Series D, Aug 2022)",
+        "evidence": "CleverTap is an All-In-One customer engagement platform that unifies interactions between people, processes and technology.",
+        "date_checked": "2026-12-05"
+      },
+      {
+        "url": "https://clevertap.com/contact-us/",
+        "source_name": "CleverTap Contact page",
+        "supports": "India office (Mumbai); note Global HQ listed as San Francisco",
+        "evidence": "19th floor, DLH Park, S.V. Road, Goregaon (W), Mumbai 400064",
+        "date_checked": "2026-12-05"
+      }
+    ]
+  },
+  {
+    "name": "MoEngage",
+    "website": "https://www.moengage.com",
+    "description": "Customer engagement platform used by consumer brands across 75 countries.",
+    "sector": "Marketing Tech",
+    "stage": "Series C+",
+    "headquarters": "Bengaluru",
+    "profile_url": null,
+    "source_url": "https://techcrunch.com/2025/12/16/weeks-after-raising-100m-investors-pump-another-180m-into-hot-indian-startup-moengage",
+    "founders": [
+      {
+        "name": "Raviteja Dodda",
+        "designation": "Founder & CEO",
+        "background": null,
+        "linkedin_url": null,
+        "other_links": [],
+        "source_url": "https://analyticsindiamag.com/ai-news-updates/bengaluru-based-customer-analytics-firm-moengage-raises-25-million",
+        "evidence": "Raviteja Dodda, Founder & CEO, MoEngage"
+      },
+      {
+        "name": "Yashwanth Kumar",
+        "designation": "Co-founder",
+        "background": null,
+        "linkedin_url": null,
+        "other_links": [],
+        "source_url": "https://analyticsindiamag.com/ai-news-updates/bengaluru-based-customer-analytics-firm-moengage-raises-25-million",
+        "evidence": "Founded by IIT Kharagpur alumnus, Raviteja Dodda and Yashwanth Kumar."
+      }
+    ],
+    "contacts": [],
+    "sources": [
+      {
+        "url": "https://techcrunch.com/2025/12/16/weeks-after-raising-100m-investors-pump-another-180m-into-hot-indian-startup-moengage",
+        "source_name": "TechCrunch (Dec 2025)",
+        "supports": "description, HQ (Bengaluru and San Francisco), CEO, stage (Series F)",
+        "evidence": "a customer engagement platform used by consumer brands across 75 countries",
+        "date_checked": "2026-12-05"
+      },
+      {
+        "url": "https://analyticsindiamag.com/ai-news-updates/bengaluru-based-customer-analytics-firm-moengage-raises-25-million",
+        "source_name": "Analytics India Magazine",
+        "supports": "founders, Bengaluru base",
+        "evidence": "Founded by IIT Kharagpur alumnus, Raviteja Dodda and Yashwanth Kumar.",
+        "date_checked": "2026-12-05"
+      }
+    ]
+  },
+  {
+    "name": "Keka HR",
+    "website": "https://www.keka.com",
+    "description": "Unified people platform combining HR, payroll and talent management, aimed at SMEs.",
+    "sector": "HR Tech",
+    "stage": "Series A",
+    "headquarters": "Hyderabad",
+    "profile_url": null,
+    "source_url": "https://www.keka.com/about-us",
+    "founders": [
+      {
+        "name": "Vijay Yalamanchili",
+        "designation": "Founder & CEO",
+        "background": "Founded Keka in 2015 (per Inc42); company was bootstrapped before its 2022 Series A.",
+        "linkedin_url": null,
+        "other_links": [],
+        "source_url": "https://inc42.com/buzz/keka-raises-57-mn-funding-help-smes-automate-hr-functions/",
+        "evidence": "Vijay Yalamanchilli founded Keka in 2015"
+      }
+    ],
+    "contacts": [],
+    "sources": [
+      {
+        "url": "https://www.keka.com/about-us",
+        "source_name": "Keka About page",
+        "supports": "description",
+        "evidence": "The unified people platform: HR, payroll and talent in one core system.",
+        "date_checked": "2026-12-05"
+      },
+      {
+        "url": "https://inc42.com/buzz/keka-raises-57-mn-funding-help-smes-automate-hr-functions/",
+        "source_name": "Inc42 (Nov 2022)",
+        "supports": "HQ (Hyderabad), founder, stage (Series A led by WestBridge)",
+        "evidence": "Keka has raised $57 Mn in its Series A funding round led by Westbridge Capital",
+        "date_checked": "2026-12-05"
+      },
+      {
+        "url": "https://www.keka.com/keka-secures-indias-largest-series-a-saas-funding-with-57m-dollars",
+        "source_name": "Keka blog",
+        "supports": "founder as CEO, Series A",
+        "evidence": "CEO of Keka",
+        "date_checked": "2026-12-05"
+      }
+    ]
+  },
+  {
+    "name": "Skyroot Aerospace",
+    "website": "https://skyroot.in",
+    "description": "Hyderabad-based space launch company building rockets to provide access to space.",
+    "sector": "Deep Tech",
+    "stage": "Unknown",
+    "headquarters": "Hyderabad",
+    "profile_url": null,
+    "source_url": "https://skyroot.in/about",
+    "founders": [
+      {
+        "name": "Pawan Kumar Chandana",
+        "designation": "Co-Founder & CEO",
+        "background": "Described by the company as a space scientist-turned-entrepreneur.",
+        "linkedin_url": "https://www.linkedin.com/in/pawan-kumar-chandana-a90b6514/",
+        "other_links": [],
+        "source_url": "https://skyroot.in/about",
+        "evidence": "Pawan Kumar Chandana, Co-Founder & CEO"
+      },
+      {
+        "name": "Naga Bharath Daka",
+        "designation": "Co-Founder & COO",
+        "background": "Described by the company as a space scientist-turned-entrepreneur.",
+        "linkedin_url": "https://www.linkedin.com/in/naga-bharath-daka-1848a955/",
+        "other_links": [],
+        "source_url": "https://skyroot.in/about",
+        "evidence": "Naga Bharath Daka, Co-Founder & COO"
+      }
+    ],
+    "contacts": [],
+    "sources": [
+      {
+        "url": "https://skyroot.in/about",
+        "source_name": "Skyroot About page",
+        "supports": "description, founders, HQ, LinkedIn links, funding to date",
+        "evidence": "Headquarters and the nerve center of our operations. Located in Hyderabad, India.",
+        "date_checked": "2026-12-05"
+      }
+    ]
+  },
+  {
+    "name": "Chargebee",
+    "website": "https://www.chargebee.com",
+    "description": "Revenue infrastructure and subscription billing platform for AI, SaaS and consumer subscription businesses.",
+    "sector": "B2B SaaS",
+    "stage": "Series C+",
+    "headquarters": "Chennai",
+    "profile_url": null,
+    "source_url": "https://www.chargebee.com/about/",
+    "founders": [
+      {
+        "name": "Krish Subramanian",
+        "designation": "CEO & Co-founder",
+        "background": "Previously worked at Cognizant.",
+        "linkedin_url": "https://www.linkedin.com/in/krishs/",
+        "other_links": [],
+        "source_url": "https://www.chargebee.com/about/",
+        "evidence": "Krish Subramanian, CEO & Co-founder"
+      },
+      {
+        "name": "Rajaraman Santhanam",
+        "designation": "CPO & Co-founder",
+        "background": "Previously worked at Zoho.",
+        "linkedin_url": "https://www.linkedin.com/in/rajaramansanthanam/",
+        "other_links": [],
+        "source_url": "https://www.chargebee.com/about/",
+        "evidence": "Rajaraman Santhanam, CPO & Co-founder"
+      },
+      {
+        "name": "Saravanan KP",
+        "designation": "CTO & Co-founder",
+        "background": "Previously worked at Zoho.",
+        "linkedin_url": null,
+        "other_links": [],
+        "source_url": "https://www.chargebee.com/about/",
+        "evidence": "Saravanan KP, CTO & Co-founder"
+      },
+      {
+        "name": "Thiyagarajan T",
+        "designation": "Co-founder",
+        "background": "Previously worked at Zoho.",
+        "linkedin_url": null,
+        "other_links": [],
+        "source_url": "https://india.entrepreneur.com/news-and-trends/how-1-ex-cognizant-and-3-former-zoho-employees-went-on-to/371734",
+        "evidence": "Chargebee was founded by Krish Subramanian, Rajaraman Santhanam, Saravanan KP, and Thiyagarajan T."
+      }
+    ],
+    "contacts": [
+      {
+        "founder_name": null,
+        "email": "press@chargebee.com",
+        "contact_type": "company_general",
+        "source_url": "https://www.chargebee.com/contact/",
+        "evidence": "Reach out here with questions, requests, or inquiries related to media coverage."
+      }
+    ],
+    "sources": [
+      {
+        "url": "https://www.chargebee.com/about/",
+        "source_name": "Chargebee About page",
+        "supports": "description, founders, LinkedIn links",
+        "evidence": "Chargebee provides the revenue infrastructure for the world's leading AI, SaaS, and consumer subscription businesses.",
+        "date_checked": "2026-12-05"
+      },
+      {
+        "url": "https://yourstory.com/2022/03/turning-point-tech30-saas-unicorn-chargebe",
+        "source_name": "YourStory (Mar 2022)",
+        "supports": "HQ (San Francisco and Chennai)",
+        "evidence": "San Francisco and Chennai-based Chargebee, a subscription billing and revenue management software company",
+        "date_checked": "2026-12-05"
+      },
+      {
+        "url": "https://india.entrepreneur.com/news-and-trends/how-1-ex-cognizant-and-3-former-zoho-employees-went-on-to/371734",
+        "source_name": "Entrepreneur India",
+        "supports": "all four co-founders, prior employers, Series G (Apr 2021)",
+        "evidence": "Chargebee raised $125 million in Series G round",
+        "date_checked": "2026-12-05"
+      },
+      {
+        "url": "https://www.chargebee.com/contact/",
+        "source_name": "Chargebee Contact page",
+        "supports": "press email, Chennai office",
+        "evidence": "10th Floor, Littlewood Tower, Ramanujan IT Park, Taramani, Chennai 600113.",
+        "date_checked": "2026-12-05"
+      }
+    ]
+  },
+  {
+    "name": "Kissflow",
+    "website": "https://kissflow.com",
+    "description": "Low-code platform that enterprises use to build internal process applications on a single platform.",
+    "sector": "Enterprise Software",
+    "stage": "Unknown",
+    "headquarters": "Chennai",
+    "profile_url": null,
+    "source_url": "https://kissflow.com/about-us/",
+    "founders": [
+      {
+        "name": "Suresh Sambandam",
+        "designation": "CEO & Founder",
+        "background": "First-generation entrepreneur holding three US patents; co-founded SaaSBoomi, a SaaS founders community.",
+        "linkedin_url": "https://www.linkedin.com/in/sureshsambandam/",
+        "other_links": [],
+        "source_url": "https://kissflow.com/about-us/",
+        "evidence": "Suresh is a first-generation entrepreneur well-known for putting India on the global SaaS map."
+      }
+    ],
+    "contacts": [
+      {
+        "founder_name": null,
+        "email": "india@kissflow.com",
+        "contact_type": "company_general",
+        "source_url": "https://kissflow.com/contact-us/",
+        "evidence": "india@kissflow.com"
+      }
+    ],
+    "sources": [
+      {
+        "url": "https://kissflow.com/about-us/",
+        "source_name": "Kissflow About page",
+        "supports": "description, founder, LinkedIn link",
+        "evidence": "At Kissflow, we believe that the most powerful solutions are the simple ones.",
+        "date_checked": "2026-12-05"
+      },
+      {
+        "url": "https://kissflow.com/contact-us/",
+        "source_name": "Kissflow Contact page",
+        "supports": "HQ (Chennai), email",
+        "evidence": "HQ: Chennai, India",
+        "date_checked": "2026-12-05"
+      }
+    ]
+  }
+]

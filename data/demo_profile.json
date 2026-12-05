@@ -1,0 +1,26 @@
+{
+  "_note": "FICTIONAL SAMPLE PROFILE used for demo mode. This is not a real person.",
+  "full_name": "Aarav Mehta (Sample)",
+  "headline": "Backend & ML engineer — Python, LLM applications and data pipelines",
+  "test_email": "",
+  "summary": "Sample profile for FounderScope demo mode. Final-year computer science student who builds backend systems and applied machine learning products, interested in AI infrastructure and developer tools in India.",
+  "skills": ["Python", "FastAPI", "PostgreSQL", "Docker", "Kubernetes", "PyTorch", "LLMs", "RAG", "NLP", "Data pipelines", "TypeScript", "React", "AWS"],
+  "experience": [
+    {"title": "Software Engineering Intern", "company": "Sample Analytics Pvt Ltd (fictional)", "period": "May 2026 – Aug 2026", "description": "Built data pipelines and REST APIs in Python and PostgreSQL for an analytics dashboard used by internal teams."},
+    {"title": "ML Research Assistant", "company": "University AI Lab (fictional)", "period": "Jan 2026 – Apr 2026", "description": "Fine-tuned small language models for multilingual text classification in Hindi and English; containerised training jobs with Docker."}
+  ],
+  "education": [
+    {"degree": "B.Tech, Computer Science and Engineering", "institution": "Sample Institute of Technology (fictional)", "period": "2023 – 2027"}
+  ],
+  "projects": [
+    {"name": "DocQA", "description": "An open-source RAG assistant that answers questions over PDF documents using an open-weight LLM and a FastAPI backend."},
+    {"name": "InferBench", "description": "A small tool to benchmark model serving latency of LLM inference on GPUs with Docker and Kubernetes."}
+  ],
+  "achievements": ["Sample achievement: finalist in a college hackathon on GenAI for Indian languages"],
+  "links": ["https://github.com/sample-aarav"],
+  "interests": ["AI Infrastructure", "Developer Tools", "Conversational AI", "AI / ML"],
+  "preferred_stages": ["Seed", "Series A", "Series B"],
+  "preferred_locations": ["Bengaluru", "Mumbai", "Remote"],
+  "outreach_purpose": "internship",
+  "outreach_note": ""
+}

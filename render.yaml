@@ -1,0 +1,23 @@
+# Render Blueprint — free-tier FastAPI backend.
+# Render → New → Blueprint → select this repository.
+# Free web services have an ephemeral disk: the SQLite database is recreated and re-seeded from
+# data/startups_india.json on every cold start. Set DATABASE_URL to a free Supabase Postgres
+# connection string to persist user workspaces across restarts.
+services:
+  - type: web
+    name: founderscope-api
+    runtime: python
+    plan: free
+    rootDir: backend
+    buildCommand: pip install -r requirements.txt
+    startCommand: uvicorn app.main:app --host 0.0.0.0 --port $PORT
+    healthCheckPath: /api/health
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.12.7
+      - key: AUTO_SEED
+        value: "true"
+      - key: CORS_ORIGINS
+        value: http://localhost:3000
+      - key: DATABASE_URL
+        sync: false

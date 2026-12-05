@@ -1,0 +1,2632 @@
+[
+  {
+    "name": "Appsmith",
+    "website": "https://www.appsmith.com",
+    "description": "Appsmith is an open-source internal tool builder that makes building custom software easy for developers.",
+    "sector": "Developer Tools",
+    "stage": "Series B",
+    "headquarters": "Bengaluru (also San Francisco)",
+    "profile_url": null,
+    "source_url": "https://www.appsmith.com/about",
+    "founders": [
+      {
+        "name": "Abhishek Nayak",
+        "designation": "Co-founder and CEO",
+        "background": "Was an Entrepreneur in Residence at Accel while working on the idea; previously ran the hyperlocal commerce startup Gharpay (per Accel).",
+        "linkedin_url": null,
+        "other_links": [],
+        "source_url": "https://www.insightpartners.com/ideas/appsmith-raises-41-million-to-scale-open-source-platform-that-speeds-critical-internal-app-development/",
+        "evidence": "co-founder and CEO of Appsmith"
+      },
+      {
+        "name": "Arpit Mohan",
+        "designation": "Co-founder",
+        "background": "Was responsible for building and maintaining internal apps at Abhishek Nayak's previous startup Gharpay (per Accel).",
+        "linkedin_url": null,
+        "other_links": [],
+        "source_url": "https://inc42.com/?p=306069",
+        "evidence": "Founded in 2019 by Arpit Mohan, Abhishek Nayak and Nikhil Nandagopal"
+      },
+      {
+        "name": "Nikhil Nandagopal",
+        "designation": "Co-founder",
+        "background": null,
+        "linkedin_url": null,
+        "other_links": [],
+        "source_url": "https://inc42.com/?p=306069",
+        "evidence": "Founded in 2019 by Arpit Mohan, Abhishek Nayak and Nikhil Nandagopal"
+      }
+    ],
+    "contacts": [
+      {
+        "founder_name": null,
+        "email": "sales@appsmith.com",
+        "contact_type": "company_general",
+        "source_url": "https://www.appsmith.com/about",
+        "evidence": "sales@appsmith.com"
+      }
+    ],
+    "sources": [
+      {
+        "url": "https://www.appsmith.com/about",
+        "source_name": "Appsmith (official About page)",
+        "supports": "description, co-founders (first names), sales email",
+        "evidence": "Our co-founders Abhishek, Arpit, and Nikhil started Appsmith with a simple goal.",
+        "date_checked": "2026-12-05"
+      },
+      {
+        "url": "https://www.insightpartners.com/ideas/appsmith-raises-41-million-to-scale-open-source-platform-that-speeds-critical-internal-app-development/",
+        "source_name": "Insight Partners press release",
+        "supports": "Abhishek Nayak title, offices, Series B",
+        "evidence": "The company has offices in San Francisco and Bengaluru, India.",
+        "date_checked": "2026-12-05"
+      },
+      {
+        "url": "https://inc42.com/?p=306069",
+        "source_name": "Inc42",
+        "supports": "full founder names, Series B",
+        "evidence": "has raised $41 Mn in its Series B funding round led by Insight Partners",
+        "date_checked": "2026-12-05"
+      },
+      {
+        "url": "https://accel.com/news/supporting-engineers-app-development-our-investment-in-appsmith",
+        "source_name": "Accel",
+        "supports": "founder backgrounds",
+        "evidence": "Nayak recalls having at least ten complex apps at his previous startup Gharpay, a hyperlocal commerce company.",
+        "date_checked": "2026-12-05"
+      }
+    ]
+  },
+  {
+    "name": "Atomicwork",
+    "website": "https://www.atomicwork.com",
+    "description": "Atomicwork offers an AI workforce platform for enterprise IT: agentic IT and enterprise service management that lets companies deploy and govern AI coworkers alongside employees.",
+    "sector": "Enterprise Software",
+    "stage": "Series A",
+    "headquarters": "Bengaluru",
+    "profile_url": null,
+    "source_url": "https://www.atomicwork.com/company/about",
+    "founders": [
+      {
+        "name": "Vijay Rayapati",
+        "designation": "Co-founder and CEO",
+        "background": "Previously VP and GM at Nutanix.",
+        "linkedin_url": null,
+        "other_links": [],
+        "source_url": "https://www.atomicwork.com/company/about",
+        "evidence": "Vijay Rayapati Co-founder and CEO Previously VP and GM at Nutanix"
+      },
+      {
+        "name": "Kiran Darisi",
+        "designation": "Co-founder and CTO",
+        "background": "Previously on the founding team at Freshworks.",
+        "linkedin_url": null,
+        "other_links": [],
+        "source_url": "https://www.atomicwork.com/company/about",
+        "evidence": "Kiran Darisi Co-founder and CTO Previously Founding Team at Freshworks"
+      },
+      {
+        "name": "Parsuram Vijayasankar",
+        "designation": "Co-founder and Chief Designer",
+        "background": "Previously on the founding team at Freshworks.",
+        "linkedin_url": null,
+        "other_links": [],
+        "source_url": "https://www.atomicwork.com/company/about",
+        "evidence": "Parsuram Vijayasankar Co-founder and Chief Designer Previously Founding Team at Freshworks"
+      }
+    ],
+    "contacts": [
+      {
+        "founder_name": null,
+        "email": "hello@atomicwork.com",
+        "contact_type": "company_general",
+        "source_url": "https://www.atomicwork.com/company/contact",
+        "evidence": "Get in touch with our team (mailto hello@atomicwork.com)"
+      },
+      {
+        "founder_name": null,
+        "email": "support@atomicwork.com",
+        "contact_type": "company_general",
+        "source_url": "https://www.atomicwork.com/company/contact",
+        "evidence": "Please write to us here for any kind of support. (mailto support@atomicwork.com)"
+      },
+      {
+        "founder_name": null,
+        "email": "sales@atomicwork.com",
+        "contact_type": "company_general",
+        "source_url": "https://www.atomicwork.com/company/contact",
+        "evidence": "If you'd like to get a demo or a custom quote, please reach out! (mailto sales@atomicwork.com)"
+      }
+    ],
+    "sources": [
+      {
+        "url": "https://www.atomicwork.com/company/about",
+        "source_name": "Atomicwork - About",
+        "supports": "founders, backgrounds, offices",
+        "evidence": "Contact us San Francisco Bengaluru",
+        "date_checked": "2026-12-05",
+        "notes": "Official site spells a co-founder's name two ways; 'Vijayasankar' (bio section) used."
+      },
+      {
+        "url": "https://www.atomicwork.com/",
+        "source_name": "Atomicwork homepage",
+        "supports": "description",
+        "evidence": "Atomicwork is the AI Workforce platform for IT",
+        "date_checked": "2026-12-05"
+      },
+      {
+        "url": "https://www.atomicwork.com/blog/atomicwork-series-a-funding",
+        "source_name": "Atomicwork blog",
+        "supports": "stage (Series A)",
+        "evidence": "A new chapter for Atomicwork: $25M+ Series A to empower enterprise IT teams with agentic AI",
+        "date_checked": "2026-12-05"
+      },
+      {
+        "url": "https://www.atomicwork.com/company/contact",
+        "source_name": "Atomicwork - Contact",
+        "supports": "emails",
+        "evidence": "Get in touch with our team",
+        "date_checked": "2026-12-05"
+      }
+    ]
+  },
+  {
+    "name": "BrowserStack",
+    "website": "https://www.browserstack.com",
+    "description": "BrowserStack is a cloud software testing platform that aims to be the testing platform for the internet, helping teams build quality, bug-free software at speed.",
+    "sector": "Developer Tools",
+    "stage": "Series B",
+    "headquarters": "Mumbai",
+    "profile_url": null,
+    "source_url": "https://www.browserstack.com/company",
+    "founders": [
+      {
+        "name": "Ritesh Arora",
+        "designation": "Co-founder and Chief Executive Officer",
+        "background": "Holds a Bachelor's degree in Computer Science from IIT Bombay; co-founded BrowserStack with Nakul Aggarwal in 2011.",
+        "linkedin_url": "https://www.linkedin.com/in/ritesh-arora-browserstack/",
+        "other_links": [
+          "https://en.wikipedia.org/wiki/Ritesh_Arora",
+          "https://www.youtube.com/@RiteshAroraBrowserStack"
+        ],
+        "source_url": "https://www.browserstack.com/company/leadership/ritesh-arora",
+        "evidence": "Ritesh co-founded BrowserStack with Nakul Aggarwal in 2011"
+      },
+      {
+        "name": "Nakul Aggarwal",
+        "designation": "Co-founder and CTO",
+        "background": "Computer science graduate from IIT Bombay; described by the company as a serial entrepreneur and technologist.",
+        "linkedin_url": "https://www.linkedin.com/in/nakulaggarwal/",
+        "other_links": [],
+        "source_url": "https://www.browserstack.com/company/leadership/nakul-aggarwal",
+        "evidence": "Nakul Aggarwal is the Co-founder and CTO of BrowserStack"
+      }
+    ],
+    "contacts": [
+      {
+        "founder_name": null,
+        "email": "support@browserstack.com",
+        "contact_type": "company_general",
+        "source_url": "https://www.browserstack.com/contact",
+        "evidence": "Write to us at support@browserstack.com"
+      }
+    ],
+    "sources": [
+      {
+        "url": "https://www.browserstack.com/company",
+        "source_name": "BrowserStack (official Company page)",
+        "supports": "description, founders, funding history (Series A 2018, Series B 2021)",
+        "evidence": "Raised $200M in Series B at a $4B valuation from BOND",
+        "date_checked": "2026-12-05"
+      },
+      {
+        "url": "https://www.browserstack.com/company/leadership/ritesh-arora",
+        "source_name": "BrowserStack leadership page",
+        "supports": "Ritesh Arora title, education, links",
+        "evidence": "He holds a Bachelor's degree in Computer Science from the Indian Institute of Technology, Bombay",
+        "date_checked": "2026-12-05"
+      },
+      {
+        "url": "https://www.browserstack.com/company/leadership/nakul-aggarwal",
+        "source_name": "BrowserStack leadership page",
+        "supports": "Nakul Aggarwal title, education, LinkedIn",
+        "evidence": "He is a computer science graduate from the Indian Institute of Technology, Bombay",
+        "date_checked": "2026-12-05"
+      },
+      {
+        "url": "https://en.wikipedia.org/wiki/BrowserStack",
+        "source_name": "Wikipedia",
+        "supports": "HQ Mumbai, founding year 2011, latest round Series B (2026 buyback is not a funding round)",
+        "evidence": "In January 2018, BrowserStack raised $50 million in Series A funding",
+        "date_checked": "2026-12-05"
+      },
+      {
+        "url": "https://www.browserstack.com/contact",
+        "source_name": "BrowserStack (official Contact page)",
+        "supports": "support email",
+        "evidence": "Write to us at support@browserstack.com",
+        "date_checked": "2026-12-05"
+      }
+    ]
+  },
+  {
+    "name": "Cashfree Payments",
+    "website": "https://www.cashfree.com",
+    "description": "Digital payments provider for Indian businesses offering payment gateway, payouts, UPI, virtual accounts and bank account verification.",
+    "sector": "Fintech Infrastructure",
+    "stage": "Unknown",
+    "headquarters": "Bengaluru",
+    "profile_url": "https://www.ycombinator.com/companies/cashfree",
+    "source_url": "https://www.cashfree.com/about-us/",
+    "founders": [
+      {
+        "name": "Akash Sinha",
+        "designation": "CEO/Co-Founder",
+        "background": null,
+        "linkedin_url": null,
+        "other_links": [],
+        "source_url": "https://www.cashfree.com/about-us/",
+        "evidence": "Akash Sinha: CEO/Co-Founder"
+      },
+      {
+        "name": "Reeju Datta",
+        "designation": "Co-Founder",
+        "background": null,
+        "linkedin_url": null,
+        "other_links": [],
+        "source_url": "https://www.cashfree.com/about-us/",
+        "evidence": "Reeju Datta: Co-Founder"
+      }
+    ],
+    "contacts": [],
+    "sources": [
+      {
+        "url": "https://www.cashfree.com/about-us/",
+        "source_name": "Cashfree About page",
+        "supports": "name, description, founders",
+        "evidence": "Cashfree Payments is a leader in India's payments landscape",
+        "date_checked": "2026-12-05"
+      },
+      {
+        "url": "https://www.ycombinator.com/companies/cashfree",
+        "source_name": "Y Combinator company page",
+        "supports": "HQ (Bengaluru), founders, batch S17",
+        "evidence": "Next-gen digital payments provider for India.",
+        "date_checked": "2026-12-05"
+      }
+    ]
+  },
+  {
+    "name": "Chargebee",
+    "website": "https://www.chargebee.com",
+    "description": "Revenue infrastructure and subscription billing platform for AI, SaaS and consumer subscription businesses.",
+    "sector": "B2B SaaS",
+    "stage": "Series C+",
+    "headquarters": "Chennai",
+    "profile_url": null,
+    "source_url": "https://www.chargebee.com/about/",
+    "founders": [
+      {
+        "name": "Krish Subramanian",
+        "designation": "CEO & Co-founder",
+        "background": "Previously worked at Cognizant.",
+        "linkedin_url": "https://www.linkedin.com/in/krishs/",
+        "other_links": [],
+        "source_url": "https://www.chargebee.com/about/",
+        "evidence": "Krish Subramanian, CEO & Co-founder"
+      },
+      {
+        "name": "Rajaraman Santhanam",
+        "designation": "CPO & Co-founder",
+        "background": "Previously worked at Zoho.",
+        "linkedin_url": "https://www.linkedin.com/in/rajaramansanthanam/",
+        "other_links": [],
+        "source_url": "https://www.chargebee.com/about/",
+        "evidence": "Rajaraman Santhanam, CPO & Co-founder"
+      },
+      {
+        "name": "Saravanan KP",
+        "designation": "CTO & Co-founder",
+        "background": "Previously worked at Zoho.",
+        "linkedin_url": null,
+        "other_links": [],
+        "source_url": "https://www.chargebee.com/about/",
+        "evidence": "Saravanan KP, CTO & Co-founder"
+      },
+      {
+        "name": "Thiyagarajan T",
+        "designation": "Co-founder",
+        "background": "Previously worked at Zoho.",
+        "linkedin_url": null,
+        "other_links": [],
+        "source_url": "https://india.entrepreneur.com/news-and-trends/how-1-ex-cognizant-and-3-former-zoho-employees-went-on-to/371734",
+        "evidence": "Chargebee was founded by Krish Subramanian, Rajaraman Santhanam, Saravanan KP, and Thiyagarajan T."
+      }
+    ],
+    "contacts": [
+      {
+        "founder_name": null,
+        "email": "press@chargebee.com",
+        "contact_type": "company_general",
+        "source_url": "https://www.chargebee.com/contact/",
+        "evidence": "Reach out here with questions, requests, or inquiries related to media coverage."
+      }
+    ],
+    "sources": [
+      {
+        "url": "https://www.chargebee.com/about/",
+        "source_name": "Chargebee About page",
+        "supports": "description, founders, LinkedIn links",
+        "evidence": "Chargebee provides the revenue infrastructure for the world's leading AI, SaaS, and consumer subscription businesses.",
+        "date_checked": "2026-12-05",
+        "notes": "YourStory: 'San Francisco and Chennai-based'; Thiyagarajan T as co-founder sourced from Entrepreneur India only."
+      },
+      {
+        "url": "https://yourstory.com/2022/03/turning-point-tech30-saas-unicorn-chargebe",
+        "source_name": "YourStory (Mar 2022)",
+        "supports": "HQ (San Francisco and Chennai)",
+        "evidence": "San Francisco and Chennai-based Chargebee, a subscription billing and revenue management software company",
+        "date_checked": "2026-12-05"
+      },
+      {
+        "url": "https://india.entrepreneur.com/news-and-trends/how-1-ex-cognizant-and-3-former-zoho-employees-went-on-to/371734",
+        "source_name": "Entrepreneur India",
+        "supports": "all four co-founders, prior employers, Series G (Apr 2021)",
+        "evidence": "Chargebee raised $125 million in Series G round",
+        "date_checked": "2026-12-05"
+      },
+      {
+        "url": "https://www.chargebee.com/contact/",
+        "source_name": "Chargebee Contact page",
+        "supports": "press email, Chennai office",
+        "evidence": "10th Floor, Littlewood Tower, Ramanujan IT Park, Taramani, Chennai 600113.",
+        "date_checked": "2026-12-05"
+      }
+    ]
+  },
+  {
+    "name": "CleverTap",
+    "website": "https://clevertap.com",
+    "description": "All-in-one customer engagement platform that unifies interactions between people, processes and technology.",
+    "sector": "Marketing Tech",
+    "stage": "Series C+",
+    "headquarters": "Mumbai",
+    "profile_url": null,
+    "source_url": "https://clevertap.com/about-us/",
+    "founders": [
+      {
+        "name": "Sunil Thomas",
+        "designation": "Co-founder & CEO",
+        "background": "Previously held C-suite positions; former employers include Infospace, Infomedia18, Microsoft, CNBC and Hewlett-Packard.",
+        "linkedin_url": "https://www.linkedin.com/in/sunil-thomas-a67846/",
+        "other_links": [],
+        "source_url": "https://clevertap.com/about-us/",
+        "evidence": "Sunil Thomas, Co-founder & CEO"
+      },
+      {
+        "name": "Anand Jain",
+        "designation": "Co-founder & Chief Marketing Officer",
+        "background": "Former CTO at Infomedia18 and co-founder of Burrp; earlier CleverTap's Chief Product Officer & Chief Strategic Officer.",
+        "linkedin_url": "https://www.linkedin.com/in/anand-jain-07a8012/",
+        "other_links": [],
+        "source_url": "https://clevertap.com/about-us/",
+        "evidence": "Anand Jain, Co-founder & Chief Marketing Officer"
+      },
+      {
+        "name": "Suresh Kondamudi",
+        "designation": "Co-founder & CTO",
+        "background": "Previously held leadership roles at ngpay and was Chief Architect at Network18.",
+        "linkedin_url": "https://www.linkedin.com/in/suresh-kondamudi-43bbb25/",
+        "other_links": [],
+        "source_url": "https://clevertap.com/about-us/",
+        "evidence": "Suresh Kondamudi, Co-founder & CTO"
+      }
+    ],
+    "contacts": [],
+    "sources": [
+      {
+        "url": "https://clevertap.com/about-us/",
+        "source_name": "CleverTap About page",
+        "supports": "description, founders, LinkedIn links, stage (Series D, Aug 2022)",
+        "evidence": "CleverTap is an All-In-One customer engagement platform that unifies interactions between people, processes and technology.",
+        "date_checked": "2026-12-05",
+        "notes": "Site labels San Francisco 'Global HQ'; Mumbai is the Indian office with a listed address."
+      },
+      {
+        "url": "https://clevertap.com/contact-us/",
+        "source_name": "CleverTap Contact page",
+        "supports": "India office (Mumbai); note Global HQ listed as San Francisco",
+        "evidence": "19th floor, DLH Park, S.V. Road, Goregaon (W), Mumbai 400064",
+        "date_checked": "2026-12-05"
+      }
+    ]
+  },
+  {
+    "name": "CoRover",
+    "website": "https://corover.ai",
+    "description": "CoRover.ai is a conversational agentic AI platform (maker of BharatGPT) offering enterprise and sovereign AI assistants - voicebots, videobots and chatbots - across 100+ languages on edge, on-prem and cloud.",
+    "sector": "Conversational AI",
+    "stage": "Unknown",
+    "headquarters": "Bengaluru",
+    "profile_url": null,
+    "source_url": "https://corover.ai/",
+    "founders": [
+      {
+        "name": "Ankush Sabharwal",
+        "designation": "Founder and CEO",
+        "background": null,
+        "linkedin_url": null,
+        "other_links": [],
+        "source_url": "https://inc42.com/buzz/bharatgpt-maker-corover-raises-4-mn-to-bolster-its-genai-ops/",
+        "evidence": "Ankush Sabharwal, founder and CEO of CoRover, told Inc42."
+      },
+      {
+        "name": "Kunal Bhakhri",
+        "designation": "Co-founder",
+        "background": null,
+        "linkedin_url": null,
+        "other_links": [],
+        "source_url": "https://inc42.com/buzz/bharatgpt-maker-corover-raises-4-mn-to-bolster-its-genai-ops/",
+        "evidence": "Founded by Ankush Sabharwal, Kunal Bhakhri, and Manav Gandotra"
+      },
+      {
+        "name": "Manav Gandotra",
+        "designation": "Co-founder",
+        "background": null,
+        "linkedin_url": null,
+        "other_links": [],
+        "source_url": "https://inc42.com/buzz/bharatgpt-maker-corover-raises-4-mn-to-bolster-its-genai-ops/",
+        "evidence": "Founded by Ankush Sabharwal, Kunal Bhakhri, and Manav Gandotra"
+      }
+    ],
+    "contacts": [
+      {
+        "founder_name": null,
+        "email": "chat@CoRover.ai",
+        "contact_type": "company_general",
+        "source_url": "https://corover.ai/company/contact",
+        "evidence": "Email Us chat@CoRover.ai"
+      }
+    ],
+    "sources": [
+      {
+        "url": "https://corover.ai/",
+        "source_name": "CoRover homepage",
+        "supports": "description",
+        "evidence": "CoRover.ai is a Human-Centric Conversational Agentic AI Platform offering Full-Stack Enterprise & Sovereign AI with BharatGPT",
+        "date_checked": "2026-12-05"
+      },
+      {
+        "url": "https://corover.ai/company/contact",
+        "source_name": "CoRover - Contact",
+        "supports": "offices (Bengaluru listed first), email",
+        "evidence": "CoRover P. Limited Bengaluru No. 112, Krishna Reddy Industrial Area",
+        "date_checked": "2026-12-05"
+      },
+      {
+        "url": "https://inc42.com/buzz/bharatgpt-maker-corover-raises-4-mn-to-bolster-its-genai-ops/",
+        "source_name": "Inc42",
+        "supports": "founders, Series A (Sep 2024; later investments reported without a round name)",
+        "evidence": "has secured $4 (around INR 33.4 Cr) Mn in a Series A funding round led by Venture Catalysts",
+        "date_checked": "2026-12-05"
+      }
+    ]
+  },
+  {
+    "name": "Darwinbox",
+    "website": "https://darwinbox.com",
+    "description": "Darwinbox provides an end-to-end cloud HCM platform for enterprises, covering HR functions such as recruitment, payroll, talent management and people analytics.",
+    "sector": "HR Tech",
+    "stage": "Series C+",
+    "headquarters": "Hyderabad",
+    "profile_url": null,
+    "source_url": "https://darwinbox.com/",
+    "founders": [
+      {
+        "name": "Jayant Paleti",
+        "designation": "Co-founder; co-CEO",
+        "background": null,
+        "linkedin_url": null,
+        "other_links": [],
+        "source_url": "https://inc42.com/buzz/teachers-venture-growth-doubles-down-on-darwinbox-with-fresh-investment/",
+        "evidence": "Darwinbox's co-CEO Jayant Paleti said."
+      },
+      {
+        "name": "Rohit Chennamaneni",
+        "designation": "Co-founder",
+        "background": null,
+        "linkedin_url": null,
+        "other_links": [],
+        "source_url": "https://techcrunch.com/2025/03/05/darwinbox-the-hr-upstart-from-india-raises-140m-to-take-on-deel-and-rippling",
+        "evidence": "Paleti, who founded the company with Rohit Chennamaneni and Chaitanya Peddi"
+      },
+      {
+        "name": "Chaitanya Peddi",
+        "designation": "Co-founder",
+        "background": null,
+        "linkedin_url": null,
+        "other_links": [],
+        "source_url": "https://techcrunch.com/2025/03/05/darwinbox-the-hr-upstart-from-india-raises-140m-to-take-on-deel-and-rippling",
+        "evidence": "Paleti, who founded the company with Rohit Chennamaneni and Chaitanya Peddi"
+      }
+    ],
+    "contacts": [
+      {
+        "founder_name": null,
+        "email": "contact@darwinbox.com",
+        "contact_type": "company_general",
+        "source_url": "https://darwinbox.com/contact-us",
+        "evidence": "\"mail_us\" block on Contact Us page: mailto:contact@darwinbox.com"
+      }
+    ],
+    "sources": [
+      {
+        "url": "https://darwinbox.com/",
+        "source_name": "Darwinbox homepage",
+        "supports": "description",
+        "evidence": "Darwinbox's end-to-end, agile HCM platform for the evolving world of work",
+        "date_checked": "2026-12-05",
+        "notes": "2025–26 rounds have inconsistent round labels across sources; stage recorded as Series C+ from the 2022 Series D."
+      },
+      {
+        "url": "https://darwinbox.com/contact-us",
+        "source_name": "Darwinbox - Contact Us",
+        "supports": "HQ office, email",
+        "evidence": "Hyderabad, India 3rd Floor, Skootr Forest, Block C, RMZ Futura",
+        "date_checked": "2026-12-05"
+      },
+      {
+        "url": "https://india.entrepreneur.com/?p=2484",
+        "source_name": "Entrepreneur India",
+        "supports": "founders, HQ, stage (Series D in 2022; later rounds unlabeled)",
+        "evidence": "The Hyderabad-based firm has seen rapid international expansion",
+        "date_checked": "2026-12-05"
+      },
+      {
+        "url": "https://techcrunch.com/2025/03/05/darwinbox-the-hr-upstart-from-india-raises-140m-to-take-on-deel-and-rippling",
+        "source_name": "TechCrunch",
+        "supports": "founders",
+        "evidence": "co-founder Jayant Paleti confirmed to TechCrunch that it is an up-round",
+        "date_checked": "2026-12-05"
+      },
+      {
+        "url": "https://inc42.com/buzz/teachers-venture-growth-doubles-down-on-darwinbox-with-fresh-investment/",
+        "source_name": "Inc42",
+        "supports": "co-CEO designation, Series D",
+        "evidence": "The startup became a unicorn in 2022 after raising a $72 Mn Series D led by Technology Crossover Ventures (TCV).",
+        "date_checked": "2026-12-05"
+      },
+      {
+        "url": "https://www.darwinbox.com/",
+        "source_name": "Darwinbox (official homepage)",
+        "supports": "description",
+        "evidence": "Experience a modern HR platform with AI at its core, designed to delight employees and empower HR teams.",
+        "date_checked": "2026-12-05"
+      },
+      {
+        "url": "https://www.thenewsminute.com/amp/story/atom/hyderabad-based-technology-startup-darwinbox-turns-unicorn-after-raising-72-mn-160255",
+        "source_name": "The News Minute",
+        "supports": "founders, HQ Hyderabad",
+        "evidence": "Hyderabad-based technology startup Darwinbox",
+        "date_checked": "2026-12-05"
+      },
+      {
+        "url": "https://india.entrepreneur.com/news-and-trends/hr-tech-unicorn-darwinbox-raises-usd-140-mn-to-advance/488003",
+        "source_name": "Entrepreneur India",
+        "supports": "stage (Series D in 2022, followed by a $140M round), founders, HQ",
+        "evidence": "including USD 72 million in its Series D round in January 2022",
+        "date_checked": "2026-12-05"
+      },
+      {
+        "url": "https://kalaari.com/insights-from-the-fronlines/saas-from-scratch-how-darwinbox-s-rohit-chennamaneni-built-an-hr-tech-unicorn-to-take-on-sap-and-workday-from-hyderabad-2",
+        "source_name": "Kalaari Capital",
+        "supports": "Rohit Chennamaneni background",
+        "evidence": "Why Rohit quit McKinsey",
+        "date_checked": "2026-12-05"
+      }
+    ]
+  },
+  {
+    "name": "Decentro",
+    "website": "https://decentro.tech",
+    "description": "API platform for banking integrations that lets businesses integrate banking APIs and SDKs and go live within days.",
+    "sector": "Fintech Infrastructure",
+    "stage": "Unknown",
+    "headquarters": "Bengaluru",
+    "profile_url": "https://www.ycombinator.com/companies/decentro",
+    "source_url": "https://www.ycombinator.com/companies/decentro",
+    "founders": [
+      {
+        "name": "Rohit Taneja",
+        "designation": "Co-Founder & CEO",
+        "background": "IIT Delhi graduate who worked at Sony Japan and founded Mypoolin, which was sold to Wibmo and then PayU.",
+        "linkedin_url": "https://www.linkedin.com/in/rohit-taneja-69b30b13/",
+        "other_links": [],
+        "source_url": "https://decentro.tech/about",
+        "evidence": "Fintech entrepreneur with experience across payments, banking & security."
+      },
+      {
+        "name": "Pratik Daudkhane",
+        "designation": "Co-Founder",
+        "background": "Former venture capitalist at Guild Capital with 6+ years in data analytics, finance and investment banking.",
+        "linkedin_url": "https://www.linkedin.com/in/pratikdaudkhane",
+        "other_links": [],
+        "source_url": "https://decentro.tech/about",
+        "evidence": "Ex-Venture Capitalist from Guild Capital with 6+ years of experience in data analytics, finance and investment banking."
+      }
+    ],
+    "contacts": [
+      {
+        "founder_name": null,
+        "email": "hello@decentro.tech",
+        "contact_type": "company_general",
+        "source_url": "https://decentro.tech/",
+        "evidence": "hello@decentro.tech (Business & Partnerships)"
+      },
+      {
+        "founder_name": null,
+        "email": "support@decentro.tech",
+        "contact_type": "company_general",
+        "source_url": "https://decentro.tech/",
+        "evidence": "support@decentro.tech (All Other Support)"
+      }
+    ],
+    "sources": [
+      {
+        "url": "https://www.ycombinator.com/companies/decentro",
+        "source_name": "Y Combinator company page",
+        "supports": "description, HQ (Bengaluru), batch S20",
+        "evidence": "API Platform for Banking Integrations (Plaid for India and APAC)",
+        "date_checked": "2026-12-05"
+      },
+      {
+        "url": "https://decentro.tech/about",
+        "source_name": "Decentro About page",
+        "supports": "founders, backgrounds, LinkedIn links",
+        "evidence": "Fintech entrepreneur with experience across payments, banking & security.",
+        "date_checked": "2026-12-05"
+      },
+      {
+        "url": "https://decentro.tech/",
+        "source_name": "Decentro homepage",
+        "supports": "description, emails, registered address (Gurugram)",
+        "evidence": "a one-stop platform where you can integrate with desired banking APIs or SDKs",
+        "date_checked": "2026-12-05"
+      }
+    ]
+  },
+  {
+    "name": "DeepTek",
+    "website": "https://www.deeptek.ai",
+    "description": "DeepTek builds radiology AI for reporting, imaging workflow and screening, including chest X-ray AI, AI-assisted reports, cloud PACS (Augmento) and AI TB screening (Genki).",
+    "sector": "AI / ML",
+    "stage": "Unknown",
+    "headquarters": "Pune",
+    "profile_url": null,
+    "source_url": "https://deeptek.ai/",
+    "founders": [
+      {
+        "name": "Amit Kharat",
+        "designation": "Co-founder",
+        "background": "Holds a DNB and PhD in Radiology.",
+        "linkedin_url": null,
+        "other_links": [],
+        "source_url": "https://yourstory.com/2020/02/healthcare-startup-deeptek-1m-revenue-radiology-image-analysis",
+        "evidence": "says Amit Kharat, one of the Co-founders."
+      },
+      {
+        "name": "Ajit Patil",
+        "designation": "Co-founder",
+        "background": "Master's degree from IIT Kharagpur in Industrial Engineering and Operations Research; co-founded Japan-focused software services firm Vertex Software.",
+        "linkedin_url": null,
+        "other_links": [],
+        "source_url": "https://yourstory.com/2020/02/healthcare-startup-deeptek-1m-revenue-radiology-image-analysis",
+        "evidence": "His fellow Co-founder, Ajit Patil, has a Master's degree from IIT-Kharagpur"
+      },
+      {
+        "name": "Aniruddha Pant",
+        "designation": "Co-founder",
+        "background": "PhD from the University of California at Berkeley; data science expert with experience in deep learning for medical image processing.",
+        "linkedin_url": null,
+        "other_links": [],
+        "source_url": "https://yourstory.com/2020/02/healthcare-startup-deeptek-1m-revenue-radiology-image-analysis",
+        "evidence": "Founded in 2018 by Amit Kharat, Ajit Patil, and Aniruddha Pant"
+      }
+    ],
+    "contacts": [
+      {
+        "founder_name": null,
+        "email": "info@deeptek.ai",
+        "contact_type": "company_general",
+        "source_url": "https://deeptek.ai/",
+        "evidence": "\"email\": \"info@deeptek.ai\" (schema.org Organization data on official homepage)"
+      }
+    ],
+    "sources": [
+      {
+        "url": "https://deeptek.ai/",
+        "source_name": "DeepTek homepage (schema.org data)",
+        "supports": "description, HQ address, email",
+        "evidence": "\"addressLocality\": \"Pune\"",
+        "date_checked": "2026-12-05",
+        "notes": "Sources disagree on founding year (2017 vs 2018) and number of founders (2 vs 3)."
+      },
+      {
+        "url": "https://yourstory.com/2020/02/healthcare-startup-deeptek-1m-revenue-radiology-image-analysis",
+        "source_name": "YourStory",
+        "supports": "founders, backgrounds, HQ",
+        "evidence": "Pune-based startup DeepTek focusses on radiology services",
+        "date_checked": "2026-12-05"
+      },
+      {
+        "url": "https://inc42.com/buzz/tata-capital-healthcare-fund-ii-marks-its-first-investment-in-healthcare-with-10-mn-infusion-in-healthtech-deeptek",
+        "source_name": "Inc42",
+        "supports": "funding (round not named)",
+        "evidence": "With this round, DeepTek has raised a total of over $10 Mn in funding.",
+        "date_checked": "2026-12-05"
+      }
+    ]
+  },
+  {
+    "name": "Fractal Analytics",
+    "website": "https://fractal.ai",
+    "description": "Fractal is an enterprise AI and analytics company providing AI consulting, strategy and scalable AI solutions to large enterprises; it listed on Indian stock exchanges in 2026.",
+    "sector": "AI / ML",
+    "stage": "Public",
+    "headquarters": "Mumbai",
+    "profile_url": null,
+    "source_url": "https://fractal.ai/about-us",
+    "founders": [
+      {
+        "name": "Srikanth Velamakanni",
+        "designation": "Co-founder; Whole-Time Director and Group Chief Executive and Executive Vice-Chairman",
+        "background": null,
+        "linkedin_url": null,
+        "other_links": [],
+        "source_url": "https://en.wikipedia.org/wiki/Fractal_Analytics",
+        "evidence": "Fractal Analytics was founded in 2000 in Mumbai by Srikanth Velamakanni, Pranay Agrawal, Nirmal Palaparthi, Pradeep Suryanarayan and Ramakrishna Reddy."
+      },
+      {
+        "name": "Pranay Agrawal",
+        "designation": "Co-founder; Non-Executive Director and Chief Executive Officer, Fractal USA",
+        "background": null,
+        "linkedin_url": null,
+        "other_links": [],
+        "source_url": "https://en.wikipedia.org/wiki/Fractal_Analytics",
+        "evidence": "Fractal Analytics was founded in 2000 in Mumbai by Srikanth Velamakanni, Pranay Agrawal, Nirmal Palaparthi, Pradeep Suryanarayan and Ramakrishna Reddy."
+      }
+    ],
+    "contacts": [],
+    "sources": [
+      {
+        "url": "https://fractal.ai/about-us",
+        "source_name": "Fractal - About Us",
+        "supports": "current designations, listing",
+        "evidence": "Fractal listed on the National Stock Exchange (NSE) and Bombay Stock Exchange (BSE)",
+        "date_checked": "2026-12-05",
+        "notes": "Global HQ New York per official site; Mumbai per Wikipedia. Only founders with sourced current roles listed."
+      },
+      {
+        "url": "https://fractal.ai/",
+        "source_name": "Fractal homepage",
+        "supports": "description",
+        "evidence": "Fractal is a leading AI consulting firm delivering scalable enterprise AI solutions and strategy.",
+        "date_checked": "2026-12-05"
+      },
+      {
+        "url": "https://en.wikipedia.org/wiki/Fractal_Analytics",
+        "source_name": "Wikipedia",
+        "supports": "founders, HQ, IPO",
+        "evidence": "is an artificial intelligence and data analytics company based in Mumbai, India, with a second headquarter in New York City.",
+        "date_checked": "2026-12-05"
+      }
+    ]
+  },
+  {
+    "name": "Gnani.ai",
+    "website": "https://gnani.ai",
+    "description": "Gnani AI builds its own speech and language models and the enterprise AI agents that run on them across voice, WhatsApp and chat, serving 250+ enterprises.",
+    "sector": "Conversational AI",
+    "stage": "Series B",
+    "headquarters": "Bengaluru",
+    "profile_url": null,
+    "source_url": "https://gnani.ai/about-us/",
+    "founders": [
+      {
+        "name": "Ganesh Gopalan",
+        "designation": "Co-Founder & CEO",
+        "background": null,
+        "linkedin_url": "https://www.linkedin.com/in/ganesh-gopalan/",
+        "other_links": [],
+        "source_url": "https://gnani.ai/about-us/",
+        "evidence": "Meet the Leadership Ganesh Gopalan Co-Founder & CEO"
+      },
+      {
+        "name": "Ananth Nagaraj",
+        "designation": "Co-Founder & CTO",
+        "background": null,
+        "linkedin_url": "https://www.linkedin.com/in/ananth-nagaraj-gnani/",
+        "other_links": [],
+        "source_url": "https://gnani.ai/about-us/",
+        "evidence": "Ananth Nagaraj Co-Founder & CTO"
+      },
+      {
+        "name": "Bharath Shankar",
+        "designation": "Co-Founder and Chief Product & Engineering Officer",
+        "background": null,
+        "linkedin_url": "https://www.linkedin.com/in/bharath-shankar-143b1914/",
+        "other_links": [],
+        "source_url": "https://gnani.ai/about-us/",
+        "evidence": "Bharath Shankar Co-Founder and Chief Product & Engineering Officer"
+      }
+    ],
+    "contacts": [
+      {
+        "founder_name": null,
+        "email": "hello@gnani.ai",
+        "contact_type": "company_general",
+        "source_url": "https://gnani.ai/about-us/",
+        "evidence": "\"email\": \"hello@gnani.ai\", \"contactType\": \"sales\" (schema.org contactPoint on official site)"
+      }
+    ],
+    "sources": [
+      {
+        "url": "https://gnani.ai/about-us/",
+        "source_name": "Gnani.ai - About Us",
+        "supports": "founders, designations, LinkedIn links, HQ, founding year",
+        "evidence": "Founded in Bengaluru",
+        "date_checked": "2026-12-05"
+      },
+      {
+        "url": "https://gnani.ai/",
+        "source_name": "Gnani.ai homepage",
+        "supports": "description",
+        "evidence": "Gnani AI builds its own language and speech models and the enterprise AI agents that run on them",
+        "date_checked": "2026-12-05"
+      },
+      {
+        "url": "https://inc42.com/buzz/gnani-ai-raises-10-mn-to-build-sovereign-ai-voice-agents/",
+        "source_name": "Inc42",
+        "supports": "stage (Series B), founders",
+        "evidence": "has raised $10 Mn (around ₹94 Cr) in its Series B funding round led by Aavishkaar Capital",
+        "date_checked": "2026-12-05"
+      }
+    ]
+  },
+  {
+    "name": "Haptik",
+    "website": "https://www.haptik.ai",
+    "description": "Haptik (Jio Haptik) builds enterprise-grade conversational AI agents for customer experience, with a no/low-code builder for deploying them at scale. It is part of Jio Platforms.",
+    "sector": "Conversational AI",
+    "stage": "Unknown",
+    "headquarters": "Mumbai",
+    "profile_url": null,
+    "source_url": "https://www.haptik.ai/about-us",
+    "founders": [
+      {
+        "name": "Aakrit Vaish",
+        "designation": "Co-Founder",
+        "background": null,
+        "linkedin_url": null,
+        "other_links": [],
+        "source_url": "https://www.haptik.ai/about-us",
+        "evidence": "Founders Aakrit Vaish Co-Founder"
+      },
+      {
+        "name": "Swapan Rajdev",
+        "designation": "Co-Founder",
+        "background": null,
+        "linkedin_url": null,
+        "other_links": [],
+        "source_url": "https://www.haptik.ai/about-us",
+        "evidence": "Swapan Rajdev Co-Founder"
+      }
+    ],
+    "contacts": [
+      {
+        "founder_name": null,
+        "email": "hello@haptik.ai",
+        "contact_type": "company_general",
+        "source_url": "https://www.haptik.ai/contact-us",
+        "evidence": "For general queries: hello@haptik.ai"
+      },
+      {
+        "founder_name": null,
+        "email": "enterprise@haptik.ai",
+        "contact_type": "company_general",
+        "source_url": "https://www.haptik.ai/contact-us",
+        "evidence": "For business inquires: enterprise@haptik.ai"
+      }
+    ],
+    "sources": [
+      {
+        "url": "https://www.haptik.ai/about-us",
+        "source_name": "Haptik - About Us",
+        "supports": "founders, ownership",
+        "evidence": "Haptik is a part of Jio Platforms Limited, who acquired majority shareholding in the company in a $100 million transaction in early 2019.",
+        "date_checked": "2026-12-05"
+      },
+      {
+        "url": "https://www.haptik.ai/contact-us",
+        "source_name": "Haptik - Contact Us",
+        "supports": "India office (HQ city), emails",
+        "evidence": "Jio Haptik Technologies Limited 8th Floor, Cello Triumph, Goregaon East, Mumbai 400063",
+        "date_checked": "2026-12-05"
+      },
+      {
+        "url": "https://www.haptik.ai/",
+        "source_name": "Haptik homepage",
+        "supports": "description",
+        "evidence": "Get started with building enterprise-grade Conversational AI Agents powered by Jio Haptik's No/Low-Code Builder",
+        "date_checked": "2026-12-05"
+      }
+    ]
+  },
+  {
+    "name": "Hasura (now PromptQL)",
+    "website": "https://hasura.io",
+    "description": "Hasura created the Hasura GraphQL Engine and Data Delivery Network for API-layer data access; the team now builds PromptQL, a product aimed at making AI dependable when working with an organization's data.",
+    "sector": "Developer Tools",
+    "stage": "Series C+",
+    "headquarters": "Bengaluru (also San Francisco)",
+    "profile_url": null,
+    "source_url": "https://promptql.io/about",
+    "founders": [
+      {
+        "name": "Tanmai Gopal",
+        "designation": "Co-founder and CEO",
+        "background": "Had just finished a master's degree in computer science when the company was started (per Hasura's founding blog post).",
+        "linkedin_url": null,
+        "other_links": [],
+        "source_url": "https://techcrunch.com/?p=2274973",
+        "evidence": "Hasura founders (L-R) Tanmai Gopal, CEO, and Rajoshi Ghosh, COO."
+      },
+      {
+        "name": "Rajoshi Ghosh",
+        "designation": "Co-founder and COO",
+        "background": null,
+        "linkedin_url": null,
+        "other_links": [],
+        "source_url": "https://techcrunch.com/?p=2274973",
+        "evidence": "Hasura co-founder and COO"
+      }
+    ],
+    "contacts": [],
+    "sources": [
+      {
+        "url": "https://promptql.io/about",
+        "source_name": "PromptQL (official About page; hasura.io/about redirects here)",
+        "supports": "name/rebrand, description, total funding",
+        "evidence": "PromptQL is built by the team at Hasura.",
+        "date_checked": "2026-12-05",
+        "notes": "hasura.io about page now redirects to promptql.io."
+      },
+      {
+        "url": "https://techcrunch.com/?p=2274973",
+        "source_name": "TechCrunch",
+        "supports": "founders and titles, Series C",
+        "evidence": "Hasura founders (L-R) Tanmai Gopal, CEO, and Rajoshi Ghosh, COO.",
+        "date_checked": "2026-12-05"
+      },
+      {
+        "url": "https://inc42.com/buzz/nexus-backed-hasura-raises-25mn-in-series-b-funding-from-lightspeed-others",
+        "source_name": "Inc42",
+        "supports": "HQ (San Francisco and Bengaluru)",
+        "evidence": "San Francisco and Bengaluru-based Hasura",
+        "date_checked": "2026-12-05"
+      },
+      {
+        "url": "https://india.entrepreneur.com/news-and-trends/open-source-startup-hasura-enters-unicorn-club/420063",
+        "source_name": "Entrepreneur India",
+        "supports": "latest stated round: Series C",
+        "evidence": "The Series C round brings the total capital raised by Hasura to $136.5 million",
+        "date_checked": "2026-12-05"
+      },
+      {
+        "url": "https://hasura.io/blog/hasura-year-one-50def1cc7b73",
+        "source_name": "Hasura blog (official)",
+        "supports": "Tanmai Gopal background; Rajoshi Ghosh signs as co-founder",
+        "evidence": "had just finished his master's degree in computer science from one of India's best engineering colleges",
+        "date_checked": "2026-12-05"
+      }
+    ]
+  },
+  {
+    "name": "Hevo Data",
+    "website": "https://hevodata.com",
+    "description": "Hevo is an automated, no-code unified data platform that moves data into a company's warehouse so it can understand its users and customers better.",
+    "sector": "Enterprise Software",
+    "stage": "Series B",
+    "headquarters": "Bengaluru (also San Francisco)",
+    "profile_url": null,
+    "source_url": "https://hevodata.com/",
+    "founders": [
+      {
+        "name": "Manish Jethani",
+        "designation": "Co-founder and CEO",
+        "background": "Previously ran the startup SpoonJoy, which he sold to Grofers (per TechCrunch).",
+        "linkedin_url": null,
+        "other_links": [],
+        "source_url": "https://techcrunch.com/?p=2249176",
+        "evidence": "Manish Jethani, co-founder and chief executive of the startup"
+      },
+      {
+        "name": "Sourabh Agarwal",
+        "designation": "Co-founder",
+        "background": null,
+        "linkedin_url": null,
+        "other_links": [],
+        "source_url": "https://inc42.com/buzz/hevo-data-grabs-30-mn-funding-from-sequoia-capital-qualgro/",
+        "evidence": "Founded by Manish Jethani and Sourabh Agarwal in 2017"
+      }
+    ],
+    "contacts": [],
+    "sources": [
+      {
+        "url": "https://hevodata.com/",
+        "source_name": "Hevo Data (official homepage, Organization JSON-LD)",
+        "supports": "description, Bengaluru office address",
+        "evidence": "Hevo is an Automated Unified Data Platform that helps companies understand their users and customers better.",
+        "date_checked": "2026-12-05"
+      },
+      {
+        "url": "https://techcrunch.com/?p=2249176",
+        "source_name": "TechCrunch",
+        "supports": "CEO, background, HQ, Series B",
+        "evidence": "San Francisco and Bangalore-headquartered startup",
+        "date_checked": "2026-12-05"
+      },
+      {
+        "url": "https://inc42.com/buzz/hevo-data-grabs-30-mn-funding-from-sequoia-capital-qualgro/",
+        "source_name": "Inc42",
+        "supports": "founders, Series B",
+        "evidence": "has raised $30 Mn in a Series B funding round led by Sequoia Capital",
+        "date_checked": "2026-12-05"
+      }
+    ]
+  },
+  {
+    "name": "IDfy",
+    "website": "https://www.idfy.com",
+    "description": "Identity verification and trust infrastructure provider that helps businesses manage the trust lifecycle of customers, workforce and partners.",
+    "sector": "Fintech Infrastructure",
+    "stage": "Series C+",
+    "headquarters": "Mumbai",
+    "profile_url": null,
+    "source_url": "https://www.idfy.com/",
+    "founders": [
+      {
+        "name": "Ashok Hariharan",
+        "designation": "Co-founder & Chief Executive Officer",
+        "background": null,
+        "linkedin_url": null,
+        "other_links": [],
+        "source_url": "https://inc42.com/?p=548632",
+        "evidence": "Founded in 2011 by Hariharan and Vineet Jawa"
+      },
+      {
+        "name": "Vineet Jawa",
+        "designation": "Co-founder",
+        "background": null,
+        "linkedin_url": null,
+        "other_links": [],
+        "source_url": "https://inc42.com/?p=548632",
+        "evidence": "Founded in 2011 by Hariharan and Vineet Jawa"
+      }
+    ],
+    "contacts": [
+      {
+        "founder_name": null,
+        "email": "support@idfy.com",
+        "contact_type": "company_general",
+        "source_url": "https://www.idfy.com/idfy-contact-us/",
+        "evidence": "support@idfy.com"
+      }
+    ],
+    "sources": [
+      {
+        "url": "https://www.idfy.com/",
+        "source_name": "IDfy homepage",
+        "supports": "name, description, email",
+        "evidence": "Asia's leading TrustStack.",
+        "date_checked": "2026-12-05",
+        "notes": "Founder surname and HQ from Inc42 (Feb 2026); official story page gives first names only."
+      },
+      {
+        "url": "https://www.idfy.com/idfy-story/",
+        "source_name": "IDfy story page",
+        "supports": "founders (first names)",
+        "evidence": "Ashok and Vineet decided to bring this idea into reality.",
+        "date_checked": "2026-12-05"
+      },
+      {
+        "url": "https://www.idfy.com/team-overview/",
+        "source_name": "IDfy team page",
+        "supports": "Ashok Hariharan title",
+        "evidence": "Ashok Hariharan, Chief Executive Officer",
+        "date_checked": "2026-12-05"
+      },
+      {
+        "url": "https://inc42.com/?p=548632",
+        "source_name": "Inc42 (Feb 2026)",
+        "supports": "HQ (Mumbai), founders, stage (Series F)",
+        "evidence": "The Mumbai-based fraud detection startup",
+        "date_checked": "2026-12-05"
+      },
+      {
+        "url": "https://www.idfy.com/idfy-contact-us/",
+        "source_name": "IDfy Contact page",
+        "supports": "email, Mumbai office",
+        "evidence": "Skyline Icon, Unit no. 801 – 804, Chimat Pada, Marol, Andheri East, Mumbai – 400059",
+        "date_checked": "2026-12-05"
+      }
+    ]
+  },
+  {
+    "name": "Juspay",
+    "website": "https://juspay.io",
+    "description": "Payments technology company that engineers payment orchestration and global payment coverage for large enterprises.",
+    "sector": "Fintech Infrastructure",
+    "stage": "Series C+",
+    "headquarters": "Bengaluru",
+    "profile_url": null,
+    "source_url": "https://juspay.io/about",
+    "founders": [
+      {
+        "name": "Vimal Kumar",
+        "designation": "Co-founder & CEO",
+        "background": "Per Juspay, he saw UPI when it was still a concept and committed to helping build the system.",
+        "linkedin_url": null,
+        "other_links": [],
+        "source_url": "https://juspay.io/about.md",
+        "evidence": "The company was co-founded by Vimal Kumar (CEO) and Sheetal Lalwani (COO), and is headquartered in Bengaluru, India."
+      },
+      {
+        "name": "Sheetal Lalwani",
+        "designation": "Co-founder & COO",
+        "background": null,
+        "linkedin_url": null,
+        "other_links": [],
+        "source_url": "https://juspay.io/about.md",
+        "evidence": "Sheetal Lalwani, Co-founder & COO, Juspay"
+      }
+    ],
+    "contacts": [],
+    "sources": [
+      {
+        "url": "https://juspay.io/about",
+        "source_name": "Juspay About page",
+        "supports": "description, HQ",
+        "evidence": "Headquartered in Bangalore",
+        "date_checked": "2026-12-05"
+      },
+      {
+        "url": "https://juspay.io/about.md",
+        "source_name": "Juspay About page (markdown)",
+        "supports": "founders, HQ, stage (Series D follow-on, Jan 2026)",
+        "evidence": "$50 million Series D follow-on round led by WestBridge Capital, valuing Juspay at $1.2 billion.",
+        "date_checked": "2026-12-05"
+      }
+    ]
+  },
+  {
+    "name": "Keka HR",
+    "website": "https://www.keka.com",
+    "description": "Unified people platform combining HR, payroll and talent management, aimed at SMEs.",
+    "sector": "HR Tech",
+    "stage": "Series A",
+    "headquarters": "Hyderabad",
+    "profile_url": null,
+    "source_url": "https://www.keka.com/about-us",
+    "founders": [
+      {
+        "name": "Vijay Yalamanchili",
+        "designation": "Founder & CEO",
+        "background": "Founded Keka in 2015 (per Inc42); company was bootstrapped before its 2022 Series A.",
+        "linkedin_url": null,
+        "other_links": [],
+        "source_url": "https://inc42.com/buzz/keka-raises-57-mn-funding-help-smes-automate-hr-functions/",
+        "evidence": "Vijay Yalamanchilli founded Keka in 2015"
+      }
+    ],
+    "contacts": [],
+    "sources": [
+      {
+        "url": "https://www.keka.com/about-us",
+        "source_name": "Keka About page",
+        "supports": "description",
+        "evidence": "The unified people platform: HR, payroll and talent in one core system.",
+        "date_checked": "2026-12-05",
+        "notes": "Series A (Nov 2022, Inc42); later rounds could not be confirmed."
+      },
+      {
+        "url": "https://inc42.com/buzz/keka-raises-57-mn-funding-help-smes-automate-hr-functions/",
+        "source_name": "Inc42 (Nov 2022)",
+        "supports": "HQ (Hyderabad), founder, stage (Series A led by WestBridge)",
+        "evidence": "Keka has raised $57 Mn in its Series A funding round led by Westbridge Capital",
+        "date_checked": "2026-12-05"
+      },
+      {
+        "url": "https://www.keka.com/keka-secures-indias-largest-series-a-saas-funding-with-57m-dollars",
+        "source_name": "Keka blog",
+        "supports": "founder as CEO, Series A",
+        "evidence": "CEO of Keka",
+        "date_checked": "2026-12-05"
+      }
+    ]
+  },
+  {
+    "name": "Keploy",
+    "website": "https://keploy.io",
+    "description": "Keploy is a testing tool that records real traffic and replays it as reliable tests, with the mission of ending regressions.",
+    "sector": "Developer Tools",
+    "stage": "Unknown",
+    "headquarters": "New Delhi",
+    "profile_url": null,
+    "source_url": "https://inc42.com/company/keploy/",
+    "founders": [
+      {
+        "name": "Neha Gupta",
+        "designation": "Founder",
+        "background": null,
+        "linkedin_url": null,
+        "other_links": [],
+        "source_url": "https://keploy.io/about",
+        "evidence": "our founder, Neha Gupta"
+      },
+      {
+        "name": "Shubham Jain",
+        "designation": "Founder",
+        "background": null,
+        "linkedin_url": null,
+        "other_links": [],
+        "source_url": "https://inc42.com/company/keploy/people/",
+        "evidence": "Keploy was founded by Neha Gupta, Shubham Jain."
+      }
+    ],
+    "contacts": [
+      {
+        "founder_name": null,
+        "email": "hello@keploy.io",
+        "contact_type": "company_general",
+        "source_url": "https://keploy.io/about",
+        "evidence": "hello@keploy.io"
+      },
+      {
+        "founder_name": null,
+        "email": "support@keploy.io",
+        "contact_type": "company_general",
+        "source_url": "https://keploy.io/about",
+        "evidence": "support@keploy.io"
+      }
+    ],
+    "sources": [
+      {
+        "url": "https://keploy.io/about",
+        "source_name": "Keploy (official About page)",
+        "supports": "description, founder Neha Gupta, contact emails",
+        "evidence": "Record real traffic, replay it as reliable tests.",
+        "date_checked": "2026-12-05",
+        "notes": "HQ (New Delhi) and co-founder Shubham Jain sourced from Inc42 only; official site names Neha Gupta."
+      },
+      {
+        "url": "https://inc42.com/company/keploy/",
+        "source_name": "Inc42 company profile",
+        "supports": "HQ New Delhi, founded 2021, founders",
+        "evidence": "Keploy is headquartered in New Delhi, India.",
+        "date_checked": "2026-12-05"
+      },
+      {
+        "url": "https://inc42.com/company/keploy/people/",
+        "source_name": "Inc42 people page",
+        "supports": "founders",
+        "evidence": "Keploy was founded by Neha Gupta, Shubham Jain.",
+        "date_checked": "2026-12-05"
+      }
+    ]
+  },
+  {
+    "name": "Kissflow",
+    "website": "https://kissflow.com",
+    "description": "Low-code platform that enterprises use to build internal process applications on a single platform.",
+    "sector": "Enterprise Software",
+    "stage": "Unknown",
+    "headquarters": "Chennai",
+    "profile_url": null,
+    "source_url": "https://kissflow.com/about-us/",
+    "founders": [
+      {
+        "name": "Suresh Sambandam",
+        "designation": "CEO & Founder",
+        "background": "First-generation entrepreneur holding three US patents; co-founded SaaSBoomi, a SaaS founders community.",
+        "linkedin_url": "https://www.linkedin.com/in/sureshsambandam/",
+        "other_links": [],
+        "source_url": "https://kissflow.com/about-us/",
+        "evidence": "Suresh is a first-generation entrepreneur well-known for putting India on the global SaaS map."
+      }
+    ],
+    "contacts": [
+      {
+        "founder_name": null,
+        "email": "india@kissflow.com",
+        "contact_type": "company_general",
+        "source_url": "https://kissflow.com/contact-us/",
+        "evidence": "india@kissflow.com"
+      }
+    ],
+    "sources": [
+      {
+        "url": "https://kissflow.com/about-us/",
+        "source_name": "Kissflow About page",
+        "supports": "description, founder, LinkedIn link",
+        "evidence": "At Kissflow, we believe that the most powerful solutions are the simple ones.",
+        "date_checked": "2026-12-05"
+      },
+      {
+        "url": "https://kissflow.com/contact-us/",
+        "source_name": "Kissflow Contact page",
+        "supports": "HQ (Chennai), email",
+        "evidence": "HQ: Chennai, India",
+        "date_checked": "2026-12-05"
+      }
+    ]
+  },
+  {
+    "name": "M2P Fintech",
+    "website": "https://m2pfintech.com",
+    "description": "Fintech infrastructure company founded in 2014 that acts as a technology layer between banks, fintechs and financial institutions, helping businesses embed financial services.",
+    "sector": "Fintech Infrastructure",
+    "stage": "Unknown",
+    "headquarters": "Chennai",
+    "profile_url": null,
+    "source_url": "https://m2pfintech.com/about-us/",
+    "founders": [
+      {
+        "name": "Madhusudanan R",
+        "designation": "Co-Founder",
+        "background": null,
+        "linkedin_url": null,
+        "other_links": [],
+        "source_url": "https://m2pfintech.com/about-us/",
+        "evidence": "Madhusudanan R, Co-Founder"
+      },
+      {
+        "name": "Muthukumar A",
+        "designation": "Co-Founder",
+        "background": null,
+        "linkedin_url": null,
+        "other_links": [],
+        "source_url": "https://m2pfintech.com/about-us/",
+        "evidence": "Muthukumar A, Co-Founder"
+      },
+      {
+        "name": "Prabhu R",
+        "designation": "Co-Founder",
+        "background": "Heads Ops and InfoSec at M2P (per company page).",
+        "linkedin_url": null,
+        "other_links": [],
+        "source_url": "https://m2pfintech.com/about-us/",
+        "evidence": "A deep space tech enthusiast, Prabhu heads Ops and InfoSec."
+      }
+    ],
+    "contacts": [
+      {
+        "founder_name": null,
+        "email": "help@m2pfintech.com",
+        "contact_type": "company_general",
+        "source_url": "https://m2pfintech.com/contact-us/",
+        "evidence": "Please reach out to help@m2pfintech.com to subscribe to our newsletter."
+      }
+    ],
+    "sources": [
+      {
+        "url": "https://m2pfintech.com/about-us/",
+        "source_name": "M2P About page",
+        "supports": "description, founders",
+        "evidence": "Founded in 2014 by industry insiders with a passion for all things fintech",
+        "date_checked": "2026-12-05"
+      },
+      {
+        "url": "https://m2pfintech.com/contact-us/",
+        "source_name": "M2P Contact page",
+        "supports": "HQ (registered address Chennai), email",
+        "evidence": "M2P Fintech (Registered Address) 3rd Floor, MM Complex 30/10 Hopman Street, 2nd Street Alandur, Chennai - 600016",
+        "date_checked": "2026-12-05"
+      }
+    ]
+  },
+  {
+    "name": "Mad Street Den (Vue.ai)",
+    "website": "https://www.vue.ai",
+    "description": "Mad Street Den is an enterprise AI company; its Vue.ai product is an AI orchestration platform that helps technical and business teams adopt AI across an organization.",
+    "sector": "AI / ML",
+    "stage": "Series C+",
+    "headquarters": "Chennai",
+    "profile_url": null,
+    "source_url": "https://www.vue.ai/about-us",
+    "founders": [
+      {
+        "name": "Ashwini Asokan",
+        "designation": "Chief Executive Officer",
+        "background": null,
+        "linkedin_url": null,
+        "other_links": [],
+        "source_url": "https://www.vue.ai/about-us",
+        "evidence": "Founding Team Ashwini Asokan Chief Executive Officer"
+      },
+      {
+        "name": "Anand Chandrasekaran",
+        "designation": "Chief Technology Officer",
+        "background": null,
+        "linkedin_url": null,
+        "other_links": [],
+        "source_url": "https://www.vue.ai/about-us",
+        "evidence": "Dr. Anand Chandrasekaran Chief Technology Officer"
+      },
+      {
+        "name": "Costa Colbert",
+        "designation": "Chief Scientist",
+        "background": null,
+        "linkedin_url": null,
+        "other_links": [],
+        "source_url": "https://www.vue.ai/about-us",
+        "evidence": "Dr. Costa Colbert Chief Scientist"
+      }
+    ],
+    "contacts": [
+      {
+        "founder_name": null,
+        "email": "press@vue.ai",
+        "contact_type": "company_general",
+        "source_url": "https://www.vue.ai/about-us",
+        "evidence": "Press Enquiries press@vue.ai"
+      },
+      {
+        "founder_name": null,
+        "email": "sales@madstreetden.com",
+        "contact_type": "company_general",
+        "source_url": "https://www.vue.ai/about-us",
+        "evidence": "CHENNAI 45, 3rd St, Abhiramapuram, Chennai, India 600 018 CONTACT +91 44 24991995 sales@madstreetden.com"
+      }
+    ],
+    "sources": [
+      {
+        "url": "https://www.vue.ai/about-us",
+        "source_name": "Vue.ai - About Us",
+        "supports": "description, founding team, Chennai office, emails",
+        "evidence": "Vue.ai's holding company, Mad Street Den, is an Enterprise AI company",
+        "date_checked": "2026-12-05",
+        "notes": "YourStory calls it California-headquartered; Chennai is its Indian base. Unverified acquisition claims not used."
+      },
+      {
+        "url": "https://yourstory.com/2023/01/mad-street-den-raises-30-million-series-c-funding-avatar-growth-capital",
+        "source_name": "YourStory",
+        "supports": "stage (Series C), founder role",
+        "evidence": "raised $30 million in a Series C funding round led by Avatar Growth Capital",
+        "date_checked": "2026-12-05"
+      }
+    ]
+  },
+  {
+    "name": "MoEngage",
+    "website": "https://www.moengage.com",
+    "description": "Customer engagement platform used by consumer brands across 75 countries.",
+    "sector": "Marketing Tech",
+    "stage": "Series C+",
+    "headquarters": "Bengaluru",
+    "profile_url": null,
+    "source_url": "https://techcrunch.com/2025/12/16/weeks-after-raising-100m-investors-pump-another-180m-into-hot-indian-startup-moengage",
+    "founders": [
+      {
+        "name": "Raviteja Dodda",
+        "designation": "Founder & CEO",
+        "background": null,
+        "linkedin_url": null,
+        "other_links": [],
+        "source_url": "https://analyticsindiamag.com/ai-news-updates/bengaluru-based-customer-analytics-firm-moengage-raises-25-million",
+        "evidence": "Raviteja Dodda, Founder & CEO, MoEngage"
+      },
+      {
+        "name": "Yashwanth Kumar",
+        "designation": "Co-founder",
+        "background": null,
+        "linkedin_url": null,
+        "other_links": [],
+        "source_url": "https://analyticsindiamag.com/ai-news-updates/bengaluru-based-customer-analytics-firm-moengage-raises-25-million",
+        "evidence": "Founded by IIT Kharagpur alumnus, Raviteja Dodda and Yashwanth Kumar."
+      }
+    ],
+    "contacts": [],
+    "sources": [
+      {
+        "url": "https://techcrunch.com/2025/12/16/weeks-after-raising-100m-investors-pump-another-180m-into-hot-indian-startup-moengage",
+        "source_name": "TechCrunch (Dec 2025)",
+        "supports": "description, HQ (Bengaluru and San Francisco), CEO, stage (Series F)",
+        "evidence": "a customer engagement platform used by consumer brands across 75 countries",
+        "date_checked": "2026-12-05"
+      },
+      {
+        "url": "https://analyticsindiamag.com/ai-news-updates/bengaluru-based-customer-analytics-firm-moengage-raises-25-million",
+        "source_name": "Analytics India Magazine",
+        "supports": "founders, Bengaluru base",
+        "evidence": "Founded by IIT Kharagpur alumnus, Raviteja Dodda and Yashwanth Kumar.",
+        "date_checked": "2026-12-05"
+      }
+    ]
+  },
+  {
+    "name": "Neysa",
+    "website": "https://neysa.ai",
+    "description": "Neysa runs an AI acceleration cloud in India, providing GPU-based infrastructure for training and inference that is deployed and operated within the country.",
+    "sector": "AI Infrastructure",
+    "stage": "Unknown",
+    "headquarters": "Mumbai",
+    "profile_url": null,
+    "source_url": "https://neysa.ai/about-us/",
+    "founders": [
+      {
+        "name": "Sharad Sanghi",
+        "designation": "Co-founder & CEO",
+        "background": null,
+        "linkedin_url": "https://www.linkedin.com/in/sharadsanghi",
+        "other_links": [],
+        "source_url": "https://neysa.ai/about-us/",
+        "evidence": "Sharad Sanghi Co-founder & CEO"
+      },
+      {
+        "name": "Anindya Das",
+        "designation": "Co-founder & CTO",
+        "background": null,
+        "linkedin_url": null,
+        "other_links": [],
+        "source_url": "https://neysa.ai/about-us/",
+        "evidence": "Anindya Das Co-founder & CTO"
+      }
+    ],
+    "contacts": [
+      {
+        "founder_name": null,
+        "email": "hello@neysa.ai",
+        "contact_type": "company_general",
+        "source_url": "https://neysa.ai/contact-us/",
+        "evidence": "General inquiries Company questions, general feedback, anything else. hello@neysa.ai"
+      },
+      {
+        "founder_name": null,
+        "email": "support@neysa.ai",
+        "contact_type": "company_general",
+        "source_url": "https://neysa.ai/contact-us/",
+        "evidence": "Existing customers Technical support, billing, and account questions. support@neysa.ai"
+      },
+      {
+        "founder_name": null,
+        "email": "partners@neysa.ai",
+        "contact_type": "company_general",
+        "source_url": "https://neysa.ai/contact-us/",
+        "evidence": "Partner ISVs, resellers, and technology integrations. partners@neysa.ai"
+      }
+    ],
+    "sources": [
+      {
+        "url": "https://neysa.ai/about-us/",
+        "source_name": "Neysa - About Us",
+        "supports": "founders, designations, LinkedIn link",
+        "evidence": "Sharad Sanghi Co-founder & CEO Anindya Das Co-founder & CTO",
+        "date_checked": "2026-12-05",
+        "notes": "Mumbai is the first office on the contact page, not an explicitly stated HQ."
+      },
+      {
+        "url": "https://neysa.ai/contact-us/",
+        "source_name": "Neysa - Contact Us",
+        "supports": "offices (Mumbai listed first), emails",
+        "evidence": "Our Offices Mumbai LG-B-06-08 (Lower Ground Floor), B-wing, Art Guild House",
+        "date_checked": "2026-12-05"
+      },
+      {
+        "url": "https://neysa.ai/",
+        "source_name": "Neysa homepage",
+        "supports": "description",
+        "evidence": "Neysa offers AI Acceleration Cloud System for fast training & inference on GPUs",
+        "date_checked": "2026-12-05"
+      },
+      {
+        "url": "https://www.blackstone.com/news/press/blackstone-leads-funding-of-over-1-billion-to-neysa-to-work-towards-building-indias-leading-ai-infrastructure-platform/",
+        "source_name": "Blackstone press release",
+        "supports": "funding (round not named), founder role, description",
+        "evidence": "Founded in 2023, Neysa designs and develops AI systems that are deployed and operated within India.",
+        "date_checked": "2026-12-05"
+      }
+    ]
+  },
+  {
+    "name": "Plane",
+    "website": "https://plane.so",
+    "description": "Plane is an open-source project management platform building one connected system for projects, knowledge and service where humans and agents work from shared information.",
+    "sector": "B2B SaaS",
+    "stage": "Seed",
+    "headquarters": "Hyderabad (also Delaware, USA)",
+    "profile_url": null,
+    "source_url": "https://plane.so/about",
+    "founders": [
+      {
+        "name": "Vamsi Kurama",
+        "designation": "Co-founder and CEO",
+        "background": "Plane began as an internal tool for managing clients at a previous IT consulting company where the founders worked (per TechCrunch).",
+        "linkedin_url": null,
+        "other_links": [],
+        "source_url": "https://techcrunch.com/2023/11/28/plane-takes-on-jira-with-open-source-project-management-tools-for-software-teams/",
+        "evidence": "Plane co-founders Vamsi Kurama (CEO) and Vihar Kurama (COO)"
+      },
+      {
+        "name": "Vihar Kurama",
+        "designation": "Co-founder and COO",
+        "background": "Brother of co-founder Vamsi Kurama (per TechCrunch).",
+        "linkedin_url": null,
+        "other_links": [],
+        "source_url": "https://techcrunch.com/2023/11/28/plane-takes-on-jira-with-open-source-project-management-tools-for-software-teams/",
+        "evidence": "Plane co-founders Vamsi Kurama (CEO) and Vihar Kurama (COO)"
+      }
+    ],
+    "contacts": [
+      {
+        "founder_name": null,
+        "email": "squawk@plane.so",
+        "contact_type": "company_general",
+        "source_url": "https://plane.so/blog/plane-raises-4m-seed",
+        "evidence": "squawk@plane.so"
+      }
+    ],
+    "sources": [
+      {
+        "url": "https://plane.so/about",
+        "source_name": "Plane (official About page)",
+        "supports": "description, $4M seed round",
+        "evidence": "$4M seed round",
+        "date_checked": "2026-12-05"
+      },
+      {
+        "url": "https://plane.so/blog/plane-raises-4m-seed",
+        "source_name": "Plane blog (official)",
+        "supports": "founders, Delaware/India HQ, seed round, contact email",
+        "evidence": "Founded in November, 2022 by brothers Vamsi Kurama and Vihar Kurama,",
+        "date_checked": "2026-12-05"
+      },
+      {
+        "url": "https://techcrunch.com/2023/11/28/plane-takes-on-jira-with-open-source-project-management-tools-for-software-teams/",
+        "source_name": "TechCrunch",
+        "supports": "founder titles, background",
+        "evidence": "Plane co-founders Vamsi Kurama (CEO) and Vihar Kurama (COO)",
+        "date_checked": "2026-12-05"
+      },
+      {
+        "url": "https://news.ventureintelligence.com/private-equity/open-source-project-mgmt-s'ware-platform-plane-raises-$4-m-from-oss-capital",
+        "source_name": "Venture Intelligence",
+        "supports": "HQ Hyderabad",
+        "evidence": "Hyderabad- and Delaware, USA-headquartered",
+        "date_checked": "2026-12-05"
+      }
+    ]
+  },
+  {
+    "name": "Postman",
+    "website": "https://www.postman.com",
+    "description": "Postman is an API platform for building and using APIs. The company was founded in Bangalore and is now headquartered in San Francisco.",
+    "sector": "Developer Tools",
+    "stage": "Series C+",
+    "headquarters": "San Francisco (founded in Bangalore; India office in Bangalore)",
+    "profile_url": null,
+    "source_url": "https://www.postman.com/company/about-postman/",
+    "founders": [
+      {
+        "name": "Abhinav Asthana",
+        "designation": "CEO and co-founder",
+        "background": "Software engineer who started Postman in 2012 as a side project while working at Yahoo Bangalore (per Wikipedia).",
+        "linkedin_url": null,
+        "other_links": [],
+        "source_url": "https://www.postman.com/company/about-postman/",
+        "evidence": "Postman's CEO and co-founder"
+      },
+      {
+        "name": "Ankit Sobti",
+        "designation": "Co-founder",
+        "background": "Former colleague of Abhinav Asthana recruited to work on Postman (per Wikipedia).",
+        "linkedin_url": null,
+        "other_links": [],
+        "source_url": "https://www.postman.com/company/about-postman/",
+        "evidence": "the three founders still lead the company"
+      },
+      {
+        "name": "Abhijit Kane",
+        "designation": "Co-founder",
+        "background": "Former colleague of Abhinav Asthana recruited to work on Postman (per Wikipedia).",
+        "linkedin_url": null,
+        "other_links": [],
+        "source_url": "https://www.postman.com/company/about-postman/",
+        "evidence": "the three founders still lead the company"
+      }
+    ],
+    "contacts": [
+      {
+        "founder_name": null,
+        "email": "info@postman.com",
+        "contact_type": "company_general",
+        "source_url": "https://www.postman.com/company/contact-us/",
+        "evidence": "info@postman.com"
+      }
+    ],
+    "sources": [
+      {
+        "url": "https://www.postman.com/company/about-postman/",
+        "source_name": "Postman (official About page)",
+        "supports": "name, description, founders, HQ, Series D round",
+        "evidence": "Postman is an API platform for building and using APIs.",
+        "date_checked": "2026-12-05",
+        "notes": "Official page: headquartered in San Francisco, founded in Bangalore."
+      },
+      {
+        "url": "https://www.postman.com/company/contact-us/",
+        "source_name": "Postman (official Contact page)",
+        "supports": "contact email, San Francisco HQ and Bangalore office addresses",
+        "evidence": "Building no 310 6th Main Road Indiranagar, Bangalore, Karnataka 560038, India",
+        "date_checked": "2026-12-05"
+      },
+      {
+        "url": "https://en.wikipedia.org/wiki/Postman_(software)",
+        "source_name": "Wikipedia",
+        "supports": "founder backgrounds, founding in Bangalore, Series D",
+        "evidence": "$225 million Series D round",
+        "date_checked": "2026-12-05"
+      }
+    ]
+  },
+  {
+    "name": "Razorpay",
+    "website": "https://razorpay.com",
+    "description": "Full-stack financial solutions company for businesses, offering payment acceptance and disbursement APIs, current accounts and working capital loans.",
+    "sector": "Fintech Infrastructure",
+    "stage": "Unknown",
+    "headquarters": "Bengaluru",
+    "profile_url": "https://www.ycombinator.com/companies/razorpay",
+    "source_url": "https://www.ycombinator.com/companies/razorpay",
+    "founders": [
+      {
+        "name": "Harshil Mathur",
+        "designation": "Founder/CEO",
+        "background": "Alumnus of IIT Roorkee, where he met co-founder Shashank Kumar.",
+        "linkedin_url": null,
+        "other_links": [],
+        "source_url": "https://www.ycombinator.com/companies/razorpay",
+        "evidence": "Harshil Mathur, Founder/CEO. I met Shashank during our time at IIT Roorkee, and our collaboration began there."
+      },
+      {
+        "name": "Shashank Kumar",
+        "designation": "MD & Co-Founder",
+        "background": "Alumnus of IIT Roorkee (per founder bio on YC page).",
+        "linkedin_url": null,
+        "other_links": [],
+        "source_url": "https://www.ycombinator.com/companies/razorpay",
+        "evidence": "MD & Co-Founder"
+      }
+    ],
+    "contacts": [],
+    "sources": [
+      {
+        "url": "https://www.ycombinator.com/companies/razorpay",
+        "source_name": "Y Combinator company page",
+        "supports": "name, description, HQ (Bengaluru), founders, batch W15",
+        "evidence": "India's only full-stack financial solutions company for businesses.",
+        "date_checked": "2026-12-05"
+      },
+      {
+        "url": "https://razorpay.com/about/",
+        "source_name": "Razorpay About page",
+        "supports": "description, HQ address in Bengaluru, founders as IIT Roorkee alumni",
+        "evidence": "Founded by IIT Roorkee alumni, Razorpay aims to revolutionize money management for online businesses.",
+        "date_checked": "2026-12-05"
+      }
+    ]
+  },
+  {
+    "name": "Sarvam AI",
+    "website": "https://www.sarvam.ai",
+    "description": "Sarvam builds a full-stack sovereign AI platform for India, offering speech-to-text, text-to-speech, translation and conversational agents across 22 Indian languages.",
+    "sector": "AI / ML",
+    "stage": "Series B",
+    "headquarters": "Bengaluru",
+    "profile_url": null,
+    "source_url": "https://www.sarvam.ai/about-us",
+    "founders": [
+      {
+        "name": "Vivek Raghavan",
+        "designation": "Co-founder",
+        "background": "Spent more than a decade at UIDAI (the agency behind Aadhaar); previously worked with Pratyush Kumar at AI4Bharat (IIT Madras).",
+        "linkedin_url": null,
+        "other_links": [],
+        "source_url": "https://techcrunch.com/2023/12/06/indias-sarvam-ai-raises-41-million-from-lightspeed-khosla-peak-xv",
+        "evidence": "Vivek Raghavan and Pratyush Kumar co-founded the company"
+      },
+      {
+        "name": "Pratyush Kumar",
+        "designation": "Co-founder",
+        "background": "Previously worked at AI4Bharat, a unit of IIT Madras; per Sarvam, he led the country's open-source AI efforts across Indian languages.",
+        "linkedin_url": null,
+        "other_links": [],
+        "source_url": "https://techcrunch.com/2023/12/06/indias-sarvam-ai-raises-41-million-from-lightspeed-khosla-peak-xv",
+        "evidence": "Vivek Raghavan and Pratyush Kumar co-founded the company"
+      }
+    ],
+    "contacts": [
+      {
+        "founder_name": null,
+        "email": "press@sarvam.ai",
+        "contact_type": "company_general",
+        "source_url": "https://www.sarvam.ai/contact-us",
+        "evidence": "Press / Media (mailto link on Get in Touch page, Cloudflare-protected address press@sarvam.ai)"
+      }
+    ],
+    "sources": [
+      {
+        "url": "https://www.sarvam.ai/about-us",
+        "source_name": "Sarvam AI - About Us",
+        "supports": "founders, founding date, founder backgrounds",
+        "evidence": "Vivek brings experience building India's digital public infrastructure.",
+        "date_checked": "2026-12-05"
+      },
+      {
+        "url": "https://www.sarvam.ai/",
+        "source_name": "Sarvam AI homepage",
+        "supports": "description, HQ",
+        "evidence": "Sarvam is India's full-stack sovereign AI platform, with speech-to-text, text-to-speech, translation, and conversational agents across 22 Indian languages.",
+        "date_checked": "2026-12-05"
+      },
+      {
+        "url": "https://techcrunch.com/2023/12/06/indias-sarvam-ai-raises-41-million-from-lightspeed-khosla-peak-xv",
+        "source_name": "TechCrunch",
+        "supports": "founders, backgrounds, HQ",
+        "evidence": "The Bengaluru-headquartered startup",
+        "date_checked": "2026-12-05"
+      },
+      {
+        "url": "https://www.sarvam.ai/announcing-series-b",
+        "source_name": "Sarvam AI - Series B announcement",
+        "supports": "stage (Series B, June 2026)",
+        "evidence": "raised $234 million in the first close of its $300 million Series B at a post-money valuation of $1.5 billion",
+        "date_checked": "2026-12-05"
+      },
+      {
+        "url": "https://www.sarvam.ai/contact-us",
+        "source_name": "Sarvam AI - Contact",
+        "supports": "press email",
+        "evidence": "Press / Media",
+        "date_checked": "2026-12-05"
+      }
+    ]
+  },
+  {
+    "name": "Setu",
+    "website": "https://setu.co",
+    "description": "Builds payments, verification and credit APIs aimed at rebuilding and future-proofing India's fintech architecture; a Pine Labs subsidiary since 2022.",
+    "sector": "Fintech Infrastructure",
+    "stage": "Unknown",
+    "headquarters": "Bengaluru",
+    "profile_url": null,
+    "source_url": "https://setu.co/about",
+    "founders": [
+      {
+        "name": "Sahil Kini",
+        "designation": "Co-founder and CEO",
+        "background": null,
+        "linkedin_url": null,
+        "other_links": [],
+        "source_url": "https://setu.co/blog/setu-is-now-a-part-of-pine-labs",
+        "evidence": "Co-founder and CEO at Setu"
+      },
+      {
+        "name": "Nikhil Kumar",
+        "designation": "Co-founder",
+        "background": "Alumnus of Visvesvaraya Technological University; previously co-founded customer feedback platform Voyce, acquired by Exotel in 2015. Reported to have stepped down from day-to-day operations.",
+        "linkedin_url": null,
+        "other_links": [],
+        "source_url": "https://setu.co/blog/setu-is-now-a-part-of-pine-labs",
+        "evidence": "Co-founder at Setu"
+      }
+    ],
+    "contacts": [],
+    "sources": [
+      {
+        "url": "https://setu.co/about",
+        "source_name": "Setu About page",
+        "supports": "name, description",
+        "evidence": "We are rebuilding and future-proofing India's fintech architecture.",
+        "date_checked": "2026-12-05",
+        "notes": "Wholly owned subsidiary of Pine Labs since 2022; stage therefore Unknown."
+      },
+      {
+        "url": "https://setu.co/blog/setu-is-now-a-part-of-pine-labs",
+        "source_name": "Setu blog: Setu is now a part of Pine Labs",
+        "supports": "founders, Pine Labs acquisition",
+        "evidence": "we signed a partnership with Pine Labs to become a fully owned subsidiary.",
+        "date_checked": "2026-12-05"
+      },
+      {
+        "url": "https://inc42.com/buzz/pine-labs-owned-setus-cofounder-nikhil-kumar-steps-down/",
+        "source_name": "Inc42",
+        "supports": "HQ (Bengaluru), founding year 2018, Nikhil Kumar background",
+        "evidence": "The Bengaluru-based startup",
+        "date_checked": "2026-12-05"
+      }
+    ]
+  },
+  {
+    "name": "SigNoz",
+    "website": "https://signoz.io",
+    "description": "SigNoz is an open-source observability platform built on OpenTelemetry that brings logs, traces and metrics into one application, positioned as an alternative to Datadog and New Relic.",
+    "sector": "Developer Tools",
+    "stage": "Seed",
+    "headquarters": "Bengaluru (YC lists San Francisco)",
+    "profile_url": "https://www.ycombinator.com/companies/signoz",
+    "source_url": "https://www.ycombinator.com/companies/signoz",
+    "founders": [
+      {
+        "name": "Pranay Prateek",
+        "designation": "Co-founder & CEO",
+        "background": "Ex-Microsoft and IIT Madras alum (per YC profile); led product teams at startups and large companies including Microsoft.",
+        "linkedin_url": null,
+        "other_links": [
+          "https://twitter.com/pranay01"
+        ],
+        "source_url": "https://signoz.io/about-us/",
+        "evidence": "Co-founder at SigNoz, Open source DataDog. ex-Microsoft. IIT Madras alum"
+      },
+      {
+        "name": "Ankit Nayan",
+        "designation": "Co-Founder & CTO",
+        "background": "Ex-Citi and IIT Delhi alum (per YC profile); described by SignalFire as a serial founder.",
+        "linkedin_url": null,
+        "other_links": [
+          "https://twitter.com/ankitnayan"
+        ],
+        "source_url": "https://signoz.io/about-us/",
+        "evidence": "Currently co-founding SigNoz with a mission to give the best application performance tool to developers."
+      }
+    ],
+    "contacts": [
+      {
+        "founder_name": "Pranay Prateek",
+        "email": "pranay@signoz.io",
+        "contact_type": "founder_public",
+        "source_url": "https://signoz.io/about-us/",
+        "evidence": "pranay at signoz dot io"
+      },
+      {
+        "founder_name": "Ankit Nayan",
+        "email": "ankit@signoz.io",
+        "contact_type": "founder_public",
+        "source_url": "https://signoz.io/about-us/",
+        "evidence": "ankit at signoz dot io",
+        "confidence_override": "medium",
+        "review_note": "Page text reads 'ankit at signoz dot io' but the underlying mailto link points to pranay@; recorded as published text, confidence lowered."
+      }
+    ],
+    "sources": [
+      {
+        "url": "https://www.ycombinator.com/companies/signoz",
+        "source_name": "Y Combinator company page",
+        "supports": "name, description, founders, bios, W21 batch",
+        "evidence": "Co-founder at SigNoz, Open source DataDog. ex-Microsoft. IIT Madras alum",
+        "date_checked": "2026-12-05",
+        "notes": "Venture Intelligence lists Bengaluru; YC company page lists San Francisco."
+      },
+      {
+        "url": "https://signoz.io/about-us/",
+        "source_name": "SigNoz (official About page)",
+        "supports": "founder titles, Twitter links, founder emails",
+        "evidence": "pranay at signoz dot io",
+        "date_checked": "2026-12-05"
+      },
+      {
+        "url": "https://www.signalfire.com/blog/signoz-pioneers-open-source-observability-with-65m-led-by-signalfire",
+        "source_name": "SignalFire (lead investor)",
+        "supports": "stage: seed",
+        "evidence": "led a $6.5M seed round for SigNoz",
+        "date_checked": "2026-12-05"
+      },
+      {
+        "url": "https://news.ventureintelligence.com/private-equity/open-source-s%C3%A2%E2%82%AC%E2%84%A2ware-platform-signoz-raises-%245.4-m-led-by-signalfire",
+        "source_name": "Venture Intelligence",
+        "supports": "HQ Bengaluru",
+        "evidence": "SigNoz, a Bengaluru-based open-source \"observability\" platform, has raised USD 5.4 million",
+        "date_checked": "2026-12-05"
+      }
+    ]
+  },
+  {
+    "name": "Signzy",
+    "website": "https://www.signzy.com",
+    "description": "Provides tools for businesses to verify users, fight fraud and stay compliant while keeping onboarding effortless.",
+    "sector": "Fintech Infrastructure",
+    "stage": "Unknown",
+    "headquarters": "Bengaluru",
+    "profile_url": null,
+    "source_url": "https://www.signzy.com/about-us",
+    "founders": [
+      {
+        "name": "Ankit Ratan",
+        "designation": "Co-founder and CEO",
+        "background": "Came up with the idea for Signzy while working on a Coursera project.",
+        "linkedin_url": null,
+        "other_links": [],
+        "source_url": "https://www.signzy.com/about-us",
+        "evidence": "came up with 'Signzy' while working on a Coursera project."
+      },
+      {
+        "name": "Arpit Ratan",
+        "designation": "Co-founder and CBO",
+        "background": null,
+        "linkedin_url": null,
+        "other_links": [],
+        "source_url": "https://www.signzy.com/about-us",
+        "evidence": "Arpit Ratan, co-founder and CBO"
+      },
+      {
+        "name": "Ankur Pandey",
+        "designation": "Co-founder and CTO",
+        "background": null,
+        "linkedin_url": null,
+        "other_links": [],
+        "source_url": "https://www.signzy.com/about-us",
+        "evidence": "Ankur Pandey, co-founder and CTO"
+      }
+    ],
+    "contacts": [
+      {
+        "founder_name": null,
+        "email": "connect@signzy.com",
+        "contact_type": "company_general",
+        "source_url": "https://www.signzy.com/contact-us",
+        "evidence": "For any business inquiries, contact us at connect@signzy.com"
+      }
+    ],
+    "sources": [
+      {
+        "url": "https://www.signzy.com/about-us",
+        "source_name": "Signzy About page",
+        "supports": "description, founders, HQ",
+        "evidence": "Our headquarters is in Bengaluru, India.",
+        "date_checked": "2026-12-05"
+      },
+      {
+        "url": "https://www.signzy.com/contact-us",
+        "source_name": "Signzy Contact page",
+        "supports": "email",
+        "evidence": "For any business inquiries, contact us at connect@signzy.com",
+        "date_checked": "2026-12-05"
+      }
+    ]
+  },
+  {
+    "name": "Simplismart",
+    "website": "https://simplismart.ai",
+    "description": "Simplismart provides an AI inference and deployment platform that lets enterprises fine-tune and deploy models (including LLMs) on their choice of cloud with an optimized inference engine.",
+    "sector": "AI Infrastructure",
+    "stage": "Series B",
+    "headquarters": "Bengaluru",
+    "profile_url": null,
+    "source_url": "https://simplismart.ai/",
+    "founders": [
+      {
+        "name": "Amritanshu Jain",
+        "designation": "Co-founder and CEO",
+        "background": null,
+        "linkedin_url": null,
+        "other_links": [],
+        "source_url": "https://yourstory.com/2024/10/simplismart-bags-7-million-series-a-funding-round-led-by-accel",
+        "evidence": "said Amritanshu Jain, Co-founder and CEO, Simplismart."
+      },
+      {
+        "name": "Devansh Ghatak",
+        "designation": "Co-founder",
+        "background": null,
+        "linkedin_url": null,
+        "other_links": [],
+        "source_url": "https://yourstory.com/2024/10/simplismart-bags-7-million-series-a-funding-round-led-by-accel",
+        "evidence": "Founded by Amritanshu Jain and Devansh Ghatak in 2022"
+      }
+    ],
+    "contacts": [
+      {
+        "founder_name": null,
+        "email": "contact@simplismart.ai",
+        "contact_type": "company_general",
+        "source_url": "https://simplismart.ai/contact-us",
+        "evidence": "For any other queries, mail us at: contact@simplismart.ai"
+      }
+    ],
+    "sources": [
+      {
+        "url": "https://simplismart.ai/",
+        "source_name": "Simplismart homepage",
+        "supports": "description, HQ address (schema.org)",
+        "evidence": "\"addressLocality\": \"Bengaluru\"",
+        "date_checked": "2026-12-05"
+      },
+      {
+        "url": "https://yourstory.com/2024/10/simplismart-bags-7-million-series-a-funding-round-led-by-accel",
+        "source_name": "YourStory",
+        "supports": "founders, designations",
+        "evidence": "Founded by Amritanshu Jain and Devansh Ghatak in 2022, Simplismart is a cloud-based MLOps workflow orchestration platform",
+        "date_checked": "2026-12-05"
+      },
+      {
+        "url": "https://inc42.com/buzz/simplismart-bags-14-mn-to-expand-ai-inference-platform/",
+        "source_name": "Inc42",
+        "supports": "stage (Series B, Oct 2026)",
+        "evidence": "has raised $14 Mn (around ₹133 Cr) in a Series B funding round led by Dallas Venture Capital",
+        "date_checked": "2026-12-05"
+      },
+      {
+        "url": "https://simplismart.ai/contact-us",
+        "source_name": "Simplismart - Contact Us",
+        "supports": "email",
+        "evidence": "For any other queries, mail us at:",
+        "date_checked": "2026-12-05"
+      }
+    ]
+  },
+  {
+    "name": "Skyroot Aerospace",
+    "website": "https://skyroot.in",
+    "description": "Hyderabad-based space launch company building rockets to provide access to space.",
+    "sector": "Deep Tech",
+    "stage": "Unknown",
+    "headquarters": "Hyderabad",
+    "profile_url": null,
+    "source_url": "https://skyroot.in/about",
+    "founders": [
+      {
+        "name": "Pawan Kumar Chandana",
+        "designation": "Co-Founder & CEO",
+        "background": "Described by the company as a space scientist-turned-entrepreneur.",
+        "linkedin_url": "https://www.linkedin.com/in/pawan-kumar-chandana-a90b6514/",
+        "other_links": [],
+        "source_url": "https://skyroot.in/about",
+        "evidence": "Pawan Kumar Chandana, Co-Founder & CEO"
+      },
+      {
+        "name": "Naga Bharath Daka",
+        "designation": "Co-Founder & COO",
+        "background": "Described by the company as a space scientist-turned-entrepreneur.",
+        "linkedin_url": "https://www.linkedin.com/in/naga-bharath-daka-1848a955/",
+        "other_links": [],
+        "source_url": "https://skyroot.in/about",
+        "evidence": "Naga Bharath Daka, Co-Founder & COO"
+      }
+    ],
+    "contacts": [],
+    "sources": [
+      {
+        "url": "https://skyroot.in/about",
+        "source_name": "Skyroot About page",
+        "supports": "description, founders, HQ, LinkedIn links, funding to date",
+        "evidence": "Headquarters and the nerve center of our operations. Located in Hyderabad, India.",
+        "date_checked": "2026-12-05",
+        "notes": "Official page gives Naga Bharath Daka two titles (CTO and COO); COO recorded."
+      }
+    ]
+  },
+  {
+    "name": "TestMu AI (formerly LambdaTest)",
+    "website": "https://www.testmuai.com",
+    "description": "TestMu AI, renamed from LambdaTest in January 2026, is an agentic AI quality engineering platform for assuring AI deployments across the enterprise.",
+    "sector": "Developer Tools",
+    "stage": "Series C+",
+    "headquarters": "San Francisco (India offices: Noida, Bengaluru)",
+    "profile_url": null,
+    "source_url": "https://www.testmuai.com/about/",
+    "founders": [
+      {
+        "name": "Asad Khan",
+        "designation": "Co-Founder & CEO",
+        "background": "Previously co-founded 360logica, a software testing company acquired by Saksoft.",
+        "linkedin_url": null,
+        "other_links": [],
+        "source_url": "https://www.testmuai.com/about/",
+        "evidence": "He previously co-founded 360logica, a software testing company acquired by Saksoft."
+      },
+      {
+        "name": "Jay Singh",
+        "designation": "Co-Founder & Chief Customer Officer",
+        "background": null,
+        "linkedin_url": null,
+        "other_links": [],
+        "source_url": "https://www.testmuai.com/about/",
+        "evidence": "Jay Singh: Co-Founder & Chief Customer Officer"
+      },
+      {
+        "name": "Mayank Bhola",
+        "designation": "Co-Founder & Head of Product",
+        "background": null,
+        "linkedin_url": null,
+        "other_links": [],
+        "source_url": "https://www.testmuai.com/about/",
+        "evidence": "Mayank Bhola: Co-Founder & Head of Product"
+      },
+      {
+        "name": "Mudit Singh",
+        "designation": "Co-Founder & Head of Growth",
+        "background": null,
+        "linkedin_url": null,
+        "other_links": [],
+        "source_url": "https://www.testmuai.com/about/",
+        "evidence": "Mudit Singh: Co-Founder & Head of Growth"
+      }
+    ],
+    "contacts": [
+      {
+        "founder_name": null,
+        "email": "sales@testmuai.com",
+        "contact_type": "company_general",
+        "source_url": "https://www.testmuai.com/contact-us/",
+        "evidence": "sales@testmuai.com"
+      },
+      {
+        "founder_name": null,
+        "email": "support@testmuai.com",
+        "contact_type": "company_general",
+        "source_url": "https://www.testmuai.com/contact-us/",
+        "evidence": "support@testmuai.com"
+      },
+      {
+        "founder_name": null,
+        "email": "press@testmuai.com",
+        "contact_type": "company_general",
+        "source_url": "https://www.testmuai.com/contact-us/",
+        "evidence": "press@testmuai.com"
+      }
+    ],
+    "sources": [
+      {
+        "url": "https://www.testmuai.com/about/",
+        "source_name": "TestMu AI (official About page; lambdatest.com redirects here)",
+        "supports": "rename, description, founders, HQ and offices, latest round",
+        "evidence": "LambdaTest was renamed TestMu AI on January 12, 2026.",
+        "date_checked": "2026-12-05",
+        "notes": "Renamed from LambdaTest on 12 Jan 2026 per official page; global HQ San Francisco, India offices Noida and Bengaluru."
+      },
+      {
+        "url": "https://www.testmuai.com/contact-us/",
+        "source_name": "TestMu AI (official Contact page)",
+        "supports": "contact emails, Noida office address",
+        "evidence": "Noida One, Tower A, 2nd Floor, KLJ, Sector 62, Noida, Uttar Pradesh 201309",
+        "date_checked": "2026-12-05"
+      },
+      {
+        "url": "https://techcrunch.com/2024/12/10/software-testing-platform-lambdatest-secures-38-million-in-ai-push/",
+        "source_name": "TechCrunch",
+        "supports": "latest round (Series D, Dec 2024), Asad Khan as CEO and co-founder",
+        "evidence": "a Series D funding round",
+        "date_checked": "2026-12-05"
+      }
+    ]
+  },
+  {
+    "name": "ToolJet",
+    "website": "https://www.tooljet.com",
+    "description": "ToolJet is an open-source low-code platform to build internal tools with AI on top of a company's existing data.",
+    "sector": "Developer Tools",
+    "stage": "Unknown",
+    "headquarters": "San Francisco (India office: Bengaluru)",
+    "profile_url": null,
+    "source_url": "https://www.tooljet.com/about",
+    "founders": [
+      {
+        "name": "Navaneeth Padanna Kalathil",
+        "designation": "Founder and CEO",
+        "background": null,
+        "linkedin_url": null,
+        "other_links": [],
+        "source_url": "https://techcrunch.com/2023/02/02/tooljet-an-open-source-low-code-app-builder-wants-to-help-companies-do-more-with-less/",
+        "evidence": "ToolJet founder and CEO Navaneeth Padanna Kalathil explained to TechCrunch."
+      }
+    ],
+    "contacts": [
+      {
+        "founder_name": null,
+        "email": "hello@tooljet.com",
+        "contact_type": "company_general",
+        "source_url": "https://www.tooljet.com/about",
+        "evidence": "hello@tooljet.com"
+      },
+      {
+        "founder_name": null,
+        "email": "support@tooljet.com",
+        "contact_type": "company_general",
+        "source_url": "https://www.tooljet.com/about",
+        "evidence": "support@tooljet.com"
+      }
+    ],
+    "sources": [
+      {
+        "url": "https://www.tooljet.com/about",
+        "source_name": "ToolJet (official About page)",
+        "supports": "offices (San Francisco, Bengaluru), investors, contact emails",
+        "evidence": "ToolJet Solutions Inc, 1160 Battery St, Suite 100, San Francisco, California, 94111",
+        "date_checked": "2026-12-05",
+        "notes": "Official site lists San Francisco and Bengaluru; no source found for a Kochi office."
+      },
+      {
+        "url": "https://www.tooljet.com/",
+        "source_name": "ToolJet (official homepage)",
+        "supports": "description",
+        "evidence": "Build internal tools with AI, on the data you already have.",
+        "date_checked": "2026-12-05"
+      },
+      {
+        "url": "https://techcrunch.com/2023/02/02/tooljet-an-open-source-low-code-app-builder-wants-to-help-companies-do-more-with-less/",
+        "source_name": "TechCrunch",
+        "supports": "founder and title, India-based team, pre-Series A (later M12 round undisclosed, so stage left Unknown)",
+        "evidence": "the bulk of its team — including Kalathil himself — is based in India",
+        "date_checked": "2026-12-05"
+      },
+      {
+        "url": "https://inc42.com/buzz/open-source-low-code-platform-tooljet-secures-funding-from-microsofts-m12-fund-github-invest",
+        "source_name": "Inc42",
+        "supports": "founder, founding date",
+        "evidence": "Founded in April 2021 by Navaneeth Padanna Kalathil",
+        "date_checked": "2026-12-05"
+      }
+    ]
+  },
+  {
+    "name": "TrueFoundry",
+    "website": "https://www.truefoundry.com",
+    "description": "TrueFoundry provides an enterprise AI gateway and MCP gateway for deploying, securing and scaling LLMs and AI agents, with built-in rate limiting, observability and compliance.",
+    "sector": "AI Infrastructure",
+    "stage": "Series A",
+    "headquarters": "Bengaluru",
+    "profile_url": null,
+    "source_url": "https://www.truefoundry.com/about",
+    "founders": [
+      {
+        "name": "Nikunj Bajaj",
+        "designation": "Co-Founder",
+        "background": "Former Meta engineer (TrueFoundry lists his recent role as Lead ML Engineer at Facebook); co-founded TrueFoundry in June 2021.",
+        "linkedin_url": null,
+        "other_links": [],
+        "source_url": "https://www.truefoundry.com/about",
+        "evidence": "Meet the Founding Team Nikunj Bajaj Co-Founder Recent — Lead ML Engineer @ FaceBook"
+      },
+      {
+        "name": "Abhishek Choudhary",
+        "designation": "Co-Founder",
+        "background": "Former Meta engineer (TrueFoundry lists his recent role as Senior Staff Software Engineer at Facebook).",
+        "linkedin_url": null,
+        "other_links": [],
+        "source_url": "https://www.truefoundry.com/about",
+        "evidence": "Abhishek Choudhary Co-Founder Recent — Senior Staff Software Engineer @FaceBook"
+      },
+      {
+        "name": "Anuraag Gutgutia",
+        "designation": "Co-Founder",
+        "background": "IIT Kharagpur batchmate of the other co-founders; recent role listed as CEO Office and VP Portfolio Management at WorldQuant.",
+        "linkedin_url": null,
+        "other_links": [],
+        "source_url": "https://www.truefoundry.com/about",
+        "evidence": "Anuraag Gutgutia Co-Founder Recent — CEOOffice and VP Portfolio Management, WorldQuant"
+      }
+    ],
+    "contacts": [],
+    "sources": [
+      {
+        "url": "https://www.truefoundry.com/about",
+        "source_name": "TrueFoundry - About",
+        "supports": "founders, backgrounds",
+        "evidence": "Meet the Founding Team",
+        "date_checked": "2026-12-05",
+        "notes": "Described as 'Bengaluru and San Francisco-based'. An unverified aggregator claim about a 2026 merger was not used."
+      },
+      {
+        "url": "https://www.truefoundry.com/",
+        "source_name": "TrueFoundry homepage",
+        "supports": "description",
+        "evidence": "Deploy, secure, and scale LLMs and AI agents with TrueFoundry's enterprise AI Gateway and MCP Gateway.",
+        "date_checked": "2026-12-05"
+      },
+      {
+        "url": "https://techcrunch.com/2025/02/06/intel-capital-fuels-truefoundrys-19m-funding-to-help-boost-ai-deployments-at-scale",
+        "source_name": "TechCrunch",
+        "supports": "founders, backgrounds, India team",
+        "evidence": "Founded in June 2021 by former Meta engineers Nikunj Bajaj and Abhishek Choudhary along with their IIT Kharagpur batchmate Anuraag Gutgutia",
+        "date_checked": "2026-12-05"
+      },
+      {
+        "url": "https://entrepreneur.com/en-in/news-and-trends/ai-scaling-startup-truefoundry-secures-usd-19-mn-from-intel/486740",
+        "source_name": "Entrepreneur India",
+        "supports": "HQ, stage",
+        "evidence": "The Bengaluru and San Francisco-based startup previously raised USD 2.3 million in its seed round",
+        "date_checked": "2026-12-05"
+      },
+      {
+        "url": "https://www.truefoundry.com/blog/announcing-our-19m-series-a-scaling-ai-deployment-with-autonomous-agents-on-autopilot",
+        "source_name": "TrueFoundry blog",
+        "supports": "stage (Series A)",
+        "evidence": "Announcing $19M Series A, Scaling AI Deployment with Autonomous Agents on Autopilot",
+        "date_checked": "2026-12-05"
+      }
+    ]
+  },
+  {
+    "name": "Whatfix",
+    "website": "https://whatfix.com",
+    "description": "Whatfix is a data-driven enterprise digital adoption platform (DAP) that helps organizations and users get the most out of their software.",
+    "sector": "Enterprise Software",
+    "stage": "Series C+",
+    "headquarters": "Bengaluru (also San Jose, California)",
+    "profile_url": null,
+    "source_url": "https://whatfix.com/about-us/",
+    "founders": [
+      {
+        "name": "Vara Kumar Namburu",
+        "designation": "Co-founder & Chief Executive Officer",
+        "background": null,
+        "linkedin_url": null,
+        "other_links": [],
+        "source_url": "https://whatfix.com/about-us/",
+        "evidence": "Vara Kumar is the co-founder and CEO at Whatfix, driving innovation and strategic growth for the company."
+      }
+    ],
+    "contacts": [],
+    "sources": [
+      {
+        "url": "https://whatfix.com/about-us/",
+        "source_name": "Whatfix (official About page)",
+        "supports": "description, founders, offices (Bengaluru HSR Layout, San Jose), Series E",
+        "evidence": "Whatfix Raises $125 Million Series E to Accelerate Expansion & Innovation of Digital Adoption Market",
+        "date_checked": "2026-12-05"
+      },
+      {
+        "url": "https://en.wikipedia.org/wiki/Whatfix",
+        "source_name": "Wikipedia",
+        "supports": "HQ San Jose and Bengaluru, founders",
+        "evidence": "co-founded by Khadim Batti and Vara Kumar",
+        "date_checked": "2026-12-05"
+      },
+      {
+        "url": "https://whatfix.com/about-us/",
+        "source_name": "Curation note",
+        "supports": "Exclusion of Khadim Batti",
+        "evidence": "Khadim Batti was the co-founder and Founding CEO of Whatfix",
+        "date_checked": "2026-12-05",
+        "notes": "Official About page lists him 'In Memoriam' (1975–2026). Excluded from outreach targets."
+      }
+    ]
+  },
+  {
+    "name": "Wingify (VWO)",
+    "website": "https://wingify.com",
+    "description": "Wingify, maker of the VWO experimentation and optimization platform, builds software to bring creativity and clarity to every digital decision.",
+    "sector": "Marketing Tech",
+    "stage": "Bootstrapped",
+    "headquarters": "Delhi",
+    "profile_url": null,
+    "source_url": "https://techcrunch.com/2025/01/23/everstone-acquires-bootstrapped-indian-startup-wingify-for-200m",
+    "founders": [
+      {
+        "name": "Paras Chopra",
+        "designation": "Founder",
+        "background": "Retains a minority stake and board seat after Everstone's 2025 majority acquisition (per TechCrunch).",
+        "linkedin_url": null,
+        "other_links": [],
+        "source_url": "https://techcrunch.com/2025/01/23/everstone-acquires-bootstrapped-indian-startup-wingify-for-200m",
+        "evidence": "Wingify's founder Paras Chopra"
+      },
+      {
+        "name": "Sparsh Gupta",
+        "designation": "Co-founder; CEO of Wingify Software Pvt. Limited",
+        "background": null,
+        "linkedin_url": null,
+        "other_links": [],
+        "source_url": "https://techcrunch.com/2025/01/23/everstone-acquires-bootstrapped-indian-startup-wingify-for-200m",
+        "evidence": "co-founder of Wingify"
+      }
+    ],
+    "contacts": [
+      {
+        "founder_name": null,
+        "email": "support@wingify.com",
+        "contact_type": "company_general",
+        "source_url": "https://wingify.com/about-us/",
+        "evidence": "support@wingify.com"
+      }
+    ],
+    "sources": [
+      {
+        "url": "https://wingify.com/about-us/",
+        "source_name": "Wingify (official About page; vwo.com/about-us redirects here)",
+        "supports": "description, Everstone backing, support email",
+        "evidence": "At Wingify, we're dedicated to bringing creativity and clarity to every digital decision.",
+        "date_checked": "2026-12-05",
+        "notes": "'Bootstrapped' per TechCrunch (no outside funding); Everstone acquired a majority stake in 2025."
+      },
+      {
+        "url": "https://techcrunch.com/2025/01/23/everstone-acquires-bootstrapped-indian-startup-wingify-for-200m",
+        "source_name": "TechCrunch",
+        "supports": "founders, HQ Delhi, bootstrapped status, Everstone majority acquisition (~$200M, 2025)",
+        "evidence": "without raising any external funding since its inception in 2010",
+        "date_checked": "2026-12-05"
+      }
+    ]
+  },
+  {
+    "name": "Yellow.ai",
+    "website": "https://yellow.ai",
+    "description": "Yellow.ai offers an enterprise agentic AI platform, powered by 15+ LLMs, for automating customer-experience and employee-experience conversations across voice, chat and email.",
+    "sector": "Conversational AI",
+    "stage": "Series C+",
+    "headquarters": "Bengaluru",
+    "profile_url": null,
+    "source_url": "https://yellow.ai/about-us/",
+    "founders": [
+      {
+        "name": "Raghu Ravinutala",
+        "designation": "Chief Executive Officer & Co-founder",
+        "background": null,
+        "linkedin_url": null,
+        "other_links": [],
+        "source_url": "https://yellow.ai/about-us/",
+        "evidence": "Chief Executive Officer & Co-founder Raghu Ravinutala"
+      },
+      {
+        "name": "Jaya Kishore Reddy",
+        "designation": "Chief Product Officer & Co-founder",
+        "background": null,
+        "linkedin_url": null,
+        "other_links": [],
+        "source_url": "https://yellow.ai/about-us/",
+        "evidence": "Chief Product Officer & Co-founder Jaya Kishore Reddy"
+      },
+      {
+        "name": "Rashid Khan",
+        "designation": "Chief Marketing Officer & Head of IR and Co-founder",
+        "background": null,
+        "linkedin_url": null,
+        "other_links": [],
+        "source_url": "https://yellow.ai/about-us/",
+        "evidence": "Chief Marketing Officer & Head of IR and Co-founder Rashid Khan"
+      }
+    ],
+    "contacts": [
+      {
+        "founder_name": null,
+        "email": "contact@yellow.ai",
+        "contact_type": "company_general",
+        "source_url": "https://yellow.ai/about-us/",
+        "evidence": "Contact us Write to us at contact@yellow.ai (Cloudflare-protected mailto on About page)"
+      }
+    ],
+    "sources": [
+      {
+        "url": "https://yellow.ai/about-us/",
+        "source_name": "Yellow.ai - About Us",
+        "supports": "founders, designations, funding history (Series C), India office, email",
+        "evidence": "With that, came the Series C funding, where we raised $78.15M to help scale our platform further.",
+        "date_checked": "2026-12-05",
+        "notes": "First address listed on the official site is San Mateo (US); Bengaluru is the Indian office."
+      },
+      {
+        "url": "https://yellow.ai/about-us/",
+        "source_name": "Yellow.ai - About Us (offices)",
+        "supports": "India office city",
+        "evidence": "India 5B, Site No. 142, 1st Cross Road, 5th Block, Next to Apollo Spectra Hospital, Koramangala, Bangalore",
+        "date_checked": "2026-12-05"
+      },
+      {
+        "url": "https://yellow.ai/",
+        "source_name": "Yellow.ai homepage",
+        "supports": "description",
+        "evidence": "Enterprise AI agents powered by 15+ LLMs.",
+        "date_checked": "2026-12-05"
+      }
+    ]
+  }
+]
