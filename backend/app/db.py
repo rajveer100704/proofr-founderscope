@@ -16,6 +16,10 @@ def make_engine(url: str = DATABASE_URL):
     kwargs = {}
     if url.startswith("sqlite"):
         kwargs["connect_args"] = {"check_same_thread": False}
+    else:
+        # Hosted Postgres (e.g. a Supabase session pooler): test connections before use, because the pooler and
+        # free-tier spin-down drop idle ones; keep the pool small to stay well under free connection limits.
+        kwargs.update(pool_pre_ping=True, pool_recycle=300, pool_size=3, max_overflow=2)
     engine = create_engine(url, future=True, **kwargs)
     if url.startswith("sqlite"):
         @event.listens_for(engine, "connect")

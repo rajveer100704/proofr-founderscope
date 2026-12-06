@@ -50,7 +50,7 @@ def save_founder(body: SaveIn, token: WorkspaceToken = None, db: Session = Depen
         db.add(SavedFounder(profile_id=body.profile_id, founder_id=f.id))
         upsert_outreach(db, body.profile_id, f, "saved")
         log(db, body.profile_id, "saved", f"Saved {f.name} ({f.startup.name})", f.id)
-        db.commit()
+    db.commit()   # also persists the workspace's last-used time when the founder was already saved
     return {"saved": True, "founder_id": f.id}
 
 

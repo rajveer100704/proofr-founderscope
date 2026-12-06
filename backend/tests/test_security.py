@@ -181,3 +181,70 @@ def test_contact_with_recorded_conflict_is_not_marked_confirmed(db_session):
         assert flagged.verification_status == "sourced_unconfirmed" and flagged.confidence == "medium"
         assert flagged.checks["review_note"] == "mailto points elsewhere"
         assert clean.verification_status == "verified_public_source"
+
+
+# --------------------------------------------------------------- TTL measures inactivity, not age
+def _age(db_session, pid, days):
+    from datetime import datetime, timedelta, timezone
+    with db_session() as db:
+        db.get(Profile, pid).updated_at = datetime.now(timezone.utc) - timedelta(days=days)
+        db.commit()
+
+
+def _purge(db_session, monkeypatch, days=7):
+    from app.auth import purge_expired
+    monkeypatch.setattr(config, "WORKSPACE_TTL_DAYS", days)
+    with db_session() as db:
+        return purge_expired(db)
+
+
+MUTATIONS = {
+    "save": lambda c, t: c.post("/api/saved", json={"profile_id": t["a"], "founder_id": t["fid"]}, headers=t["ha"]),
+    "unsave": lambda c, t: c.delete(f"/api/saved/{t['a']}/{t['fid']}", headers=t["ha"]),
+    "generate_draft": lambda c, t: c.post("/api/drafts/generate", json={"profile_id": t["a"], "founder_id": t["fid"]},
+                                          headers=t["ha"]),
+    "edit_draft": lambda c, t: c.put(f"/api/drafts/{t['draft']}", json={"subject": "Edited", "body": "Edited body"},
+                                     headers=t["ha"]),
+    "delete_draft": lambda c, t: c.delete(f"/api/drafts/{t['draft']}", headers=t["ha"]),
+    "test_export": lambda c, t: c.post(f"/api/drafts/{t['draft']}/test-send", json={"to_address": PROFILE["test_email"]}, headers=t["ha"]),
+    "update_outreach": lambda c, t: c.patch(f"/api/outreach/{t['outreach']}", json={"status": "follow_up"},
+                                            headers=t["ha"]),
+    "delete_outreach": lambda c, t: c.delete(f"/api/outreach/{t['outreach']}", headers=t["ha"]),
+    "edit_profile": lambda c, t: c.put(f"/api/profiles/{t['a']}", json=dict(PROFILE, headline="Updated headline"),
+                                       headers=t["ha"]),
+}
+
+
+@pytest.mark.parametrize("name", sorted(MUTATIONS))
+def test_workspace_activity_resets_expiry(client, db_session, monkeypatch, two, name):
+    _age(db_session, two["a"], 8)
+    _age(db_session, two["b"], 8)
+    r = MUTATIONS[name](client, two)
+    assert r.status_code < 400, (name, r.status_code, r.text)
+    assert _purge(db_session, monkeypatch) == 1                    # only the idle workspace B goes
+    assert client.get(f"/api/profiles/{two['a']}", headers=two["ha"]).status_code == 200
+    assert client.get(f"/api/profiles/{two['b']}", headers=two["hb"]).status_code == 404
+
+
+def test_create_outreach_resets_expiry(client, db_session, monkeypatch):
+    pid, h = _workspace(client)
+    fid = client.get("/api/founders").json()["items"][0]["id"]
+    _age(db_session, pid, 8)
+    assert client.post("/api/outreach", json={"profile_id": pid, "founder_id": fid}, headers=h).status_code == 201
+    assert _purge(db_session, monkeypatch) == 0
+
+
+def test_idle_workspace_expires_after_ttl_but_not_before(client, db_session, monkeypatch):
+    pid, _ = _workspace(client)
+    _age(db_session, pid, 6)
+    assert _purge(db_session, monkeypatch) == 0
+    _age(db_session, pid, 8)
+    assert _purge(db_session, monkeypatch) == 1
+
+
+def test_wrong_token_does_not_refresh_expiry(client, db_session, monkeypatch):
+    pid, _ = _workspace(client)
+    _age(db_session, pid, 8)
+    bad = {H: "not-the-token"}
+    assert client.put(f"/api/profiles/{pid}", json=PROFILE, headers=bad).status_code == 404
+    assert _purge(db_session, monkeypatch) == 1

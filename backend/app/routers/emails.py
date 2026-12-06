@@ -46,6 +46,7 @@ def generate(body: DraftGenerateIn, token: WorkspaceToken = None, db: Session = 
     existing = db.scalar(select(EmailDraft).where(EmailDraft.profile_id == profile.id,
                                                   EmailDraft.founder_id == founder.id))
     if existing and not body.regenerate:
+        db.commit()   # persist the workspace's last-used time (see auth.authorize)
         return _out(existing)
     variant = (existing.variant + 1) if existing else 0
     match = score_match(profile, founder, founder.startup)

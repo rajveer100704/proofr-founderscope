@@ -43,6 +43,10 @@ def authorize(db: Session, profile_id: int | None, token: str | None) -> Profile
     if (p is None or not token or not p.token_hash
             or not hmac.compare_digest(p.token_hash, hash_token(token))):
         raise HTTPException(404, "Workspace not found. It may have expired, or this browser does not hold its key.")
+    # Mark the workspace as used. Persisted by every route that commits (all mutations: saves, drafts, outreach,
+    # test exports, profile edits), so WORKSPACE_TTL_DAYS measures inactivity rather than age since the last
+    # profile edit. Read-only routes never commit, so reads stay write-free.
+    p.updated_at = datetime.now(timezone.utc)
     return p
 
 

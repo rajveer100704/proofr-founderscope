@@ -1,10 +1,10 @@
 # Render Blueprint — free-tier FastAPI backend.
 # Render → New → Blueprint → select this repository.
 #
-# Persistence: free web services have an ephemeral disk. The founder database is re-imported from
-# data/startups_india.json (in the repo) on every cold start, so the public dataset always survives
-# restarts. Workspaces (demo or personal) live only until the next restart unless DATABASE_URL points
-# at a persistent Postgres (e.g. a free Supabase project).
+# Persistence: free web services have an ephemeral disk, so workspaces need DATABASE_URL to point at a
+# persistent Postgres (production uses a free Supabase project via its IPv4 session pooler, port 5432,
+# sslmode=require). DATABASE_URL is a secret set in the Render dashboard only (sync: false) and never
+# committed. When the database is empty, the founder dataset is imported from data/startups_india.json.
 #
 # Privacy: DEMO_ONLY=true keeps the public deployment free of personal data (no custom profiles, no CV
 # upload). Set it to "false" only together with a persistent DATABASE_URL and a WORKSPACE_TTL_DAYS.
@@ -26,7 +26,7 @@ services:
         value: "true"
       - key: WORKSPACE_TTL_DAYS
         value: "7"
-      - key: CORS_ORIGINS            # set to your exact Vercel URL after the frontend deploys
-        value: http://localhost:3000
-      - key: DATABASE_URL            # optional persistent Postgres; leave empty for SQLite
+      - key: CORS_ORIGINS            # exact production frontend origin
+        value: https://proofr-founderscope.vercel.app
+      - key: DATABASE_URL            # secret: Postgres connection string, set in the dashboard only
         sync: false
