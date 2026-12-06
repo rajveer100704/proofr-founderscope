@@ -59,7 +59,7 @@ CONCEPTS: dict[str, tuple[str, list[str]]] = {
     "Deep Tech / Space": ("domain", ["deep tech", "deeptech", "space tech", "spacetech", "space", "launch vehicle", "satellite"]),
     "Data & Analytics": ("domain", ["data platform", "analytics", "business intelligence", "decision sciences", "data science"]),
     "Cloud Infrastructure": ("domain", ["cloud infrastructure", "ai cloud", "data center", "data centre", "gpu cloud", "infrastructure"]),
-    "Education": ("domain", ["edtech", "education", "learning", "students"]),
+    "Education": ("domain", ["edtech", "education", r"(?<!machine )(?<!deep )(?<!reinforcement )(?<!federated )\blearning\b", "students"]),
 }
 
 # Implied concepts per sector. A startup in "Fintech Infrastructure" is assumed to work with APIs

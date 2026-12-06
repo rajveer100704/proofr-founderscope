@@ -127,9 +127,14 @@ function Workspace({ profile }: { profile: Profile }) {
         const d = await api.updateDraft(active.id, subject, body);
         select(d);
       }
-      const r = await api.testSend(active.id, testTo);
-      setTestResult(r);
-      downloadFile(r.eml_filename, r.eml);
+      try {
+        const r = await api.testSend(active.id, testTo);
+        setTestResult(r);
+        downloadFile(r.eml_filename, r.eml);
+      } catch (e) {
+        // Shown next to the export button: the page-level error box sits above the fold on this screen.
+        setNotice({ tone: "bad", text: e instanceof Error ? e.message : String(e) });
+      }
     });
 
   const attemptFounderSend = () =>
@@ -261,6 +266,11 @@ function Workspace({ profile }: { profile: Profile }) {
                 <div className="mt-6 border-t border-line pt-5">
                   <h3 className="text-sm font-medium">Send a test to yourself</h3>
                   <p className="mt-0.5 text-xs text-ink-3">Exports a “[TEST]” .eml addressed to your own test email. Nothing is sent by FounderScope.</p>
+                  {!profile.test_email && (
+                    <p className="mt-2 text-xs text-ink-2">
+                      Your profile has no test address yet. <Link href="/profile" className="font-medium underline">Add one in My Profile</Link>, then export.
+                    </p>
+                  )}
                   <div className="mt-3 flex flex-wrap gap-2">
                     <input aria-label="Test address" type="email" className="input !w-64" value={testTo} onChange={(e) => setTestTo(e.target.value)} placeholder="your test address" />
                     <Button variant="secondary" onClick={testExport} loading={busy === "test"} disabled={!testTo}><Download className="size-4" /> Export test .eml</Button>

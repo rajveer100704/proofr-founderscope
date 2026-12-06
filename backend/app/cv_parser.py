@@ -141,7 +141,8 @@ def _entries(lines: list[str]) -> list[list[str]]:
     on its own line, the line just before it (the title) moves into the new entry too."""
     entries: list[list[str]] = []
     for line in lines:
-        if DATE_RANGE_RE.search(line) and entries and len(entries[-1]) > 1:
+        # A dated line starts a new entry unless it is a bare date line directly under a one-line title.
+        if DATE_RANGE_RE.search(line) and entries and (len(entries[-1]) > 1 or not _is_date_line(line)):
             if _is_date_line(line):
                 title = entries[-1].pop()
                 entries.append([title, line])
@@ -215,8 +216,8 @@ def _parse_projects(lines: list[str]) -> list[dict]:
 def _parse_skills(lines: list[str], full_text: str) -> list[str]:
     skills: list[str] = []
     for line in lines:
-        line = re.sub(r"^[A-Za-z /&]{2,30}:\s*", "", line)   # "Languages: Python, Go" -> "Python, Go"
         for tok in re.split(r"[,;|•·]", line):
+            tok = re.sub(r"^[A-Za-z /&]{2,30}:\s*", "", tok.strip())   # "Languages: Python; Tools: Spark" -> "Python", "Spark"
             tok = tok.strip(" .")
             if 1 < len(tok) <= 40 and not tok.lower().startswith(("and ", "with ")):
                 skills.append(tok)
@@ -235,7 +236,10 @@ def parse_cv(filename: str, content: bytes) -> dict:
     header, sec = split_sections(text)
     emails = EMAIL_RE.findall(text)
     links = sorted({u if u.startswith("http") else "https://" + u for u in URL_RE.findall(text)})
-    detected_domains = [c for c, _ in extract_concepts(text, "domain").items()]
+    # Interests come from what the person did, not from section headings or the education block
+    # ("Education" as a heading must not become an EdTech interest).
+    interest_text = "\n".join(header + [l for k, v in sec.items() if k != "education" for l in v])
+    detected_domains = [c for c, _ in extract_concepts(interest_text, "domain").items()]
     summary = " ".join(sec.get("summary", []))[:1000] or None
     headline = None
     for line in header[1:4]:

@@ -26,7 +26,7 @@ function Saved({ profile }: { profile: Profile }) {
         </EmptyState>
       )}
       {data && data.length > 0 && (
-        <div className="grid gap-3 md:grid-cols-2 xl:grid-cols-3">
+        <div className="grid grid-cols-1 gap-3 md:grid-cols-2 xl:grid-cols-3">
           {data.map((f) => (
             <div key={f.id} className="flex flex-col">
               <FounderCardView f={f} onToggleSave={toggle} saving={pending === f.id} />

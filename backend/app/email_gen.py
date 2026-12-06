@@ -136,7 +136,10 @@ def generate_email(profile: Any, founder: Any, startup: Any, match: dict | None 
     for sk in _g(profile, "skills") or []:
         for concept in extract_concepts(str(sk), "skill"):
             own_skills.setdefault(concept, str(sk))
-    skills_hit = [own_skills[k] for k in (match or {}).get("matched_keywords", []) if k in own_skills]
+    # Only concepts found in the startup's own sourced text: sector-implied concepts are a matching aid, not a fact
+    # about the company, so they never appear in a sentence such as "maps closely to X's space".
+    implied = set((match or {}).get("implied_by_sector", []))
+    skills_hit = [own_skills[k] for k in (match or {}).get("matched_keywords", []) if k in own_skills and k not in implied]
     connection_parts = []
     headline = _g(profile, "headline")
     if headline:

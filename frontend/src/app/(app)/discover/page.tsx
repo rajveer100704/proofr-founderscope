@@ -95,7 +95,7 @@ export default function DiscoverPage() {
               Try a broader search or clear a filter.
             </EmptyState>
           ) : (
-            <div className={`grid gap-3 md:grid-cols-2 xl:grid-cols-3 ${list.loading ? "opacity-60" : ""}`}>
+            <div className={`grid grid-cols-1 gap-3 md:grid-cols-2 xl:grid-cols-3 ${list.loading ? "opacity-60" : ""}`}>
               {list.data.items.map((f) => (
                 <FounderCardView key={f.id} f={f} onToggleSave={profileId ? toggle : undefined} saving={pending === f.id} />
               ))}
