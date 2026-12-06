@@ -100,6 +100,7 @@ See [.env.example](.env.example).
 | `DEMO_ONLY` | backend | `false` (`true` disables custom profiles and CV upload; for deployments without a persistent database) |
 | `WORKSPACE_TTL_DAYS` | backend | `0` = keep (public deployment: `7`) |
 | `RATE_LIMIT_CREATES_PER_HOUR` / `RATE_LIMIT_PARSES_PER_HOUR` | backend | `30` / `30` per IP |
+| `TRUSTED_PROXY_CIDRS` | backend | Cloudflare's published ranges: proxy hops skipped (with non-public hops) when reading the client IP from `X-Forwarded-For`; `none` = non-public hops only |
 | `MAX_PDF_PAGES` | backend | `15` |
 | `AUTO_SEED` | backend | `true`: import the dataset when the DB is empty |
 | `MAX_UPLOAD_BYTES` | backend | `5242880` |
@@ -116,7 +117,7 @@ To reset the local database, delete `backend/founderscope.db` and restart the AP
 
 ## Tests
 ```bash
-cd backend  && python -m pytest -q        # 82 tests: matching, data validation, dedupe, contacts, email, API, CV upload, workspace isolation, expiry
+cd backend  && python -m pytest -q        # 90 tests: matching, data validation, dedupe, contacts, email, API, CV upload, workspace isolation, expiry, rate-limit client IP
 cd frontend && npm test                   # 14 tests: API client + components
 cd frontend && npm run build              # type-check + lint + production build
 ```

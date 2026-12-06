@@ -123,7 +123,7 @@ User-workspace tables: `profiles`, `saved_founders`, `email_drafts`, `outreach`,
    Every manual decision is written in code with its reason, for example:
    - Whatfix co-founder Khadim Batti appears on the official page *In Memoriam*, so he is **excluded as an outreach target**.
    - `ankit@signoz.io` is printed on the page, but its `mailto:` link points to `pranay@signoz.io` (re-checked on 5 Dec 2026), so its status is downgraded to *Public source, unconfirmed* and its confidence to *medium*, with the review note shown in the UI.
-   - 21 startup-level notes on conflicts: renamed companies (LambdaTest → TestMu AI, Hasura → PromptQL), dual HQs, disputed founder counts (DeepTek), ambiguous titles (Skyroot), subsidiaries (Setu/Pine Labs).
+   - 21 startup-level notes on conflicts: renamed companies or products (LambdaTest → TestMu AI; Hasura, whose cited page says PromptQL is built by the Hasura team), dual HQs, disputed founder counts (DeepTek), ambiguous titles (Skyroot), subsidiaries (Setu/Pine Labs).
 4. **Validated import** (`app/importer.py`). A Pydantic schema enforces a source URL on every startup and founder, known sectors and stages,
    and `linkedin.com` hosts for LinkedIn fields. Duplicate detection checks website domain, normalised company name, founder within startup and email.
 5. **Independent audit (sample, not the full dataset).** A separate reviewer re-fetched a random sample of **26 claims**: 14 founder claims and 12 email claims.
@@ -355,8 +355,10 @@ Postgres plus an always-on API would be the first real cost, at an order of magn
 - **Drafts are templated.** They are honest but less fluent than an LLM. The trade-off was intentional: no paid API, no hallucination.
 - **CV parsing is heuristic.** It works well on standard single-column resumes but may mis-split multi-column layouts or scanned PDFs
   (scanned PDFs are rejected with a clear message). Every field is editable for this reason.
-- **No user accounts and no account recovery.** Workspaces are anonymous and isolated by an unguessable per-workspace token, not by login. Clearing browser storage or switching device loses access to a workspace for good (it is then purged by the TTL). The in-memory rate limiter is per instance, resets on restart, and keys on the client IP reported by the proxy chain; the
-  audit found that a client-supplied `X-Forwarded-For` value is trusted, so the limit can be bypassed (open issue). Deployments without a persistent database should run `DEMO_ONLY=true`.
+- **No user accounts and no account recovery.** Workspaces are anonymous and isolated by an unguessable per-workspace token, not by login. Clearing browser storage or switching device loses access to a workspace for good (it is then purged by the TTL). The in-memory rate limiter is per instance, resets on restart, and keys on the client address. Because Cloudflare and Render append to `X-Forwarded-For`, the limiter walks that header from
+  the right and skips non-public hops and Cloudflare's published ranges, so a caller-supplied value is never used (fixed after the
+  final audit; the production proxy chain is confirmed from a one-line, address-free log after deploy). Rate limiting is an abuse
+  brake, not an identity control. Deployments without a persistent database should run `DEMO_ONLY=true`.
 - **Free-tier infrastructure:** the Render API sleeps after inactivity (~30–60 s cold start). A free Supabase project pauses after about
   a week without database activity (the API then fails until it is resumed from the Supabase dashboard), is capped at 500 MB of storage
   and 5 GB of egress per month, and has no automatic backups, so a database loss would lose workspaces (the founder dataset re-imports
@@ -390,7 +392,7 @@ Postgres plus an always-on API would be the first real cost, at an order of magn
 ## Appendix A. Testing and validation
 
 **Automated (all passing at submission time)**
-- **Backend: 82 pytest tests.** These cover the matching engine (weights, determinism, bounds, aliases, neutral unknown stage, custom weights),
+- **Backend: 90 pytest tests.** These cover the matching engine (weights, determinism, bounds, aliases, neutral unknown stage, custom weights),
   data pipeline (validation, duplicate startups, founders and emails, rejection of unsourced founders and fake LinkedIn hosts,
   contact status rules, registrable-domain logic, and a test that the **real shipped dataset imports with zero rejections**), API
   (profile CRUD and validation errors, search, filters and ranking order, founder detail provenance, save and unsave, draft
@@ -399,7 +401,8 @@ Postgres plus an always-on API would be the first real cost, at an order of magn
   hashed, 18 parametrised cross-workspace attacks on every workspace endpoint, identical 404s for foreign and missing ids, workspace
   deletion, TTL purge, demo-only mode, rate limiting, CORS and security headers, PDF page limit, conflict-flagged contacts downgraded),
   and **inactivity-based expiry** (12 cases: every workspace mutation resets the 7-day timer, idle workspaces expire, wrong tokens do not refresh).
-  Six regression tests from the final audit cover sector-implied concepts never appearing as company facts in drafts, the
+  Fourteen regression tests from the final audit cover rate-limit client identification behind proxies (spoofed
+  `X-Forwarded-For` values are ignored; separate clients keep separate limits), sector-implied concepts never appearing as company facts in drafts, the
   "machine learning" ≠ education vocabulary fix, and CV parsing of education headings, one-line jobs and labelled skill lists.
 - **Frontend: 14 Vitest + Testing Library tests.** These cover the API client (query building, error flattening, unreachable backend,
   multipart upload, workspace-token header, email-type filter) and components (match breakdown math, accessible score ring, founder card honesty, company inbox never shown as a founder email, tag input, chip select).
