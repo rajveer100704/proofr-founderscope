@@ -11,6 +11,8 @@ from __future__ import annotations
 
 import hashlib
 import hmac
+import ipaddress
+import logging
 import secrets
 import time
 from collections import defaultdict, deque
@@ -23,6 +25,8 @@ from sqlalchemy.orm import Session
 
 from . import config
 from .models import Activity, EmailDraft, Outreach, Profile, SavedFounder
+
+log = logging.getLogger("founderscope")
 
 TOKEN_HEADER = "X-Workspace-Token"
 WorkspaceToken = Annotated[str | None, Header(alias=TOKEN_HEADER, max_length=200)]
@@ -68,6 +72,47 @@ def purge_expired(db: Session) -> int:
     return len(ids)
 
 
+_TRUSTED_NETS = [ipaddress.ip_network(c, strict=False) for c in config.TRUSTED_PROXY_CIDRS]
+_shape_logged = False
+
+
+def _is_trusted_hop(ip: ipaddress.IPv4Address | ipaddress.IPv6Address) -> bool:
+    return not ip.is_global or any(ip in net for net in _TRUSTED_NETS)
+
+
+def client_ip(request: Request) -> str:
+    """The rate-limit key: the right-most X-Forwarded-For entry that our infrastructure did not add.
+
+    Callers can put anything in X-Forwarded-For, but every proxy (Cloudflare, the platform's load balancer) only
+    appends. Walking from the right and skipping trusted hops therefore lands on the address that connected to our
+    first proxy; values a caller invents sit further left and are never reached. Without the header, or when every
+    entry is a trusted hop, the TCP peer is used.
+    """
+    global _shape_logged
+    entries = [e.strip() for e in request.headers.get("x-forwarded-for", "").split(",") if e.strip()]
+    chosen, shape = None, []
+    for raw in reversed(entries):
+        try:
+            ip = ipaddress.ip_address(raw.split("%")[0])
+        except ValueError:
+            shape.append("invalid")
+            continue
+        if _is_trusted_hop(ip):
+            shape.append("proxy" if ip.is_global else "internal")
+            continue
+        shape.append("client")
+        chosen = str(ip)
+        break
+    if entries and not _shape_logged:
+        # One line per process, no addresses: lets an operator confirm the proxy chain after a deploy. WARNING level
+        # because no logging is configured, so INFO from this logger would not reach the platform log.
+        log.warning("X-Forwarded-For chain (right to left, %d entries): %s", len(entries), " < ".join(shape) or "-")
+        _shape_logged = True
+    if chosen:
+        return chosen
+    return request.client.host if request.client else "unknown"
+
+
 class RateLimiter:
     """Small in-memory sliding-window limiter (per client IP). Enough for a single free-tier instance."""
 
@@ -78,7 +123,7 @@ class RateLimiter:
     def __call__(self, request: Request) -> None:
         if self.limit <= 0:
             return
-        ip = request.client.host if request.client else "unknown"
+        ip = client_ip(request)
         now = time.monotonic()
         q = self.hits[ip]
         while q and now - q[0] > self.window:

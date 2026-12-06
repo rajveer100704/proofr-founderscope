@@ -5,7 +5,7 @@ name: keepalive
 
 on:
   schedule:
-    - cron: "17 6 */3 * *"   # every 3 days, 06:17 UTC
+    - cron: "17 6 */3 * *"   # 06:17 UTC on days 1, 4, 7, ... 31: never more than 3 days apart (1 day at month ends)
   workflow_dispatch:
 
 permissions: {}
@@ -13,7 +13,7 @@ permissions: {}
 jobs:
   ping:
     runs-on: ubuntu-latest
-    timeout-minutes: 5
+    timeout-minutes: 8   # 3 attempts x (90 s + 20 s) fit inside this
     steps:
       - name: Query the database through the public API (allows for a ~60 s cold start)
         run: |
