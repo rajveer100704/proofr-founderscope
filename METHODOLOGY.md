@@ -8,7 +8,9 @@ Submission for the Proofr Founding Full-Stack Tech Internship · December 2026
 
 ---
 
-## 1. Problem understanding
+## 1. Approach
+
+### The problem as we understood it
 
 Cold outreach to founders fails for three predictable reasons:
 
@@ -23,9 +25,9 @@ whole thing frugal.
 FounderScope's thesis: **a smaller list you can defend is worth more than a large list you can't.** Every recommendation should
 come with a reason, and every sentence in an email with a source.
 
-## 2. Product approach
+### What we built, and how we went from a minimal brief to a product
 
-### Workflow (all implemented)
+#### Workflow (all implemented)
 
 | Step | What the user does | How FounderScope handles it |
 |---|---|---|
@@ -36,10 +38,10 @@ come with a reason, and every sentence in an email with a source.
 | 5. Test | Export a `[TEST]` `.eml` or `mailto:` to **their own** address | Server refuses any other recipient; "Send to founder" is blocked by policy |
 | 6. Track | Update status, notes, follow-up dates | Lightweight CRM; dashboard figures are live database counts |
 
-### Adopted from Mapped
+#### Adopted from Mapped
 Profile-driven discovery, a person page with background, per-person drafts and an outreach pipeline.
 
-### Changed or improved
+#### Changed or improved
 - **Provenance is a first-class feature.** Mapped shows contacts; FounderScope shows *where each fact came from* (source URL,
   evidence quote, date checked, reviewer notes about conflicts).
 - **Explainable ranking.** The score breaks down into weighted components with the exact keywords that matched. No black-box AI score.
@@ -48,9 +50,11 @@ Profile-driven discovery, a person page with background, per-person drafts and a
   and are refused for any address on a startup's domain.
 - **Zero-account demo.** Reviewers click one button and get an isolated workspace seeded with a fictional profile.
 
-## 3. India startup database
+## 2. Data sourcing
 
-### Size (actual)
+### The database we built
+
+#### Size (actual)
 
 | Metric | Count |
 |---|---|
@@ -63,7 +67,7 @@ Profile-driven discovery, a person page with background, per-person drafts and a
 | Founders with LinkedIn URL *linked from an official page* | **16** |
 | Founders with a sourced professional background | **45** |
 
-### Selection criteria
+#### How we chose startups we would want to work at
 - Technology companies founded in India or with a substantial Indian founding team and Indian base.
 - Focus on segments useful to a technical job-seeker or builder: AI, AI infrastructure, conversational AI, developer tools, B2B SaaS,
   enterprise software, fintech infrastructure, plus martech, HR tech and one deep-tech company.
@@ -72,7 +76,7 @@ Profile-driven discovery, a person page with background, per-person drafts and a
 - **Inclusion rule:** a company is kept only if at least one fetched public page names its founders. Smallest.ai was researched
   and **dropped** because no source stated an Indian headquarters.
 
-### Distribution (actual)
+#### Distribution (actual)
 
 **By sector:** Developer Tools 8 · Fintech Infrastructure 8 · Enterprise Software 4 · Conversational AI 4 · AI / ML 4 ·
 Marketing Tech 3 · AI Infrastructure 3 · B2B SaaS 2 · HR Tech 2 · Deep Tech 1
@@ -85,7 +89,7 @@ Several companies run a US head office alongside their Indian base (e.g. Postman
 The `headquarters` field stores what the source says, e.g. *"San Francisco (India offices: Noida, Bengaluru)"*. For filtering,
 the first Indian city mentioned is used, and a reviewer note on the source records the ambiguity.
 
-### Data model
+#### Data model
 
 ```
 startups(id, name, slug, website, domain UNIQUE, description, sector, stage, headquarters, profile_url, source_url, last_verified)
@@ -98,16 +102,16 @@ sources(id, startup_id→startups, founder_id→founders NULL, source_name, url,
 
 User-workspace tables: `profiles`, `saved_founders`, `email_drafts`, `outreach`, `activities`.
 
-## 4. Founder discovery and data sourcing
+### How the startups and founders were sourced
 
-### Sources, in priority order
+#### Sources, in priority order
 1. Official company websites (about, team, leadership, contact pages): **78 of 129** startup-level citations (60%).
 2. Accelerator / investor portfolio pages (Y Combinator company pages, Accel, Kalaari, Insight Partners, Blackstone).
 3. Reputable Indian and global business press: Inc42 (14), TechCrunch (10), YourStory (4), Entrepreneur India (4),
    Venture Intelligence, Analytics India Magazine, The News Minute.
 4. Wikipedia, only as a secondary source (4 citations), never as the sole source for an email.
 
-### Process (as actually run)
+#### Process (as actually run)
 1. **Seed list** of ~40 candidate companies across target sectors and cities.
 2. **Parallel research passes** (three batches of 13–14 companies). For every claim the researcher fetched a public page and
    recorded the URL plus a **verbatim evidence quote of 25 words or fewer**. Rules:
@@ -126,12 +130,14 @@ User-workspace tables: `profiles`, `saved_founders`, `email_drafts`, `outreach`,
    Result: **25 supported, 1 partial (the SigNoz address already flagged), 0 unsupported** (`data/AUDIT.md`). The audit covers that sample only.
    Separately, an automated completeness check confirms that all 39 startups and all 91 founders carry a source URL and a verbatim evidence quote.
 
-### Missing, outdated and conflicting records
+#### Missing, outdated and conflicting records
 - **Missing** values are stored as `NULL` and shown in the UI as *Not publicly available*. Nothing is filled in to look complete.
 - **Outdated:** every record carries `last_verified`. Stages are the most perishable field, so 14 of 39 are deliberately `Unknown`.
 - **Conflicting:** where sources disagree, the more official source wins, and the conflict is recorded as a note on the source and shown on the founder page.
 
-## 5. Email discovery and verification
+## 3. Email-finding method
+
+### What we publish and how we found it
 
 **What we publish:** only addresses that appear on an official page, typed as either
 - `founder_public`: a founder's own address published by the company or the founder (2 in the dataset, both on SigNoz's About page), or
@@ -160,11 +166,39 @@ published on the official site with a matching domain and no recorded conflict (
 unconfirmed*) otherwise (2/38: `sales@madstreetden.com`, whose domain differs from the product site, and `ankit@signoz.io`, whose page
 link conflicts). Confidence levels are high, medium or low. No status means "this founder reads this inbox".
 
+### How we would check that an address works
+
 **What the checks cannot guarantee:** that a mailbox exists, that a founder personally reads it, or that a message will be delivered.
 **An MX record only shows that the domain accepts mail; it says nothing about deliverability to a specific address.** Markup-only
 addresses (e.g. inside schema.org JSON) need raw-HTML re-checks, which the audit confirmed.
 
-## 6. Matching and ranking methodology
+**Checking that an address actually works.** No free, ethical check proves a specific mailbox is read. Before any real outreach we would
+verify in increasing order of cost and certainty, stopping as soon as an address fails:
+1. **Static checks (built):** syntax, domain matches the startup's site, published on an official page with an evidence quote.
+2. **Domain check (built, optional):** an MX lookup confirms the domain accepts mail. It says nothing about the mailbox.
+3. **Freshness check (future work):** re-fetch the source page and confirm the address is still printed there; drop it if it has gone.
+4. **Delivery check on the first real send (future work):** the user sends from their own mailbox, one message per founder, and FounderScope would record
+   hard bounces (5xx) as *invalid* and remove the address. A reply is the only proof that a person reads it. We do not use SMTP
+   `RCPT TO` probing: many servers accept all addresses, it can look like abuse, and it is not reliable.
+5. **Paid verification APIs** are possible but were deliberately not used (no paid APIs in the brief); they also only estimate
+   deliverability.
+
+### Cost per 1,000 founders
+
+| Cost item | Per 1,000 founders | Basis |
+|---|---|---|
+| Software, APIs, hosting | **₹0** | Public pages, free tiers, no enrichment or verification API |
+| Research time to identify founders and find published emails | **70–110 researcher-hours** (~430 startups at 10–15 min each) | Estimate for a human researcher, not measured at scale (see Costs) |
+| Audit time (10% sample per batch) | **~10 hours** | Projection |
+| Money, if research time is paid | **hours × hourly rate** — e.g. at an *illustrative* ₹250–₹500/hour, roughly **₹20,000–₹60,000** | Rate is an assumption, not a quote |
+| Expected yield | On this sample, **2% of founders** had a self-published address and **64% of startups** an official company inbox (25/39) | Measured on 91 founders / 39 startups; may differ at scale |
+
+So the honest answer is that 1,000 founders cost **time, not software**, and most of them will be reachable only through a company
+inbox or a warm introduction, because few founders publish a personal address.
+
+## 4. Matching and personalisation
+
+### How we match and rank people
 
 Free text (CV, startup description, founder bio) is mapped to a controlled vocabulary of **47 concepts** (31 skills, 16 domains),
 each with synonyms (`app/vocabulary.py`). Matching compares concept sets, so every point traces to a keyword in stored data.
@@ -196,7 +230,7 @@ component as *weight × score = points*, with its matched keywords and a plain-l
 **Sanity check (actual output):** the AI/infra demo profile ranks Simplismart and Sarvam AI founders at 93, TrueFoundry at 86 and
 Skyroot Aerospace at 8. A different CV (frontend / low-code / dev-tools) puts Appsmith at 94 and Postman at 84. Rankings follow the profile.
 
-## 7. Email personalisation
+### How we keep each email true and personal
 
 `app/email_gen.py` builds a draft from five inputs: the user's profile, the founder's sourced designation, the startup's sourced
 description, the match result and the user's outreach purpose.
@@ -212,9 +246,11 @@ Structure: personalised subject → opening that cites the startup's focus *usin
 - When data is thin the draft gets *more generic*. With no profile experience it inserts a visible placeholder asking the user to
   add one, rather than inventing a connection.
 - A unit test asserts that drafts never contain stock fabrications ("congratulations on your funding", "loved your talk", "met you").
+- Concepts implied only by a startup's sector are a ranking aid and are labelled as such; drafts never present them as facts
+  about the company.
 - **Regenerate** cycles deterministic variants of the opening, subject and ask. The facts never change.
 
-## 8. Tools and AI used
+## 5. Tools and AI used
 
 | Category | Tool | Role |
 |---|---|---|
@@ -225,7 +261,7 @@ Structure: personalised subject → opening that cites the startup's focus *usin
 | | Claude research sub-agents with web search and web fetch | Parallel public-source research of startups and founders, plus the independent audit |
 | | pytest, Vitest, Testing Library, Chrome (via automation) | Testing |
 
-## 9. Technology stack and architecture
+## 6. Tech stack and architecture
 
 ```
  Browser ── Next.js 15 (Vercel, static + client components) ──HTTPS/JSON──▶ FastAPI (Render free tier)
@@ -266,7 +302,7 @@ Structure: personalised subject → opening that cites the startup's focus *usin
   Demo mode remains available. **Sending email to founders stays disabled**: the only outbound path is a `[TEST]` `.eml` / `mailto:`
   export addressed to the user's own saved test address, and the server refuses every other recipient. No mail provider is connected.
 
-## 10. Cost and scalability
+## 7. Costs
 
 ### Actual costs to date
 | Item | Cost |
@@ -307,7 +343,7 @@ Quarterly maintenance is roughly 25% of that. Software and service costs stay **
 Postgres plus an always-on API would be the first real cost, at an order of magnitude of USD 15–30/month on mainstream hosts
 (**assumption; check current pricing**).
 
-## 11. Limitations and trade-offs
+## 8. Limitations and trade-offs
 
 - **Contacts are sparse by design.** 2% of founders have a self-published address. This is the honest public-web ceiling without paid
   enrichment, and the product leans on company inboxes and clear labelling instead.
@@ -319,13 +355,16 @@ Postgres plus an always-on API would be the first real cost, at an order of magn
 - **Drafts are templated.** They are honest but less fluent than an LLM. The trade-off was intentional: no paid API, no hallucination.
 - **CV parsing is heuristic.** It works well on standard single-column resumes but may mis-split multi-column layouts or scanned PDFs
   (scanned PDFs are rejected with a clear message). Every field is editable for this reason.
-- **No user accounts and no account recovery.** Workspaces are anonymous and isolated by an unguessable per-workspace token, not by login. Clearing browser storage or switching device loses access to a workspace for good (it is then purged by the TTL). The in-memory rate limiter is per instance. Deployments without a persistent database should run `DEMO_ONLY=true`.
+- **No user accounts and no account recovery.** Workspaces are anonymous and isolated by an unguessable per-workspace token, not by login. Clearing browser storage or switching device loses access to a workspace for good (it is then purged by the TTL). The in-memory rate limiter is per instance, resets on restart, and keys on the client IP reported by the proxy chain; the
+  audit found that a client-supplied `X-Forwarded-For` value is trusted, so the limit can be bypassed (open issue). Deployments without a persistent database should run `DEMO_ONLY=true`.
 - **Free-tier infrastructure:** the Render API sleeps after inactivity (~30–60 s cold start). A free Supabase project pauses after about
   a week without database activity (the API then fails until it is resumed from the Supabase dashboard), is capped at 500 MB of storage
   and 5 GB of egress per month, and has no automatic backups, so a database loss would lose workspaces (the founder dataset re-imports
   from the repository).
 
-## 12. Beyond Mapped — roadmap (future work)
+## 9. Beyond the product
+
+### Roadmap (future work)
 
 1. **Change detection on sources.** Nightly re-fetch of every `source_url`, diffing the stored evidence quote. Alerts like *"X is no
    longer listed as CTO"* or *"Y announced a Series A"* keep the data alive and create timely, legitimate reasons to write.
@@ -339,10 +378,19 @@ Postgres plus an always-on API would be the first real cost, at an order of magn
 7. **Relationship CRM.** Gmail/Outlook OAuth (user-initiated) to log real replies automatically, with reminders for follow-ups.
 8. **Ethics and compliance.** Honour opt-out requests from founders, keep data minimisation in line with India's DPDP Act 2023, and add per-source licence notes.
 
-## 13. Testing and validation
+
+### Engineering it to scale
+- **Ranking cost:** every Discover and dashboard request scores all founders in Python. Measured locally, ranking 1,001 founder records
+  took about 2.5 s on one CPU (91 founders: about 0.25 s); the free Render instance is slower. At 1,000+ founders, cache each founder's
+  extracted concepts at import time and keep per-profile scores until the profile changes, so a request only sorts stored numbers.
+- **Data pipeline:** the importer already validates, de-duplicates and reports rejections per batch; at scale it needs a review queue
+  for rejected rows and a scheduled freshness re-check of every `source_url`.
+- **Infrastructure:** the first paid step would be an always-on API and a backed-up Postgres; everything else fits free tiers.
+
+## Appendix A. Testing and validation
 
 **Automated (all passing at submission time)**
-- **Backend: 76 pytest tests.** These cover the matching engine (weights, determinism, bounds, aliases, neutral unknown stage, custom weights),
+- **Backend: 82 pytest tests.** These cover the matching engine (weights, determinism, bounds, aliases, neutral unknown stage, custom weights),
   data pipeline (validation, duplicate startups, founders and emails, rejection of unsourced founders and fake LinkedIn hosts,
   contact status rules, registrable-domain logic, and a test that the **real shipped dataset imports with zero rejections**), API
   (profile CRUD and validation errors, search, filters and ranking order, founder detail provenance, save and unsave, draft
@@ -351,6 +399,8 @@ Postgres plus an always-on API would be the first real cost, at an order of magn
   hashed, 18 parametrised cross-workspace attacks on every workspace endpoint, identical 404s for foreign and missing ids, workspace
   deletion, TTL purge, demo-only mode, rate limiting, CORS and security headers, PDF page limit, conflict-flagged contacts downgraded),
   and **inactivity-based expiry** (12 cases: every workspace mutation resets the 7-day timer, idle workspaces expire, wrong tokens do not refresh).
+  Six regression tests from the final audit cover sector-implied concepts never appearing as company facts in drafts, the
+  "machine learning" ≠ education vocabulary fix, and CV parsing of education headings, one-line jobs and labelled skill lists.
 - **Frontend: 14 Vitest + Testing Library tests.** These cover the API client (query building, error flattening, unreachable backend,
   multipart upload, workspace-token header, email-type filter) and components (match breakdown math, accessible score ring, founder card honesty, company inbox never shown as a founder email, tag input, chip select).
 - **Production build:** `next build` passes type-checking and lint.
@@ -379,7 +429,7 @@ removed it. No console errors.
 
 **Known gaps:** no automated browser E2E suite (the flows were run manually), and no load testing.
 
-## 14. Conclusion
+## Appendix B. Conclusion
 
 FounderScope is a working, end-to-end cold-outreach workspace built around one principle: **only say what you can source.** It ships
 a 39-startup / 91-founder Indian database where every claim links to its evidence. Its matching engine shows its arithmetic, its email

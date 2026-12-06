@@ -70,7 +70,7 @@ Next.js (Vercel) ──JSON──▶ FastAPI (Render) ──SQLAlchemy──▶ 
 ## Database design
 `startups` 1─* `founders` 1─* `founder_contacts` (founder_id NULL = company inbox) · `sources` (per startup, optionally per founder)
 · workspace tables `profiles`, `saved_founders`, `email_drafts`, `outreach`, `activities`. Full field list in
-[METHODOLOGY.md §3](METHODOLOGY.md#3-india-startup-database) and `backend/app/models.py`.
+[METHODOLOGY.md §2](METHODOLOGY.md#2-data-sourcing) and `backend/app/models.py`.
 
 ## Local setup
 Requirements: Python 3.12+ and Node 20+.
@@ -97,7 +97,7 @@ See [.env.example](.env.example).
 | `DATABASE_URL` | backend | `sqlite:///backend/founderscope.db` |
 | `CORS_ORIGINS` | backend | `http://localhost:3000,http://127.0.0.1:3000` (exact origins) |
 | `CORS_ORIGIN_REGEX` | backend | unset (optional extra origins, e.g. your own Vercel previews) |
-| `DEMO_ONLY` | backend | `false` (`true` disables custom profiles and CV upload; used on the public deployment) |
+| `DEMO_ONLY` | backend | `false` (`true` disables custom profiles and CV upload; for deployments without a persistent database) |
 | `WORKSPACE_TTL_DAYS` | backend | `0` = keep (public deployment: `7`) |
 | `RATE_LIMIT_CREATES_PER_HOUR` / `RATE_LIMIT_PARSES_PER_HOUR` | backend | `30` / `30` per IP |
 | `MAX_PDF_PAGES` | backend | `15` |
@@ -116,7 +116,7 @@ To reset the local database, delete `backend/founderscope.db` and restart the AP
 
 ## Tests
 ```bash
-cd backend  && python -m pytest -q        # 64 tests: matching, data validation, dedupe, contacts, email, API, CV upload, workspace isolation
+cd backend  && python -m pytest -q        # 82 tests: matching, data validation, dedupe, contacts, email, API, CV upload, workspace isolation, expiry
 cd frontend && npm test                   # 14 tests: API client + components
 cd frontend && npm run build              # type-check + lint + production build
 ```
@@ -145,4 +145,4 @@ cd frontend && npm run build              # type-check + lint + production build
 ## Known limitations
 Contacts are sparse (2% of founders have a self-published email). Coverage skews to Bengaluru and well-documented companies.
 Matching is keyword/concept based. Drafts are templated rather than LLM-fluent. There are no user accounts (token-isolated anonymous workspaces).
-The free-tier backend sleeps when idle, and a free Supabase project pauses after a week without database activity. Details and roadmap: [METHODOLOGY.md §11–12](METHODOLOGY.md#11-limitations-and-trade-offs).
+The free-tier backend sleeps when idle, and a free Supabase project pauses after a week without database activity. Details and roadmap: [METHODOLOGY.md §8–9](METHODOLOGY.md#8-limitations-and-trade-offs).

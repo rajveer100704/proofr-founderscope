@@ -126,7 +126,7 @@ def convert(src: Path, dst: Path) -> None:
         s = line.rstrip()
         if not s or s == "---":
             continue
-        if m := re.match(r"^(#{1,3})\s+(.*)", s):
+        if m := re.match(r"^(#{1,4})\s+(.*)", s):
             doc.add_heading(m.group(2), level=len(m.group(1)))
         elif s.startswith("> "):
             p = doc.add_paragraph()
@@ -137,9 +137,14 @@ def convert(src: Path, dst: Path) -> None:
         elif m := re.match(r"^(\s*)[-*]\s+(.*)", s):
             p = doc.add_paragraph(style="List Bullet 2" if len(m.group(1)) >= 2 else "List Bullet")
             add_runs(p, m.group(2))
-        elif m := re.match(r"^\s*\d+\.\s+(.*)", s):
-            p = doc.add_paragraph(style="List Number")
-            add_runs(p, m.group(1))
+        elif m := re.match(r"^\s*(\d+)\.\s+(.*)", s):
+            # Keep the Markdown number as text: Word's single "List Number" sequence would continue counting across
+            # separate lists (1-3, then 4-7, ...), and Google Docs keeps that numbering when it imports the file.
+            p = doc.add_paragraph()
+            p.paragraph_format.left_indent = Pt(18)
+            p.paragraph_format.first_line_indent = Pt(-18)
+            p.add_run(f"{m.group(1)}.\t")
+            add_runs(p, m.group(2))
         else:
             add_runs(doc.add_paragraph(), s)
     if table:
