@@ -218,7 +218,7 @@ Structure: personalised subject → opening that cites the startup's focus *usin
 
 | Category | Tool | Role |
 |---|---|---|
-| **Runtime** (what the app needs) | Python 3.12+, FastAPI, Pydantic 2, SQLAlchemy 2, SQLite (Postgres-ready), PyMuPDF, python-docx, email-validator, dnspython (optional) | API, data, parsing |
+| **Runtime** (what the app needs) | Python 3.12+, FastAPI, Pydantic 2, SQLAlchemy 2, PostgreSQL (Supabase Free, production) or SQLite (local default), PyMuPDF, python-docx, email-validator, dnspython (optional) | API, data, parsing |
 | | Next.js 15, React 19, TypeScript, Tailwind CSS 4, lucide-react | Frontend |
 | | **No LLM or paid API at runtime.** Matching and drafting are deterministic Python. | |
 | **Development** | Claude Code (Anthropic's AI coding agent, Claude Opus 5.5) | Wrote code, ran tests, drove the browser for end-to-end checks |
@@ -232,7 +232,7 @@ Structure: personalised subject → opening that cites the startup's focus *usin
                                                                           │  routers: database, profile, emails, outreach
                                                                           │  services: matching · email_gen · cv_parser · contact_validation
                                                                           ▼
-                                                             SQLAlchemy ─▶ SQLite (default) | Postgres/Supabase (DATABASE_URL)
+                                                             SQLAlchemy ─▶ PostgreSQL on Supabase (production) | SQLite (local)
                                                                           ▲
                         data/research/batch_*.json ─▶ scripts/build_dataset.py ─▶ data/startups_india.json ─▶ importer (auto-seed)
 ```
@@ -246,16 +246,25 @@ Structure: personalised subject → opening that cites the startup's focus *usin
   dashboard, personalised founder views) requires the token in `X-Workspace-Token` and checks that the profile, draft or outreach record
   belongs to it. A wrong or missing token gets the same 404 as a non-existent id, so ids cannot be enumerated. 18 automated
   cross-workspace attack cases cover this. Users can delete their workspace (all rows) from the profile page.
-- **Public-deployment controls:** `WORKSPACE_TTL_DAYS` purges inactive workspaces; per-IP hourly rate limits on workspace creation and CV
-  parsing; `DEMO_ONLY=true` disables custom profiles and CV upload entirely so a public server holds no personal data; CORS allows only
-  configured origins (no wildcard) and the `Content-Type` and token headers; API responses are `no-store` with `nosniff` and frame denial.
-- **What this is not:** a user-account system. There is no login or recovery, and whoever holds a workspace token controls that
-  workspace. It isolates anonymous workspaces from each other; it has not been penetration-tested.
-- **Deployment (see README):** the API runs on Render's free plan (`DEMO_ONLY=false`, 7-day inactivity TTL) with a free Supabase
-  PostgreSQL database through its IPv4 session pooler (`sslmode=require`; SSL enforced; Supabase Data API disabled and API roles
-  revoked, so only the backend can reach the tables). The frontend runs on Vercel. **Persistence:** the founder dataset ships in the
-  repository and is imported automatically whenever the database is empty (39 / 91 / 220 / 38, no duplicates on restart). Workspaces
-  persist across restarts and redeploys (tested live). Any workspace use resets the 7-day inactivity timer.
+- **Public-deployment controls:** `WORKSPACE_TTL_DAYS` (set to 7) deletes workspaces after 7 days of inactivity (any authorised use of a
+  workspace resets the timer; the purge runs at startup and whenever a workspace is created); per-IP hourly rate limits on workspace
+  creation and CV parsing; CORS allows only the exact production origin (no wildcard) and the `Content-Type` and token headers; API
+  responses are `no-store` with `nosniff` and frame denial. A `DEMO_ONLY=true` switch disables custom profiles and CV upload entirely;
+  it is **off in production** and intended for deployments without a persistent database.
+- **What this is not:** a user-account system or an authenticated SaaS. Workspaces are anonymous and token-protected: there is no
+  login, password, email verification or **account recovery**. Whoever holds a workspace token controls that workspace, and a lost
+  token (cleared browser storage, another device) means the workspace cannot be reopened; it is then deleted by the TTL. It isolates
+  anonymous workspaces from each other; it has not been penetration-tested.
+- **Deployment (see README):** `render.yaml` describes the API service: Render free plan (`DEMO_ONLY=false`, 7-day inactivity TTL)
+  backed by a free Supabase PostgreSQL database through its IPv4 session pooler (`sslmode=require`; SSL enforced; Supabase Data API
+  disabled and API roles revoked, so only the backend can reach the tables). The frontend runs on Vercel. **Persistence:** the founder
+  dataset ships in the repository and is re-imported automatically whenever the database is empty, so it survives every restart
+  (verified by simulating a wiped disk: 39 / 91 / 220 / 38 re-seeded, no duplicates on a normal restart). **Workspaces persist across
+  restarts and redeploys (tested live on 6 Dec 2026). Any workspace use resets the 7-day inactivity timer.**
+- **Production behaviour (live since 6 Dec 2026):** anyone can create a custom profile by hand or from a **PDF or DOCX CV**. CVs are parsed
+  in memory (PyMuPDF / python-docx) into an editable draft and the file is never stored; only the fields the user saves are persisted.
+  Demo mode remains available. **Sending email to founders stays disabled**: the only outbound path is a `[TEST]` `.eml` / `mailto:`
+  export addressed to the user's own saved test address, and the server refuses every other recipient. No mail provider is connected.
 
 ## 10. Cost and scalability
 
@@ -263,13 +272,14 @@ Structure: personalised subject → opening that cites the startup's focus *usin
 | Item | Cost |
 |---|---|
 | Runtime APIs / LLMs | ₹0 (none used) |
-| Hosting (Vercel Hobby, Render free, optional Supabase free) | ₹0 within free-tier limits |
+| Hosting (Vercel Hobby, Render free, Supabase Free) | ₹0 within free-tier limits |
 | Data acquisition | ₹0 (public pages only) |
 | AI coding assistant | Existing subscription; no incremental spend tracked for this project |
 
 ### Free-tier assumptions
-Render free services sleep after inactivity (~30–60 s cold start) and have ephemeral disks. Vercel Hobby is for non-commercial use.
-Supabase free has a 500 MB database and pauses after a week of inactivity. All are adequate for a demo, not for production.
+Render free services sleep after inactivity (~30–60 s cold start) and have ephemeral disks, which is why workspaces live in Supabase.
+Supabase Free provides a 500 MB database and 5 GB of monthly egress, has no automatic backups, and pauses a project after about a week
+without database activity. Vercel Hobby is for non-commercial use. All are adequate for a demo, not for production.
 
 ### Projected: researching and maintaining 1,000 founders (hypothetical)
 Our data averages **2.3 founders per startup** (91/39), so 1,000 founders means about **430 startups**.
@@ -309,9 +319,11 @@ Postgres plus an always-on API would be the first real cost, at an order of magn
 - **Drafts are templated.** They are honest but less fluent than an LLM. The trade-off was intentional: no paid API, no hallucination.
 - **CV parsing is heuristic.** It works well on standard single-column resumes but may mis-split multi-column layouts or scanned PDFs
   (scanned PDFs are rejected with a clear message). Every field is editable for this reason.
-- **No user accounts.** Workspaces are isolated by an unguessable per-workspace token, not by login. Clearing browser storage loses access to a workspace (it is then purged by the TTL). The in-memory rate limiter is per instance. Deployments without a persistent database should run `DEMO_ONLY=true`.
-- **Free-tier infrastructure:** the Render API sleeps after inactivity (~30–60 s cold start), and a free Supabase project pauses after
-  about a week without database activity and must then be resumed from the Supabase dashboard. Free Postgres is capped at 500 MB.
+- **No user accounts and no account recovery.** Workspaces are anonymous and isolated by an unguessable per-workspace token, not by login. Clearing browser storage or switching device loses access to a workspace for good (it is then purged by the TTL). The in-memory rate limiter is per instance. Deployments without a persistent database should run `DEMO_ONLY=true`.
+- **Free-tier infrastructure:** the Render API sleeps after inactivity (~30–60 s cold start). A free Supabase project pauses after about
+  a week without database activity (the API then fails until it is resumed from the Supabase dashboard), is capped at 500 MB of storage
+  and 5 GB of egress per month, and has no automatic backups, so a database loss would lose workspaces (the founder dataset re-imports
+  from the repository).
 
 ## 12. Beyond Mapped — roadmap (future work)
 
@@ -330,14 +342,15 @@ Postgres plus an always-on API would be the first real cost, at an order of magn
 ## 13. Testing and validation
 
 **Automated (all passing at submission time)**
-- **Backend: 64 pytest tests.** These cover the matching engine (weights, determinism, bounds, aliases, neutral unknown stage, custom weights),
+- **Backend: 76 pytest tests.** These cover the matching engine (weights, determinism, bounds, aliases, neutral unknown stage, custom weights),
   data pipeline (validation, duplicate startups, founders and emails, rejection of unsourced founders and fake LinkedIn hosts,
   contact status rules, registrable-domain logic, and a test that the **real shipped dataset imports with zero rejections**), API
   (profile CRUD and validation errors, search, filters and ranking order, founder detail provenance, save and unsave, draft
   generate, edit, persist and regenerate, test-send recipient policy, blocked founder send, outreach CRUD, dashboard counts, demo isolation,
   empty database, CV upload success, 415, 422 and 413 errors), email-generator honesty, and **security** (token issued once and stored
   hashed, 18 parametrised cross-workspace attacks on every workspace endpoint, identical 404s for foreign and missing ids, workspace
-  deletion, TTL purge, demo-only mode, rate limiting, CORS and security headers, PDF page limit, conflict-flagged contacts downgraded).
+  deletion, TTL purge, demo-only mode, rate limiting, CORS and security headers, PDF page limit, conflict-flagged contacts downgraded),
+  and **inactivity-based expiry** (12 cases: every workspace mutation resets the 7-day timer, idle workspaces expire, wrong tokens do not refresh).
 - **Frontend: 14 Vitest + Testing Library tests.** These cover the API client (query building, error flattening, unreachable backend,
   multipart upload, workspace-token header, email-type filter) and components (match breakdown math, accessible score ring, founder card honesty, company inbox never shown as a founder email, tag input, chip select).
 - **Production build:** `next build` passes type-checking and lint.
@@ -353,6 +366,16 @@ email* filter (2 SigNoz founders) → Ankit Nayan page shows *Public source, unc
 (logged) → regenerate → export to a startup address refused (403) → `[TEST]` .eml to the profile address → tracker status persisted after
 reload → another workspace's data returned 404 from the browser → fictional CV upload created a new workspace → *Delete this workspace*
 removed it. No console errors.
+
+**PostgreSQL migration checks (6 Dec 2026)**
+- **Staging** (local API against the new Supabase database, `DEMO_ONLY=false`): 9 tables, 25 indexes and 14 foreign keys created
+  idempotently; seed 39 / 91 / 220 / 38 with no duplicates on reseed; foreign-key rejection and rollback, JSON fields, `ILIKE` search
+  and time-zone-aware timestamps verified; 25 API acceptance checks passed (fictional PDF and DOCX CVs, invalid / oversized / wrong-type
+  uploads rejected, token isolation, test-only export, blocked founder send, tracker), and workspaces survived an API process restart.
+- **Production** (public site and API, fictional data only, test workspaces deleted afterwards): 20 checks passed, including custom
+  profile creation from PDF and DOCX CVs in the browser, profile update, draft and `[TEST]` export, blocked founder send, tracker,
+  workspace isolation, persistence across a Render restart, inactivity expiry (an idle 8-day workspace purged, a recently used one
+  kept), CORS and console clean, API error handling, and database stability (20 consecutive database-backed requests, all 200).
 
 **Known gaps:** no automated browser E2E suite (the flows were run manually), and no load testing.
 
