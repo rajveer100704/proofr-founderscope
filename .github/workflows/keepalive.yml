@@ -1,0 +1,26 @@
+# Keeps the free Supabase project from pausing (it pauses after about a week without database activity).
+# /api/database/stats runs real queries, so each call counts as database activity; /api/health does not touch the
+# database. Read-only, no secrets, free on public repositories. Scheduled workflows run from the default branch only.
+name: keepalive
+
+on:
+  schedule:
+    - cron: "17 6 */3 * *"   # every 3 days, 06:17 UTC
+  workflow_dispatch:
+
+permissions: {}
+
+jobs:
+  ping:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Query the database through the public API (allows for a ~60 s cold start)
+        run: |
+          for i in 1 2 3; do
+            if curl -fsS --max-time 90 https://founderscope-api.onrender.com/api/database/stats > /dev/null; then
+              echo "ok"; exit 0
+            fi
+            sleep 20
+          done
+          echo "API did not answer"; exit 1
