@@ -251,12 +251,11 @@ Structure: personalised subject → opening that cites the startup's focus *usin
   configured origins (no wildcard) and the `Content-Type` and token headers; API responses are `no-store` with `nosniff` and frame denial.
 - **What this is not:** a user-account system. There is no login or recovery, and whoever holds a workspace token controls that
   workspace. It isolates anonymous workspaces from each other; it has not been penetration-tested.
-- **Deployment (prepared, see README):** `render.yaml` for the API (free plan, `DEMO_ONLY=true`, 7-day workspace TTL), Vercel for the
-  frontend. **Persistence:** the founder dataset ships in the repository and is re-imported automatically whenever the database is empty,
-  so it survives every restart (verified by simulating a wiped disk: 39 / 91 / 220 / 38 re-seeded, no duplicates on a normal restart).
-  **Demo and user workspaces do not survive a restart on the free tier**, because Render's free disk is ephemeral and SQLite lives on it.
-  Persistent workspaces **require PostgreSQL** (e.g. a free Supabase project) set through `DATABASE_URL`. The code is Postgres-ready
-  (SQLAlchemy, `psycopg2-binary`, `postgres://` URL normalisation) but has not yet been run against a live Postgres server.
+- **Deployment (see README):** the API runs on Render's free plan (`DEMO_ONLY=false`, 7-day inactivity TTL) with a free Supabase
+  PostgreSQL database through its IPv4 session pooler (`sslmode=require`; SSL enforced; Supabase Data API disabled and API roles
+  revoked, so only the backend can reach the tables). The frontend runs on Vercel. **Persistence:** the founder dataset ships in the
+  repository and is imported automatically whenever the database is empty (39 / 91 / 220 / 38, no duplicates on restart). Workspaces
+  persist across restarts and redeploys (tested live). Any workspace use resets the 7-day inactivity timer.
 
 ## 10. Cost and scalability
 
@@ -310,9 +309,9 @@ Postgres plus an always-on API would be the first real cost, at an order of magn
 - **Drafts are templated.** They are honest but less fluent than an LLM. The trade-off was intentional: no paid API, no hallucination.
 - **CV parsing is heuristic.** It works well on standard single-column resumes but may mis-split multi-column layouts or scanned PDFs
   (scanned PDFs are rejected with a clear message). Every field is editable for this reason.
-- **No user accounts.** Workspaces are isolated by an unguessable per-workspace token, not by login. Clearing browser storage loses access to a workspace (it is then purged by the TTL). The in-memory rate limiter is per instance. For the public demo, `DEMO_ONLY=true` is recommended.
-- **Free-tier infrastructure** sleeps after inactivity. With SQLite on Render's ephemeral disk, every restart deletes all workspaces (the
-  seed data is re-imported automatically). Persistent workspaces need PostgreSQL via `DATABASE_URL`; this path is not yet tested live.
+- **No user accounts.** Workspaces are isolated by an unguessable per-workspace token, not by login. Clearing browser storage loses access to a workspace (it is then purged by the TTL). The in-memory rate limiter is per instance. Deployments without a persistent database should run `DEMO_ONLY=true`.
+- **Free-tier infrastructure:** the Render API sleeps after inactivity (~30–60 s cold start), and a free Supabase project pauses after
+  about a week without database activity and must then be resumed from the Supabase dashboard. Free Postgres is capped at 500 MB.
 
 ## 12. Beyond Mapped — roadmap (future work)
 

@@ -122,13 +122,13 @@ cd frontend && npm run build              # type-check + lint + production build
 ```
 
 ## Deployment (free tiers)
-1. **Backend on Render:** New → Blueprint → this repo (uses [`render.yaml`](render.yaml), free plan, `DEMO_ONLY=true`). After the
-   frontend deploys, set `CORS_ORIGINS` to the exact Vercel URL (no trailing slash).
-   - **Dataset persistence:** automatic. The founder dataset is in the repo and is re-imported whenever the database is empty, so it
-     survives every restart and redeploy.
-   - **Workspace persistence requires PostgreSQL.** On the free plan the SQLite file sits on an ephemeral disk, so demo workspaces are
-     wiped on every restart or spin-down (the browser then simply starts a new demo). To keep workspaces, set `DATABASE_URL` to a
-     PostgreSQL connection string, e.g. a free Supabase project. (Postgres support is implemented but not yet tested against a live server.)
+1. **Backend on Render:** New → Blueprint → this repo (uses [`render.yaml`](render.yaml), free plan). Set `CORS_ORIGINS` to the exact
+   Vercel URL (no trailing slash).
+   - **Database:** workspaces need PostgreSQL, because the free Render disk is ephemeral. Production uses a free Supabase project through
+     its IPv4 **session pooler** (port 5432, `sslmode=require`). Set `DATABASE_URL` in the Render dashboard only; it is never committed.
+     Tested live: workspaces survive restarts, and a 7-day inactivity TTL purges idle ones.
+   - **Dataset:** the founder dataset is in the repo and is imported automatically whenever the database is empty.
+   - **`DEMO_ONLY`:** production runs `false` (custom profiles and CV upload). Use `true` on any deployment without a persistent database.
 2. **Frontend on Vercel:** import the repo, set **Root Directory = `frontend`** (framework preset Next.js, default build command), add
    `NEXT_PUBLIC_API_URL=https://<your-render-service>.onrender.com` *before* the first build (it is baked in at build time), deploy.
 3. Open the Vercel URL and click **Explore in demo mode**. The free Render service may take 30–60 s to wake up.
@@ -139,10 +139,10 @@ cd frontend && npm run build              # type-check + lint + production build
 - Uploaded CVs are parsed in memory and discarded. Only the fields you confirm are stored.
 - **Workspace isolation without accounts:** each workspace gets a secret token (shown to the browser once, stored server-side only as a
   SHA-256 hash). Every workspace endpoint checks it, and other workspaces' ids return 404. You can delete your workspace from *My profile*.
-  This isolates anonymous workspaces; it is not a login system. The public deployment runs `DEMO_ONLY=true`, so it stores no personal data.
+  This isolates anonymous workspaces; it is not a login system. Workspaces inactive for 7 days are deleted automatically.
 - Research used public pages only. No LinkedIn or login-walled scraping, no pattern-guessed emails.
 
 ## Known limitations
 Contacts are sparse (2% of founders have a self-published email). Coverage skews to Bengaluru and well-documented companies.
 Matching is keyword/concept based. Drafts are templated rather than LLM-fluent. There are no user accounts (token-isolated anonymous workspaces).
-The free-tier backend sleeps and has an ephemeral disk. Details and roadmap: [METHODOLOGY.md §11–12](METHODOLOGY.md#11-limitations-and-trade-offs).
+The free-tier backend sleeps when idle, and a free Supabase project pauses after a week without database activity. Details and roadmap: [METHODOLOGY.md §11–12](METHODOLOGY.md#11-limitations-and-trade-offs).

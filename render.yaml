@@ -6,8 +6,8 @@
 # sslmode=require). DATABASE_URL is a secret set in the Render dashboard only (sync: false) and never
 # committed. When the database is empty, the founder dataset is imported from data/startups_india.json.
 #
-# Privacy: DEMO_ONLY=true keeps the public deployment free of personal data (no custom profiles, no CV
-# upload). Set it to "false" only together with a persistent DATABASE_URL and a WORKSPACE_TTL_DAYS.
+# Privacy: production runs DEMO_ONLY=false (custom profiles and in-memory CV parsing enabled) because it has a
+# persistent DATABASE_URL and a 7-day inactivity TTL. Use DEMO_ONLY=true for any deployment without both.
 services:
   - type: web
     name: founderscope-api
@@ -23,7 +23,7 @@ services:
       - key: AUTO_SEED
         value: "true"
       - key: DEMO_ONLY
-        value: "true"
+        value: "false"
       - key: WORKSPACE_TTL_DAYS
         value: "7"
       - key: CORS_ORIGINS            # exact production frontend origin
