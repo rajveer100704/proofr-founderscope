@@ -1,316 +1,373 @@
-# FounderScope — Final assignment audit
+# FounderScope — Final assignment audit and release gate
 
 **Date:** 6 Dec 2026 · **Deadline:** Mon 7 Dec 2026, 6 PM IST
-**Audited:** `main` at `7b2ea83` (docs) with backend `756c6a0` live on Render, the Vercel production site, the Supabase database, the
-public Google Doc, and the local `SUBMISSION.md`.
-**Fixes:** local branch `audit/final-fixes` (3 commits on top of `7b2ea83`). **Not pushed, merged or deployed.**
+**Audited:** `main` at `7b2ea83` (docs) with backend `756c6a0` live on Render, the Vercel production site (deployment `756c6a0`, Ready),
+the Supabase database, the public Google Doc, and the local `SUBMISSION.md`.
+**Fixes:** branch `audit/final-fixes`, 7 commits on top of `7b2ea83` (a fast-forward of `main`). **Not merged, pushed to `main` or
+deployed. Waiting for release approval.**
 Companion files: `ASSIGNMENT_REQUIREMENT_MATRIX.csv`, `LIMITATIONS_REGISTER.md`, `TEST_EVIDENCE.md`.
 
 ## 1. Executive assessment
 
-The product works end to end in production. A fresh visitor can run the whole Mapped-style workflow: create a profile (demo, form, or
-PDF/DOCX CV), get a ranked list of Indian founders with an explained score, open a sourced founder page, draft and edit an email,
-export a test, and track the outreach. The engineering is careful and isolation works:
-- workspace isolation held under 23 cross-workspace attempts (5 in production, 18 in the existing tests);
-- the production database is clean and locked down;
-- dependencies show no known vulnerabilities;
-- founder sending is blocked in both the API and the UI.
+The product works end to end in production. A fresh visitor can run the whole Mapped-style workflow:
+- create a profile (demo, form, or PDF/DOCX CV);
+- get a ranked list of Indian founders, each with an explained score;
+- open a sourced founder page;
+- draft and edit an email, then export a test;
+- track the outreach.
 
-The dataset is genuinely sourced. A fresh random re-check found **0 unsupported claims in 30**.
+Workspace isolation, the database lock-down, dependency hygiene and the founder-send block all hold. A fresh random re-check of the
+dataset found **0 unsupported claims in 30**.
 
-This audit found problems that matter for grading:
+The first audit pass found nine problems that matter for grading. Their state now:
 
-1. **The methodology doesn't follow the brief's structure.** The brief says "Use these headings, in this order" (nine headings). The live
-   Google Doc and repo use 14 different section titles. The content is mostly there, but under the wrong headings. Its numbered lists
-   also keep counting across sections (4.–7., 8.–12.).
-2. **Two explicit email questions are only partly answered:** *how you would check that addresses work*, and *what that costs per 1,000
-   founders*.
-3. **A draft stated something untrue.** The first demo draft said Appsmith's space is "AWS". AWS was only an implied concept from the
-   startup's sector, not something its sourced text says. That cuts against the product's core claim of only saying what it can source.
-4. **The demo test export fails silently.** It returns 400 because the demo profile has no test address, and the error renders off-screen.
-5. **The Discover page overflows on phones.**
-6. **The CV parser has false positives.** "Education" is detected as an interest on almost every CV, and two one-line jobs merge into one.
-7. **The free Supabase project will pause after about a week without database activity,** which takes the whole app down. Nothing keeps
-   it awake today.
-8. **The rate limit can be bypassed** by sending a fake `X-Forwarded-For` header (abuse control only; no data exposure).
-9. **The submission form isn't ready.** Your personal fields in `SUBMISSION.md` are still unfilled.
+| # | Finding | Severity | State |
+|---|---|---|---|
+| 1 | Methodology not under the brief's nine headings, in order | Critical | **Fixed.** The Google Doc was updated in place (revision 23) and verified anonymously. Repo files are on the branch. |
+| 2 | "How to check addresses work" and "cost per 1,000" only implicit | High | **Fixed in the Doc** (live now); repo copy on the branch |
+| 3 | A draft stated an untrue company fact (sector-implied "AWS") | High | Fixed on the branch with 2 regression tests. **Live after release.** |
+| 4 | Demo test export failed silently | High | Fixed on the branch (verified in the browser). **Live after release.** |
+| 5 | Discover overflows on phones | Medium | Fixed on the branch (branch build at 390 px: 360 = 360). Production still shows 621 px. **Live after release.** |
+| 6 | CV parser false positives | Medium | Fixed on the branch with 4 regression tests. **Live after release.** |
+| 7 | Supabase Free pauses after about a week idle | High | Keepalive workflow on the branch (validated; runs only once it is on `main`). A mitigation, not a guarantee. |
+| 8 | Rate limit bypassable with a spoofed `X-Forwarded-For` | Medium | Fixed on the branch with 8 tests and a local proxy-chain test. **The production chain shape must be confirmed after deploy.** |
+| 9 | Submission form unfilled | Critical | **Filled locally** (git-ignored). The future-direction paragraph is a marked draft for you to rewrite. |
 
-Items 1–7 are fixed or mitigated on the branch, with 6 regression tests. Merging and deploying them, and updating the Google Doc, need
-your approval.
+**Recommendation: READY TO SUBMIT WITH DISCLOSED LIMITATIONS**, once you approve the release and the post-deploy checks in §17 pass.
+Until then, production still carries findings 3–8.
 
 ## 2. Original assignment requirements
 
-Source: the Proofr brief Google Doc (`1JuEJyxv…`, read via its public export; the original build prompt in this workspace links it).
-Explicit requirements:
-- **Workflow:** add your background (CV or profile plus answers; extract education, past companies, skills, interests) → ranked people
-  with role, company and reason → profile view with experience and background → short personalised email from what the user and the
-  person have in common, which the user reviews, edits and then sends (a test send to yourself is enough) → track outreach.
-- **Data:** your own database of Indian startups you would want to work at, sourced yourself. Explain how you would find founder emails,
-  how you would check that they work, and what that would cost per 1,000 founders. A real sample matters more than size.
-- **Constraints:** no API keys needed; open-source or free tools; frugal; no keys in the repo; respect site terms; don't email real
-  founders; the work must be your own.
-- **Deliverables:** a hosted link or GitHub with setup steps; a repo with a README; a Google Doc open to anyone with the link, using
-  **nine headings in a fixed order**; a short database note; optional beyond-the-product ideas; personal details and hours.
-- **Evaluation:** a working tool end to end, judgment (the Doc), data and founder emails, engineering and frugality, plus brownie points
-  for product thinking and UI/UX.
+Source: the Proofr brief Google Doc (`1JuEJyxv…`, read via its public export).
+- **Workflow:**
+  - add your background (CV or profile plus answers);
+  - extract education, past companies, skills and interests;
+  - show ranked people with role, company and reason;
+  - a profile view with experience and background;
+  - a short personalised email built on common ground, which the user reviews and edits, then sends (a test send to yourself is enough);
+  - track outreach.
+- **Data:**
+  - your own sourced database of Indian startups;
+  - explain how you would find founder emails, how you would check they work, and the cost per 1,000 founders.
+- **Constraints:**
+  - no API keys; free tools; frugal;
+  - no keys in the repo;
+  - respect site terms;
+  - don't email real founders;
+  - the work must be your own.
+- **Deliverables:**
+  - a hosted link or GitHub with setup steps;
+  - a repo with a README;
+  - a public Google Doc with **nine headings in a fixed order**;
+  - optional "beyond the product" ideas;
+  - personal details and hours spent.
 
-## 3. Requirement-by-requirement status (summary; full matrix in the CSV)
+## 3. Requirement status
 
-| Requirement | Status | Key evidence |
-|---|---|---|
-| Working cold-email tool, end to end | PASS | Production walkthrough; 44/44 API checks |
-| CV/profile input | PASS | Production PDF/DOCX parse 200; custom profile 201 |
-| Extracts education, companies, skills, interests | PARTIAL | False "Education" interest; one-line jobs merged (fixed on branch); unusual headings not parsed |
-| Ranked people with role, company, reason | PASS | Points sum to the score 91/91; benchmark ranks are sensible |
-| Profile view: experience and background | PARTIAL | Background sourced for 45/91 founders only |
-| Personalised email from common ground | PARTIAL | Untrue sector-implied "AWS" sentence (fixed on branch) |
-| Review and edit | PASS | Edits persist and re-read |
-| Send / test send to yourself | PARTIAL | Server policy correct; .eml/mailto by design; demo export fails silently (fixed on branch) |
-| Track outreach | PASS | Status, notes, follow-ups persist |
-| Own database of Indian startups | PASS | 39/91/220/38; 0 orphans or duplicates; 30-claim re-check: 24 supported, 3 partial, 0 unsupported, 3 unavailable |
-| How to find emails | PASS | Clear hierarchy, no guessing |
-| How to check they work | PARTIAL | Not explicit in the live Doc (added on branch) |
-| Cost per 1,000 founders | PARTIAL | Hours given, no explicit per-1,000 line (added on branch) |
-| No API keys; free tools; frugal | PASS | ₹0; no runtime API calls |
-| No keys in repo | PASS | Full history scan clean |
-| No emailing founders / respect terms | PASS | 403 in API and UI; no SMTP code |
-| Hosted + README | PASS | All links 200; cold start 28 s |
-| Google Doc open with link | PASS | Anonymous export 200 |
-| **Doc uses the nine headings in order** | **FAIL** | 14 different titles (restructured on branch; the Doc itself still needs updating) |
-| Beyond the product (add, scale, direction) | PARTIAL | Roadmap only; scale section added on branch; product direction is for you to write |
-| Personal details / hours | NOT VERIFIED | `[YOU]` fields still unfilled |
+The full matrix is in the CSV. "Deployed" means what production shows today. "After release" means once the branch is merged and
+redeployed.
+
+| Requirement | Deployed | After release | Key evidence |
+|---|---|---|---|
+| Working cold-email tool, end to end | PASS | PASS | Production walkthrough; probe re-run 6 Dec: all functional checks pass |
+| CV/profile input | PASS | PASS | Production PDF/DOCX parse 200; custom profile 201 |
+| Extracts education, companies, skills, interests | PARTIAL | PASS (heuristic; unusual headings disclosed) | 4 regression tests; synthetic CV suite |
+| Ranked people with role, company, reason | PASS | PASS | Points sum to the score for 91/91 founders |
+| Profile view: experience and background | PARTIAL | PARTIAL | Background sourced for 45/91 founders (disclosed; not padded) |
+| Personalised email from common ground | PARTIAL | PASS | Implied concepts excluded from drafts; 2 regression tests |
+| Review and edit | PASS | PASS | Edits persist |
+| Send / test send to yourself | PARTIAL | PASS | Errors now shown beside the button, with a hint to add a test address |
+| Track outreach | PASS | PASS | Status, notes, follow-ups persist |
+| Own database of Indian startups | PASS | PASS | 39/91/220/38; 30-claim re-check: 0 unsupported; 2 wording corrections proposed |
+| How to find emails | PASS | PASS | Source hierarchy, no guessing |
+| How to check they work | PASS (Doc updated) | PASS | Doc §3 "How we would check that an address works" |
+| Cost per 1,000 founders | PASS (Doc updated) | PASS | Doc §7 "Cost per 1,000 founders" |
+| No API keys; free tools; frugal | PASS | PASS | ₹0; no runtime API calls |
+| No keys in repo | PASS | PASS | History scan clean; branch diff adds none |
+| No emailing founders / respect terms | PASS | PASS | Founder send 403 (re-verified 6 Dec) |
+| Hosted + README | PASS | PASS | Vercel and Render 200; README fixes are on the branch |
+| Google Doc open with link | PASS | PASS | Anonymous export 200; anyoneWithLink reader |
+| Doc uses the nine headings in order | **PASS** (Doc updated) | PASS | All 9 headings, in order, in the anonymous export |
+| Beyond the product (add, scale, direction) | PARTIAL | PARTIAL until you write the direction | "Engineering it to scale" added; direction is a draft for you |
+| Personal details / hours | PASS (local) | PASS | `SUBMISSION.md` filled; not committed |
 
 ## 4. Architecture overview
 
 ```mermaid
 flowchart LR
   U[Browser] -->|HTTPS| V[Next.js 15 on Vercel<br/>static pages + client components<br/>workspace id + token in localStorage]
-  V -->|JSON, X-Workspace-Token| R[FastAPI on Render free<br/>uvicorn --proxy-headers]
+  V -->|JSON, X-Workspace-Token| CF[Cloudflare edge] --> LB[Render load balancer] --> R[FastAPI on Render free]
   subgraph API[backend/app]
     R --> RT[routers: data · profiles · emails · outreach]
-    RT --> AU[auth.py: SHA-256 token check, TTL purge, in-memory rate limit]
+    RT --> AU[auth.py: SHA-256 token check, TTL purge,<br/>rate limit keyed on right-most untrusted XFF hop]
     RT --> MA[matching.py: 5-part score over a 47-concept vocabulary]
     RT --> EG[email_gen.py: fact-grounded template + facts list]
     RT --> CV[cv_parser.py: PyMuPDF / python-docx, in memory]
     RT --> IM[importer.py: validated import + dedupe]
   end
-  RT -->|SQLAlchemy, pool 3+2, pre-ping| DB[(Supabase Postgres Free<br/>session pooler, TLS, RLS on, no anon grants)]
-  DS[data/startups_india.json] -->|auto-seed when empty| IM --> DB
+  RT -->|SQLAlchemy, pool 3+2, pre-ping| DB[(Supabase Postgres Free<br/>session pooler, TLS 1.3, RLS on, no anon grants)]
+  GA[GitHub Actions keepalive<br/>every 3 days] -. GET /api/database/stats .-> CF
   R -. test-only .-> EML[.eml / mailto to the profile's own address]
 ```
 
-**Token lifecycle:** `POST /api/profiles` or `/api/demo` returns the 256-bit token once; only its SHA-256 is stored. Every workspace route calls
-`authorize()`, which uses a constant-time compare and returns the same 404 for a wrong id or a wrong token. A successful call refreshes
-`updated_at`, so the 7-day TTL measures inactivity. Expired workspaces are purged at startup and whenever a workspace is created.
-`DELETE /api/profiles/{id}` removes all rows.
-
-**Code health:**
-- No TODO or FIXME markers.
-- The two `pass` statements are a class body and a deliberate 404 mapping.
-- Silent failure: `mx_lookup` reports a DNS timeout as "no MX" (maintenance-only path).
-- `requirements.txt` uses version ranges, not pins.
-- No CI workflow on `main`.
-- No dead routes found. Data-returning routes use a Pydantic `response_model`, except `/meta`, `/database/stats`, `/database/export`,
-  `/dashboard` and save/unsave, which return plain dicts (deletes return 204).
+**Token lifecycle:**
+- `POST /api/profiles` or `/api/demo` returns the 256-bit token once; only its SHA-256 hash is stored.
+- `authorize()` compares in constant time and returns the same 404 for a wrong id or a wrong token.
+- Each successful call refreshes `updated_at`, so the 7-day TTL measures inactivity.
+- `DELETE /api/profiles/{id}` removes all of that workspace's rows.
 
 ## 5. Backend test results
 
-- Backend tests: 76/76 on `main`, 82/82 on the branch.
-- The 6 new regression tests fail 4/6 without the fixes; the other 2 guard existing behaviour.
-- Error and edge outcomes verified live (details in `TEST_EVIDENCE.md`):
-  - 400 for a missing test address; 403 for another or founder recipient and for founder send; 404 for unknown ids and foreign or missing tokens;
-  - 413, 415 and 422 for uploads; 422 for bad JSON, missing fields and invalid status; 429 locally.
-- Transaction behaviour:
-  - Each route commits once at the end; a mid-route error leaves the SQLAlchemy session uncommitted, so it rolls back on close.
-  - The foreign-key rollback was verified during the earlier staging run (cited in METHODOLOGY), **not re-run in this audit**.
-- Timezones: timestamps are `timestamptz`; TTL arithmetic uses UTC (covered by the existing expiry tests).
+- **90/90 on the branch** (76 on `main`):
+  - +6 audit regressions;
+  - +8 client-IP / rate-limit tests.
+- Without the fixes, the 6 audit regressions fail 4/6 (the other 2 guard behaviour that was already correct).
+- The rate-limit tests reproduce the bypass against the old keying and pass against the new keying.
+- Error and edge outcomes were verified live; details in `TEST_EVIDENCE.md`.
+- The foreign-key rollback was verified during the earlier staging run, not re-run here.
 
 ## 6. Frontend test results
 
-- `npm test` 14/14; `tsc` and ESLint clean; build succeeds.
-- **Desktop:** no console errors in the flow.
-- **Mobile (390 px):** six of seven pages fit; Discover overflowed (fixed on branch).
-- **Defect:** the demo export error rendered off-screen (fixed on branch).
-- No automated E2E or visual tests exist. The two UI fixes were verified in the browser (the grid fix by applying the same CSS live), not by
-  unit tests.
+- On the final branch: `npm test` 14/14, `tsc` clean, ESLint clean, `next build` succeeds.
+- **Mobile, 390 px (same-origin iframe):**
 
-## 7. Production test results
+  | Build | `/` | `/discover` | `/saved` | `/emails` | `/profile` |
+  |---|---|---|---|---|---|
+  | Production today | fits | **621 px wide in a 375 px viewport (overflow)** | fits | fits | fits |
+  | Branch build (local) | fits | **360 = 360 (fits)** | fits | fits | fits |
 
-- 44/44 API checks.
-- Production CV upload: PDF and DOCX parse; fake, oversize and `.txt` files are rejected.
-- Cold start took 28 s.
-- All synthetic workspaces were deleted afterwards, and the database shows 0 profiles.
-- Persistence across a real backend restart was verified in the previous session on 6 Dec (documented). **This audit did not restart
-  production again**, to keep it available.
-- The Render log loaded in the dashboard shows no errors in its recent window (partial view).
+- The export-error fix was verified in the browser.
+- **Gap:** no automated E2E or visual tests exist.
+
+## 7. Production test results (re-run 6 Dec)
+
+- **Health:** 200.
+- **Stats:** 39 / 91 / 220 / 55 domains / 38 contacts.
+- **Probe script:** 43/44.
+  - The one failure is the probe's case-sensitive header lookup.
+  - `curl -I` shows `nosniff`, `DENY`, `no-store` and `no-referrer` all present, as in the first run.
+- **Founder send:** 403.
+- **Test export:**
+  - own address 200;
+  - any other address 403.
+- **Cross-workspace access:** 404.
+- **Cleanup:** both synthetic workspaces were deleted (204), and a read-only DB check afterwards shows **profiles = 0** and all workspace
+  tables at 0.
+- **Restart persistence:**
+  - Verified in the earlier session on 6 Dec. Render events show "Service restarted by you, Dec 6 6:14 PM", followed by deploys, and the
+    database rows persisted across them.
+  - Not repeated, to keep production available.
+  - The release deploy will act as a second restart. §17 checks the counts afterwards.
 
 ## 8. CV parsing results
 
-A local heuristic parser (rules and regexes over the extracted text), not AI understanding.
-- **Standard layouts:** every field is extracted correctly.
-- **Fixed on branch:**
-  - a false "Education" interest from the section heading and from "machine learning";
-  - consecutive one-line jobs merging into one;
-  - labelled skills such as "Tools: Spark" keeping their label.
-- **Remaining:** headings it doesn't know ("WHERE I'VE WORKED", "STUDIES") extract nothing for those sections.
-- **Rejections:** all 9 malicious or invalid inputs are rejected with clear messages, including encrypted files, a 16-page PDF and a 60 MB
-  decompression bomb.
-- **No persistence:** files never touch disk and nothing is logged.
+- Heuristic parser.
+- **Fixed on the branch:**
+  - the false "Education" interest;
+  - one-line jobs merging into one;
+  - labels kept inside skill lists ("Tools: Spark").
+- **Remaining:** unknown headings ("WHERE I'VE WORKED", "STUDIES") extract nothing. This is disclosed, and every field is editable.
+- **Rejections:** 9/9 malicious or invalid files rejected.
+- Files stay in memory only, and nothing from them is logged.
 
 ## 9. Matching-engine evaluation
 
-- **Correctness:** weights sum to 1, and the UI shows the backend's own components, so the explanation always matches the score.
-- **Behaviour:** rankings follow the profile.
-- **Weaknesses:**
-  - Missing preferences get full location and stage credit, so even empty profiles score 9–10.
-  - 32/35 multi-founder startups give their founders identical scores, so ranking is effectively per startup.
-  - A concept in your work experience counts in both skills and experience (the probe moved from 20 to 24).
-  - Ranking recomputes every founder on each request: about 2.5 s per 1,000 founder records on a local CPU.
-- None of these were "fixed" by tuning scores. They are disclosed in the limitations register.
+- Weights sum to 1, and the UI shows the backend's own components.
+- **Disclosed weaknesses:**
+  - neutral-preference floor of 9–10;
+  - founders of the same startup score identically in 32/35 multi-founder startups;
+  - mild double counting (a concept in work experience counts in two components);
+  - about 2.5 s per 1,000 founder records.
+- Rankings are unchanged by the branch fixes.
 
 ## 10. Dataset quality audit
 
-**Production database:** 39 startups, 91 founders, 220 sources, 38 contacts, 55 source domains. Integrity checks:
-- 0 orphans and 0 cross-startup contact mismatches;
-- 0 duplicate founders or emails (case-insensitive) and 0 duplicate startup domains;
-- every founder has a source URL and an evidence quote;
-- contact types are consistent: no company inbox is tied to a founder, and every founder address is.
+- 0 orphans, 0 duplicates; every founder has a source and a quote.
+- **Random re-check** (seed 20261206, 30 claims): 24 supported, 3 partially supported, 0 unsupported, 3 source unavailable.
+- **The 3 partial claims, investigated against primary sources:**
 
-**Fresh random re-check** (seed 20261206, 30 of 258 eligible claims, each cited page fetched): **24 supported, 3 partially supported,
-0 unsupported, 3 source unavailable (HTTP 403)**. All 5 sampled contact addresses appear on their pages. Two of them (an M2P newsletter
-address and a Plane blog mailto) are weak evidence for a "company inbox" label.
+| Claim | Evidence found | Proposal (not applied) |
+|---|---|---|
+| Startup recorded as "Hasura (now PromptQL)"; source promptql.io/about | The page says "PromptQL is built by the team at Hasura". Hasura's own blog ("From GraphQL to PromptQL: A New Chapter Begins") presents PromptQL as a new product. No primary source states a corporate rename. | Rename to "Hasura (maker of PromptQL)" and reword the source's `supports` to "built by the Hasura team". METHODOLOGY already uses this wording. |
+| Srikanth Velamakanni's Fractal title, cited to Wikipedia | Fractal's own leadership page (fractal.ai/about-us/leadership-team/srikanth-velamakanni/) names him Whole-time Director, Group Chief Executive and Executive Vice-Chairman of Fractal. | Change the founder's source URL and quote to the Fractal page. |
+| Yellow.ai contact on the about-us page | The address is Cloudflare-obfuscated (`data-cfemail`) in the raw HTML and decodes exactly to the stored contact address. | **Supported. No change.** |
 
-**No guessed emails:** both founder addresses are printed on SigNoz's official page, and the other 36 are generic inboxes.
-
-Proposed corrections are listed in the register. None were applied.
+- **Contact caveats:**
+  - M2P's address is offered for newsletter sign-up;
+  - Plane's address is an unlabelled mailto in a blog post.
+  - Proposal: add notes or downgrade confidence.
+- **The 45/91 background figure is unchanged.** No production data was modified.
 
 ## 11. Email-safety audit
 
-**Founder send is blocked.** `send_to_founder` always returns 403 and logs the attempt. The UI button shows the policy message, and the
-codebase has no SMTP library, mail provider or credential.
-
-**Test export goes only to your own address.** The address must equal the profile's test address (case-insensitive). It is refused if it
-matches any database contact or a startup's registrable domain.
-
-**Facts panel:** every draft lists the facts it used.
-
-**Truthfulness defect (fixed on branch):** concepts implied only by the startup's sector could appear as company facts. The remaining
-phrasing issue ("your work on open-source and developers") is awkward, not false.
+- Founder send returns 403 in the API (re-verified 6 Dec) and shows a policy message in the UI.
+- The codebase has no SMTP library, mail provider or credential.
+- Test export goes only to the profile's own test address, and never to a known contact or a startup domain.
+- Drafts list the facts they used. On the branch, sector-implied concepts no longer appear as company facts.
 
 ## 12. Security findings
 
 **Strong:**
-- 256-bit tokens, stored hashed and compared in constant time;
-- identical 404s, so ids cannot be enumerated;
-- exact-origin CORS without credentials;
-- `nosniff`, `X-Frame-Options: DENY`, `no-store` and `no-referrer` headers on the API;
-- SQL built with the SQLAlchemy ORM and bound parameters (no string-built SQL);
-- React escapes rendered text, and there is no `dangerouslySetInnerHTML` in the app;
-- upload limits: size, magic bytes, page count and decompressed size;
-- database RLS on, with no anon or authenticated grants;
+- hashed 256-bit tokens with identical 404s;
+- exact-origin CORS;
+- API security headers;
+- ORM-built SQL;
+- no `dangerouslySetInnerHTML`;
+- upload limits;
+- RLS with no anon or authenticated grants;
 - no secrets in git history.
 
-**CSRF:** not applicable in the usual sense. The token travels in a custom header, not a cookie, and CORS blocks other origins from
-sending it.
+**Rate limit, fixed on the branch** (`10dde99`):
+- **Proxy chain, established without a hardcoded IP:**
+  - Production responses carry `Server: cloudflare` and a `CF-RAY` header.
+  - Render documents and community reports say its proxies append to `X-Forwarded-For` rather than strip it.
+  - The production log recorded the spoofed `203.0.113.77` as the client.
+  - So the **left-most XFF entry is caller-controlled** and must not be trusted.
+- **New keying:**
+  - Walk `X-Forwarded-For` from the right.
+  - Skip non-public hops (the platform's internal LB) and Cloudflare's published ranges (cloudflare.com/ips, retrieved 6 Dec 2026,
+    documented in `config.py`, overridable with `TRUSTED_PROXY_CIDRS`).
+  - The first remaining address is the client.
+  - Anything a caller prepends sits further left and is never reached.
+- **Tests:**
+  - 8 unit/API tests;
+  - a local uvicorn run with a simulated CF + LB chain: client A gives `[201, 201, 429]`; client A plus spoofed headers gives
+    `[201, 201, 429]`; client C gives 201.
+- **Residual risk:**
+  - If Render's LB appends a *public* address outside Cloudflare's ranges, all users would share one bucket. That is over-limiting, not a
+    bypass.
+  - The deployed code logs the chain shape once per process, without addresses, so this can be checked after the deploy.
+  - If it happens, add that documented range via `TRUSTED_PROXY_CIDRS` (no code change).
+- **Unchanged:** uvicorn access logs still print the left-most address, because the start command is unchanged.
 
-**Findings:**
-- **Rate limits can be bypassed** with a spoofed `X-Forwarded-For` (confirmed locally and in the production log).
-- **Rate limits are in memory,** so they reset on restart.
-- **The frontend has no CSP.**
-- **Anyone holding a token controls that workspace,** and there is no recovery (by design, and disclosed).
+**Other findings:**
+- in-memory limits reset on restart;
+- no CSP on the frontend;
+- token holder = workspace owner, with no recovery (disclosed).
 
-**Not done:** no penetration test or load test was performed.
+**Not done:** no penetration test or load test.
 
 ## 13. Database and deployment verification
 
 - **Supabase:**
-  - Free organisation; `founderscope-db` active (NANO, us-west-2).
-  - TLS 1.3; 12 MB of 500 MB.
-  - RLS on 9/9 tables; anon and authenticated roles have no grants.
-  - 34 indexes and 14 foreign keys; pool of 3 + 2 against `max_connections` 60.
+  - Free plan; TLS 1.3; Postgres 17.12; 12 MB;
+  - RLS on 9/9 tables; no anon or authenticated grants;
+  - row counts 39/91/38/220; workspace tables 0.
+- **Rotated credential:**
+  - Production queries succeed.
+  - The pre-rotation password was rejected in the earlier session.
+  - So production can only be using the rotated credential. The value was never read or printed.
 - **Render:**
-  - Free plan, Blueprint-managed, `756c6a0` live.
-  - Environment variable names match `render.yaml` (values not read).
-  - DEMO_ONLY=false and exact CORS confirmed by behaviour.
-- **Vercel:** the production site serves and its calls go to `founderscope-api.onrender.com`. The Vercel dashboard (deployment status,
-  root directory) was **not opened** in this audit, so those settings are NOT VERIFIED here.
-- **Supabase pause:** **`/api/health` does not touch the database, so Render health checks do not keep Supabase awake.**
+  - Free plan, Blueprint-managed, `756c6a0` live, `rootDir: backend`;
+  - health 200.
+- **Vercel:**
+  - Hobby plan, project `proofr-founderscope`;
+  - Root Directory `frontend`, Framework Preset Next.js;
+  - skip-unchanged-deployments on;
+  - latest Production deployment `756c6a0` on `main`, **Ready**;
+  - URL https://proofr-founderscope.vercel.app (200).
+  - The site's API calls go to `founderscope-api.onrender.com` (observed in network requests). The `NEXT_PUBLIC_API_URL` value itself was
+    not read from the dashboard.
+- **Keepalive (`6c45ba8`):**
+  - The YAML parses: schedule `17 6 */3 * *` plus `workflow_dispatch`.
+  - `permissions: {}`; no secrets or tokens; 8-minute timeout.
+  - It queries `/api/database/stats`, which runs real SELECTs. Output is only "ok" or "API did not answer". Free on a public repo.
+  - The gap between runs is never more than 3 days.
+  - The run step was executed locally (ok in 1.1 s).
+  - **`workflow_dispatch` could not be tested:** GitHub only runs workflows that exist on the default branch.
+  - **Not a guarantee:**
+    - GitHub can delay or skip scheduled runs, and disables them after 60 days without repository activity.
+    - Supabase's exact definition of "inactivity" has not been verified.
 
 ## 14. Performance measurements
 
-See `TEST_EVIDENCE.md` §3. Small sequential samples (n = 5), not load tests:
-- warm endpoints take about 380–410 ms from India, mostly network time;
+See `TEST_EVIDENCE.md` §3:
+- warm endpoints take about 380–410 ms from India;
 - ranked Discover takes 1.6 s;
 - a cold start takes 28 s;
-- CV parsing takes about 2–3 s in production;
-- each route's first-load JS is 103–118 kB.
+- CV parsing takes 2–3 s.
 
 ## 15. Limitations register
 
-See `LIMITATIONS_REGISTER.md`: 27 items, 2 critical, 4 high.
+See `LIMITATIONS_REGISTER.md`: 27 items.
+- No open critical items.
+- 3 high items are fixed on the branch and resolve on release.
+- 1 high item (Supabase pause) is mitigated.
 
-## 16. Fixes made (branch `audit/final-fixes`, not deployed)
+## 16. Fixes on branch `audit/final-fixes`
 
-| Commit | Change | Test |
-|---|---|---|
-| `437b54f` | Drafts exclude sector-implied concepts from the "maps closely to … space" sentence | 2 regression tests |
-| `437b54f` | Vocabulary: "machine/deep/reinforcement/federated learning" no longer maps to Education | 1 regression test |
-| `437b54f` | CV: interests come from non-education sections; one-line jobs split; labels stripped inside skill lists | 3 regression tests |
-| `437b54f` | Emails page: export errors shown beside the button; hint to add a test address | Browser repro; build/lint |
-| `437b54f` | Discover/Saved grids `grid-cols-1` (mobile overflow) | Live CSS patch 734 → 371 px; build |
-| `6c45ba8` | GitHub Actions keepalive querying `/api/database/stats` every 3 days (free; runs only from `main`) | Not run: it has no effect until merged |
-| `13e33e2` | METHODOLOGY restructured under the nine required headings in order; email check method and cost per 1,000 added; scale section; DOCX numbering restarts per list and `####` headings render; stale README test count and DEMO_ONLY text fixed | DOCX headings and numbering inspected |
+| Commit | Change | Changes production? | Test |
+|---|---|---|---|
+| `437b54f` | Drafts exclude sector-implied concepts; "machine learning" no longer maps to Education; CV interests, one-line jobs and skill labels; export errors visible; mobile grids | **Yes: backend (Render) + frontend (Vercel)** | 6 regression tests; browser; 390 px branch build |
+| `6c45ba8` | Keepalive workflow | Adds a scheduled GitHub job, no app change | YAML parse; local run step |
+| `13e33e2` | METHODOLOGY under the nine headings; email-check method; cost per 1,000; scale; DOCX numbering; README count and DEMO_ONLY fixes | No (docs) | Doc export verified |
+| `48fc257` | Audit reports | No | — |
+| `10dde99` | Rate-limit client IP from the right-most untrusted XFF hop; `TRUSTED_PROXY_CIDRS` | **Yes: backend (Render)** | 8 tests; local proxy-chain run |
+| `c1e15fe` | Docs: rate-limit fix, test counts, Hasura wording | No | — |
+| final | These updated reports | No | — |
 
 **Not fixed:**
-- the rate-limit spoofing, which needs a confirmed view of Render's proxy chain;
-- the per-startup ranking granularity;
-- the parser's unknown headings;
-- the proposed data corrections.
+- per-startup ranking granularity;
+- the CV parser's unknown headings;
+- the proposed data corrections (your decision);
+- no CSP.
 
-## 17. Remaining blockers
+## 17. Release plan (for approval)
 
-1. **Update the public Google Doc** to the restructured methodology. A re-import from `docs/METHODOLOGY.docx` or a manual heading reorder
-   needs your approval. The Doc is the graded "Judgment" artifact.
-2. **Fill the `[YOU]` fields** in `SUBMISSION.md` (hours, personal details) and write a few sentences of your own on product direction.
-3. **Approve the merge to `main` and the deploy** of `437b54f` (truthfulness, test-export UX, mobile, CV) and of `6c45ba8` (keepalive).
-   Render auto-deploys on merge.
+- **Merge:**
+  - Fast-forward `main` from `7b2ea83` to the head of `audit/final-fixes`.
+  - All 7 commits; 20+ files.
+  - No conflicts: `main` has not moved.
+- **Render:**
+  - The push to `main` changes `backend/`, so Render auto-deploys.
+  - `render.yaml` is unchanged, so the Blueprint config and environment variables stay as they are.
+  - Expect a build of a few minutes and one cold start.
+  - The database is untouched: no migration, and AUTO_SEED skips seeding because the tables are not empty.
+- **Vercel:** `frontend/` changed, so a Production build of `main` runs.
+- **Keepalive:** active from the first scheduled time after the merge.
+- **Post-deploy checks:**
+  1. Render log shows `X-Forwarded-For chain (right to left, N entries): internal < proxy < client` or similar. Confirm that the "client"
+     hop is reached. If the shape shows a public non-Cloudflare hop, set `TRUSTED_PROXY_CIDRS`.
+  2. A production rate-limit check with a spoofed XFF, limit as configured, using a throwaway demo workspace that is deleted afterwards.
+  3. Health 200, stats 39/91/220/38, profiles 0.
+  4. `/discover` at 390 px fits; the demo export shows its hint.
+  5. `gh workflow run keepalive.yml`, then confirm the run succeeded.
+  6. A demo draft for Appsmith no longer says "AWS".
+- **Rollback:** if a check fails, revert by redeploying `756c6a0` in Render ("Rollback") and promoting the previous Vercel deployment.
+  The data is unaffected.
 
-## 18. Documentation consistency
+## 18. Documentation consistency (branch)
 
-**Agrees with production:**
-- counts (39/91/220/38, 55 domains);
-- hosting (Vercel, Render, Supabase);
-- DEMO_ONLY=false;
-- the 7-day inactivity TTL;
-- the no-account wording;
-- the free-tier limits.
-
-**Disagreements:**
-- **Methodology structure** doesn't follow the brief (fixed on the branch; the Google Doc still needs updating).
-- **README** says "64 tests" and describes DEMO_ONLY as "used on the public deployment" (both stale; fixed on the branch).
-- **METHODOLOGY's mobile claim** ("an overflow bug found there was fixed") is not true of today's Discover page in production; it becomes
-  true once the branch is deployed.
-- **SUBMISSION.md's test total** (90 = 76 + 14) matches `main` but becomes 96 after the merge.
-- **Screenshots** show the current UI in demo mode, with no personal data.
+- README, METHODOLOGY and the DOCX agree on:
+  - 90 backend tests + 14 frontend tests;
+  - the nine headings;
+  - the rate limit described as fixed;
+  - Hasura wording ("PromptQL is built by the Hasura team").
+- The Google Doc matches the DOCX: all 157 paragraphs and 95 table cells present; lists restart at 1.
+- **Stale in production until release:**
+  - the README test count;
+  - METHODOLOGY.md's mobile claim (Discover still overflows in production).
+- `SUBMISSION.md`:
+  - says "104 (90 + 14) once released; 90 (76 + 14) on deployed";
+  - describes the email check and the cost per 1,000;
+  - holds the marked draft paragraph on product direction.
 
 ## 19. Submission-readiness decision
 
-**NOT READY — BLOCKING ISSUES REMAIN.**
+- **Today (production unchanged): READY TO SUBMIT WITH DISCLOSED LIMITATIONS**, conditional on release.
+- **Not recommended to submit before release.** Production still shows:
+  - the untrue "AWS" draft sentence;
+  - the silent demo export;
+  - the mobile overflow.
+- **Recommended:** approve the release, run §17's checks, then submit.
 
-The blockers are documentation and form items, not a broken product:
-- the methodology isn't structured as the brief requires;
-- two email questions are only implicitly answered;
-- the personal form fields are unfilled.
-
-With the branch approved and deployed, the Google Doc updated, and your fields filled (well under a day's work before the deadline), the
-expected status becomes **READY TO SUBMIT WITH DISCLOSED LIMITATIONS**.
-
-*Internal estimate, not a prediction of Proofr's grade:*
-- about **74/100** as currently deployed (strong engineering, data and safety; weakened by the Doc structure, an untrue draft sentence,
-  and demo-export and mobile friction);
-- about **85/100** after the fixes above.
+*Internal estimate, not a prediction of Proofr's grade:* about 85/100 after release. The Doc structure is already fixed; the remaining
+weaknesses are the disclosed ones.
 
 **Verified vs assumed:**
-- Every PASS/FAIL above comes from a command, request, query or page that was actually run during this audit.
-- Restart persistence and the staging foreign-key rollback come from the previous session's records and were not re-run.
-- Render's TTL and AUTO_SEED values are inferred from the Blueprint sync status, not read.
+- Every status above comes from something actually run on 6 Dec 2026.
+- **Not re-run:** restart persistence and the staging foreign-key rollback.
+- **Not read from the dashboards:**
+  - the values of Render's TTL and AUTO_SEED (inferred from Blueprint sync);
+  - Vercel's `NEXT_PUBLIC_API_URL` (inferred from network requests).
+- **Not yet observable:** the production rate-limit behaviour, which needs the deploy.

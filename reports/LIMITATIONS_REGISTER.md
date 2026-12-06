@@ -1,7 +1,7 @@
 # FounderScope — Limitations register (audit of 6 Dec 2026)
 
 Severity: **Critical** (must fix before submission) · **High** (materially affects the assignment) · **Medium** (should be disclosed) · **Low** (future improvement).
-"Branch" = fixed on local branch `audit/final-fixes`, **not merged, not deployed**.
+"Branch" = fixed on branch `audit/final-fixes`, **not merged, not deployed** (awaiting release approval). Updated after remediation, 6 Dec 2026: a **Status** line follows the table.
 
 | # | Limitation | Severity | Evaluator impact | Probability | Evidence | Mitigation | Acceptable? |
 |---|---|---|---|---|---|---|---|
@@ -33,14 +33,30 @@ Severity: **Critical** (must fix before submission) · **High** (materially affe
 | L26 | `EmailDraft` has no unique (profile, founder) constraint; a double-click race could create two drafts | Low | Duplicate draft in list | Very low | models.py | Add unique constraint + migration | Yes |
 | L27 | `mx_lookup` maps every DNS error (incl. timeout) to "no MX" | Low | Maintenance tool only | Low | contact_validation.py | Return None on timeout | Yes |
 
-## Proposed data corrections (not applied — your decision)
+## Status after remediation (6 Dec 2026)
+
+| # | Status |
+|---|---|
+| L1 | **Resolved.** Google Doc updated in place (revision 23): nine headings in order, lists restart, verified via anonymous export. Repo copy on branch. |
+| L2 | **Resolved locally.** SUBMISSION.md filled (git-ignored, not committed). Future-direction paragraph is a marked draft you must rewrite. |
+| L3 | Fixed on branch (`437b54f`, 2 tests). **Open in production until release.** |
+| L4 | **Resolved** in the Google Doc (§3 check method, §7 cost per 1,000). |
+| L5 | Fixed on branch (`437b54f`, browser-verified). **Open in production until release.** |
+| L6 | **Mitigated on branch** (`6c45ba8`): free keepalive every ≤3 days, validated; active only after merge; manual `workflow_dispatch` possible only then. Not a guarantee (GitHub may delay/skip schedules and disables them after 60 days of repo inactivity; Supabase's exact inactivity rule unverified). Severity stays High until a successful run is observed. |
+| L7 | Fixed on branch: branch build at 390 px `/discover` 360 = 360; production still 621 px in a 375 px viewport. **Open until release.** |
+| L8 | Fixed on branch (`437b54f`, 4 tests). Open until release. |
+| L10 | **Fixed on branch** (`10dde99`): key = right-most X-Forwarded-For entry that is neither non-public nor in Cloudflare's published ranges (configurable `TRUSTED_PROXY_CIDRS`); 8 tests; local proxy-chain run `[201,201,429]` despite spoofing. Residual: production chain shape must be confirmed from the once-per-process log line after deploy; if Render adds a public non-Cloudflare hop, users share a bucket (over-limiting, not bypass) until that range is configured. Uvicorn access logs still show the left-most (spoofable) address. |
+| L24 | Partly addressed: a scheduled workflow exists on branch (keepalive), still no test CI. |
+| Others | Unchanged; disclosed. |
+
+## Proposed data corrections (not applied — your decision; production data unchanged, 45/91 background figure preserved)
 From the 30-claim random re-check (seed 20261206) of the cited pages:
 
 | Record | Finding | Proposed change |
 |---|---|---|
-| Hasura (now PromptQL) — source promptql.io/about | Page says PromptQL is "built by the team at Hasura" but does not state a rename | Reword the source's `supports` to "built by the Hasura team" or add a source that states the rebrand |
-| Fractal Analytics — Srikanth Velamakanni title (Wikipedia) | "Co-founder" supported; "Whole-Time Director" not on the page; group CEO wording ambiguous | Use "Co-founder" only, or cite Fractal's own leadership page for the full title |
-| Yellow.ai about-us | Founders, titles, funding supported; the email after "Write to us at" is not in the fetched text (rendered/obfuscated) | Re-check the raw HTML; keep the contact only if the address is present |
+| Hasura (now PromptQL) — source promptql.io/about | Page: "PromptQL is built by the team at Hasura". Hasura's blog "From GraphQL to PromptQL: A New Chapter Begins" (hasura.io/blog/from-graphql-to-promptql-a-new-chapter-begins) frames PromptQL as a product; no primary source states a corporate rename | Rename display to "Hasura (maker of PromptQL)" and reword `supports` to "PromptQL is built by the Hasura team" (METHODOLOGY already uses this wording) |
+| Fractal Analytics — Srikanth Velamakanni designation, cited to Wikipedia | Fractal's own page (fractal.ai/about-us/leadership-team/srikanth-velamakanni/) states he is "Whole-time Director and Group Chief Executive and Executive Vice-Chairman of Fractal" | Replace the founder's `source_url`/evidence with the Fractal page; keep the designation |
+| Yellow.ai about-us | Raw HTML carries the address as a Cloudflare `data-cfemail` value that decodes exactly to the stored contact | **Supported — no change** |
 | M2P Fintech `help@m2pfintech.com` | Present, but offered for newsletter sign-up, not general contact | Keep as company inbox but add a note "newsletter address" or downgrade confidence |
 | Plane `squawk@plane.so` | Present only as an unlabelled mailto in a funding blog post | Downgrade to *Public source, unconfirmed* or find an official contact page |
 | Plane founders (TechCrunch), Neysa (Blackstone) | Source returned HTTP 403 to the audit fetcher | Re-check in a normal browser; add an official-site citation as a second source |

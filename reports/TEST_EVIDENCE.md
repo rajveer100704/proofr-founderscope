@@ -10,12 +10,12 @@ Environment: Windows 11, Python 3.14.0 locally (production runs 3.12.7), Node/Ne
 
 | Suite | Command | main (`7b2ea83`) | branch `audit/final-fixes` |
 |---|---|---|---|
-| Backend | `cd backend && python -m pytest -q` | **76 passed** | **82 passed** (+6 audit regressions) |
+| Backend | `cd backend && python -m pytest -q` | **76 passed** | **90 passed** (+6 audit regressions, +8 client-IP/rate-limit) — final run 6 Dec on `c1e15fe` |
 | Regression tests without the fixes | `git stash; pytest tests/test_audit_regressions.py` | — | 4 failed, 2 passed (the 2 are guards for unchanged behaviour) — proves the tests catch the defects |
-| Frontend unit | `cd frontend && npm test` | **14 passed** | **14 passed** |
+| Frontend unit | `cd frontend && npm test` | **14 passed** | **14 passed** (final run) |
 | Type check | `npx tsc --noEmit` | clean | clean |
 | Lint | `npx eslint src` | clean | clean |
-| Production build | `npm run build` | success (first-load JS 103–118 kB per route) | success |
+| Production build | `npm run build` | success (first-load JS 103–118 kB per route) | success (final run; `/discover` 6.63 kB, 115 kB first load) |
 | npm audit | `npm audit` / `--omit=dev` | 0 vulnerabilities | — |
 | pip-audit | `pip-audit -r backend/requirements.txt` (scratch venv) | no known vulnerabilities | — |
 | bandit | `python -m bandit -q -r app` | 1 low (B105 false positive: header name `X-Workspace-Token`) | — |
@@ -123,3 +123,40 @@ corrections: `LIMITATIONS_REGISTER.md`. Founder-background claims without their 
 
 GitHub repo, Vercel site, API `/docs`, Google Doc (edit link and anonymous `export?format=txt`): all HTTP 200 without sign-in.
 Full git history scan: no secrets (only the placeholder `postgresql://USER:PASSWORD@HOST`), no phone numbers, single no-reply author identity.
+
+## 11. Remediation and release-gate checks (6 Dec 2026, branch `audit/final-fixes`)
+
+**Rate limit (`10dde99`).** Production responses: `Server: cloudflare`, `CF-RAY` present (Cloudflare in front of Render); the production log
+had recorded the caller-supplied `203.0.113.77` as the client, so the left-most XFF entry is caller-controlled. New keying walks XFF from the
+right, skipping non-public hops and Cloudflare's published ranges. `tests/test_client_ip.py` (8 tests) pass. Local uvicorn with
+`--proxy-headers --forwarded-allow-ips=*`, limit 2, simulated chain `client, CF, internal`: client A `[201, 201, 429]`; client A with rotating
+spoofed left entries `[201, 201, 429]` (previously `[201, 201, 201]`); client C `201`. Logged shape `internal < proxy < client` (no addresses).
+**Production behaviour not yet observed** (requires the deploy).
+
+**Keepalive (`6c45ba8`).** YAML parses (`schedule: 17 6 */3 * *`, `workflow_dispatch`), `permissions: {}`, no `secrets.`/token references,
+8-minute timeout, output only `ok` / `API did not answer`. Run step executed locally: `ok` in 1.1 s. `workflow_dispatch` **not executed**
+(GitHub runs workflows only from the default branch; the file is not on `main`).
+
+**Production re-check.** Health `{"status":"ok"}`; stats 39/91/220/55 domains/38 contacts; probe 43/44 — the failure is again the probe's
+case-sensitive header lookup; `curl -I` shows `x-content-type-options: nosniff`, `x-frame-options: DENY`, `Cache-Control: no-store`,
+`referrer-policy: no-referrer`. Founder send 403; test export to own address 200, other address 403; both synthetic workspaces deleted (204).
+Read-only DB check afterwards: TLSv1.3, Postgres 17.12, 12 MB, rows 39/91/38/220, **profiles, saved_founders, email_drafts, outreach,
+activities all 0**, RLS 9/9, no anon/authenticated grants. The connection used the rotated credential (local, never printed); production
+queries succeed while the pre-rotation password was rejected earlier, so production uses the rotated credential.
+
+**Vercel.** Project `proofr-founderscope`, Hobby; Root Directory `frontend`; preset Next.js; latest Production deployment `756c6a0` (main)
+Ready; https://proofr-founderscope.vercel.app → 200.
+
+**Mobile, 390 px same-origin iframe (`scrollWidth` vs `clientWidth`).** Production: `/` 375/375, `/discover` **621/375**, `/saved` 390/390,
+`/emails` 390/390, `/profile` 375/375. Branch build (`next start`, local API on SQLite): `/` 360/360, `/discover` **360/360**, `/saved`
+390/390, `/emails` 390/390, `/profile` 360/360.
+
+**Google Doc.** Updated in place from `docs/METHODOLOGY.docx` (Drive revision 23, 2026-12-06T16:07:46Z; previous revision 22 retained by
+Drive). Anonymous `export?format=txt` → 200; headings `1. Approach` … `9. Beyond the product` at increasing positions; "Cost per 1,000"
+and "check that an address works" present; no "can be bypassed" / "64 tests"; numbered lists restart at 1; all 157 paragraphs and 95 table
+cells of the DOCX present. Sharing: anyone with the link, Viewer. Temporary import doc moved to trash.
+
+**Data audit of the 3 partial claims** (primary sources; no data modified): see `LIMITATIONS_REGISTER.md`.
+
+**SUBMISSION.md.** Filled locally; the personal-details block is byte-identical to before (SHA-256 compared); still excluded from git
+(`git status` clean; `git check-ignore` matches).
