@@ -783,8 +783,8 @@
         "background": null,
         "linkedin_url": null,
         "other_links": [],
-        "source_url": "https://en.wikipedia.org/wiki/Fractal_Analytics",
-        "evidence": "Fractal Analytics was founded in 2000 in Mumbai by Srikanth Velamakanni, Pranay Agrawal, Nirmal Palaparthi, Pradeep Suryanarayan and Ramakrishna Reddy."
+        "source_url": "https://fractal.ai/about-us/leadership-team/srikanth-velamakanni/",
+        "evidence": "Whole-time Director and Group Chief Executive and Executive Vice-Chairman of Fractal."
       },
       {
         "name": "Pranay Agrawal",
@@ -963,7 +963,7 @@
     ]
   },
   {
-    "name": "Hasura (now PromptQL)",
+    "name": "Hasura (maker of PromptQL)",
     "website": "https://hasura.io",
     "description": "Hasura created the Hasura GraphQL Engine and Data Delivery Network for API-layer data access; the team now builds PromptQL, a product aimed at making AI dependable when working with an organization's data.",
     "sector": "Developer Tools",
@@ -996,10 +996,10 @@
       {
         "url": "https://promptql.io/about",
         "source_name": "PromptQL (official About page; hasura.io/about redirects here)",
-        "supports": "name/rebrand, description, total funding",
+        "supports": "relationship to PromptQL (built by the Hasura team), description, total funding",
         "evidence": "PromptQL is built by the team at Hasura.",
         "date_checked": "2026-12-05",
-        "notes": "hasura.io about page now redirects to promptql.io."
+        "notes": "hasura.io about page now redirects to promptql.io. No primary source states a company rename: the page says PromptQL is built by the team at Hasura and is copyright Hasura, Inc.; Hasura's blog (https://hasura.io/blog/from-graphql-to-promptql-a-new-chapter-begins) presents PromptQL as a new product."
       },
       {
         "url": "https://techcrunch.com/?p=2274973",

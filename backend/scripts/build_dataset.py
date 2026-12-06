@@ -30,11 +30,33 @@ CONTACT_REVIEW = {
                                   "pranay@; recorded as published text, confidence lowered."),
 }
 
+# Corrections from the final audit's random claim re-check (seed 20261206), checked against primary sources on 6 Dec 2026.
+# research name -> (published name, reason)
+RENAME_STARTUPS = {
+    "Hasura (now PromptQL)": ("Hasura (maker of PromptQL)", "No primary source states a rename; PromptQL is a Hasura product."),
+}
+# (startup, source url) -> field overrides for that source
+SOURCE_FIXES = {
+    ("Hasura (maker of PromptQL)", "https://promptql.io/about"): {
+        "supports": "relationship to PromptQL (built by the Hasura team), description, total funding",
+    },
+}
+# (startup, founder) -> overrides for the founder's own citation
+FOUNDER_SOURCE_FIXES = {
+    ("Fractal Analytics", "Srikanth Velamakanni"): {
+        "source_url": "https://fractal.ai/about-us/leadership-team/srikanth-velamakanni/",
+        "evidence": "Whole-time Director and Group Chief Executive and Executive Vice-Chairman of Fractal.",
+    },
+}
+
 # startup -> verification note attached to its primary source (conflicts / ambiguities found during research)
 STARTUP_NOTES = {
     "Postman": "Official page: headquartered in San Francisco, founded in Bangalore.",
     "TestMu AI (formerly LambdaTest)": "Renamed from LambdaTest on 12 Jan 2026 per official page; global HQ San Francisco, India offices Noida and Bengaluru.",
-    "Hasura (now PromptQL)": "hasura.io about page now redirects to promptql.io.",
+    "Hasura (maker of PromptQL)": "hasura.io about page now redirects to promptql.io. No primary source states a company rename: "
+                                  "the page says PromptQL is built by the team at Hasura and is copyright Hasura, Inc.; Hasura's "
+                                  "blog (https://hasura.io/blog/from-graphql-to-promptql-a-new-chapter-begins) presents PromptQL "
+                                  "as a new product.",
     "ToolJet": "Official site lists San Francisco and Bengaluru; no source found for a Kochi office.",
     "SigNoz": "Venture Intelligence lists Bengaluru; YC company page lists San Francisco.",
     "Keploy": "HQ (New Delhi) and co-founder Shubham Jain sourced from Inc42 only; official site names Neha Gupta.",
@@ -71,6 +93,27 @@ def main() -> None:
                 log.append(f"merged duplicate '{rec['name']}' from {path.name}")
                 continue
             merged[key] = rec
+
+    applied: set = set()
+    for rec in merged.values():
+        if rec["name"] in RENAME_STARTUPS:
+            new_name, reason = RENAME_STARTUPS[rec["name"]]
+            log.append(f"renamed '{rec['name']}' -> '{new_name}': {reason}")
+            applied.add(rec["name"])
+            rec["name"] = new_name
+        for s in rec["sources"]:
+            fix = SOURCE_FIXES.get((rec["name"], s["url"]))
+            if fix:
+                s.update(fix)
+                applied.add((rec["name"], s["url"]))
+        for f in rec["founders"]:
+            fix = FOUNDER_SOURCE_FIXES.get((rec["name"], f["name"]))
+            if fix:
+                f.update(fix)
+                applied.add((rec["name"], f["name"]))
+    missing = (set(RENAME_STARTUPS) | set(SOURCE_FIXES) | set(FOUNDER_SOURCE_FIXES)) - applied
+    if missing:
+        raise SystemExit(f"corrections reference unknown records: {missing}")
 
     for rec in merged.values():
         kept = []

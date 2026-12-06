@@ -49,7 +49,9 @@ Severity: **Critical** (must fix before submission) · **High** (materially affe
 | L24 | Partly addressed: a scheduled workflow exists on branch (keepalive), still no test CI. |
 | Others | Unchanged; disclosed. |
 
-## Proposed data corrections (not applied — your decision; production data unchanged, 45/91 background figure preserved)
+## Data corrections from the claim re-check
+
+Hasura and Fractal: Applied 6 Dec 2026 at your request: in `backend/scripts/build_dataset.py` (documented curation entries; `data/startups_india.json` regenerated) and in production by one transaction (4 rows updated, counts unchanged, 45/91 backgrounds preserved). Others below remain proposals.
 From the 30-claim random re-check (seed 20261206) of the cited pages:
 
 | Record | Finding | Proposed change |

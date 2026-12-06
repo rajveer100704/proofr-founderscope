@@ -102,7 +102,7 @@ redeployed.
 | Review and edit | PASS | PASS | Edits persist |
 | Send / test send to yourself | PARTIAL | PASS | Errors now shown beside the button, with a hint to add a test address |
 | Track outreach | PASS | PASS | Status, notes, follow-ups persist |
-| Own database of Indian startups | PASS | PASS | 39/91/220/38; 30-claim re-check: 0 unsupported; 2 wording corrections proposed |
+| Own database of Indian startups | PASS | PASS | 39/91/220/38; 30-claim re-check: 0 unsupported; 2 wording corrections applied 6 Dec |
 | How to find emails | PASS | PASS | Source hierarchy, no guessing |
 | How to check they work | PASS (Doc updated) | PASS | Doc §3 "How we would check that an address works" |
 | Cost per 1,000 founders | PASS (Doc updated) | PASS | Doc §7 "Cost per 1,000 founders" |
@@ -210,7 +210,7 @@ flowchart LR
 - **Random re-check** (seed 20261206, 30 claims): 24 supported, 3 partially supported, 0 unsupported, 3 source unavailable.
 - **The 3 partial claims, investigated against primary sources:**
 
-| Claim | Evidence found | Proposal (not applied) |
+| Claim | Evidence found | Correction (applied 6 Dec 2026) |
 |---|---|---|
 | Startup recorded as "Hasura (now PromptQL)"; source promptql.io/about | The page says "PromptQL is built by the team at Hasura". Hasura's own blog ("From GraphQL to PromptQL: A New Chapter Begins") presents PromptQL as a new product. No primary source states a corporate rename. | Rename to "Hasura (maker of PromptQL)" and reword the source's `supports` to "built by the Hasura team". METHODOLOGY already uses this wording. |
 | Srikanth Velamakanni's Fractal title, cited to Wikipedia | Fractal's own leadership page (fractal.ai/about-us/leadership-team/srikanth-velamakanni/) names him Whole-time Director, Group Chief Executive and Executive Vice-Chairman of Fractal. | Change the founder's source URL and quote to the Fractal page. |
@@ -220,7 +220,7 @@ flowchart LR
   - M2P's address is offered for newsletter sign-up;
   - Plane's address is an unlabelled mailto in a blog post.
   - Proposal: add notes or downgrade confidence.
-- **The 45/91 background figure is unchanged.** No production data was modified.
+- **Corrections applied** (6 Dec 2026, at your request): Applied 6 Dec 2026 at your request: in `backend/scripts/build_dataset.py` (documented curation entries; `data/startups_india.json` regenerated) and in production by one transaction (4 rows updated, counts unchanged, 45/91 backgrounds preserved). The Fractal page does not call him a Fractal co-founder, so the Wikipedia startup source still supports "Co-founder". **The 45/91 background figure is unchanged.**
 
 ## 11. Email-safety audit
 
@@ -333,7 +333,7 @@ See `LIMITATIONS_REGISTER.md`: 27 items.
 **Not fixed:**
 - per-startup ranking granularity;
 - the CV parser's unknown headings;
-- the proposed data corrections (your decision);
+- (data corrections: applied 6 Dec 2026, see §10);
 - no CSP.
 
 ## 17. Release plan (approved and executed 6 Dec 2026; results in §0)

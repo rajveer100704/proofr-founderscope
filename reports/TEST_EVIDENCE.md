@@ -190,3 +190,19 @@ Pre-release gate rerun on `bd3d726`: backend **90 passed**, frontend **14 passed
 - **Google Doc:** revision 23 (unchanged), permissions anyoneWithLink reader, anonymous export 200.
 
 Totals: F + G script 21/21; all checks A–H PASS. No email sent, no paid service, no setting or data changed.
+
+## 13. Data corrections (Hasura, Fractal), 6 Dec 2026
+
+Primary sources re-fetched before the change: promptql.io/about contains "PromptQL is built by the team at Hasura" and "Copyright Hasura,
+Inc."; hasura.io/blog/from-graphql-to-promptql-a-new-chapter-begins is titled "From GraphQL to PromptQL: A New Chapter Begins";
+fractal.ai/about-us/leadership-team/srikanth-velamakanni/ contains "Whole-time Director and Group Chief Executive and Executive Vice-Chairman
+of Fractal".
+
+- **Repo:** `RENAME_STARTUPS`, `SOURCE_FIXES`, `FOUNDER_SOURCE_FIXES` in `build_dataset.py` (the build fails if a correction matches no
+  record); regenerated JSON differs in exactly 5 values. Backend tests 90 passed. Fresh SQLite import: 39/91/220/38, 55 domains, 45
+  backgrounds; Hasura slug `hasura-maker-of-promptql`; Srikanth's founder citation is the Fractal page.
+- **Production:** one transaction with a dry run first (rolled back), each UPDATE asserted to touch exactly 1 row: `startups` 14 (name,
+  slug), `sources` 86 (PromptQL `supports`, `notes`), `founders` 29 (`source_url`, `evidence`), `sources` 68 (founder citation `url`,
+  `evidence`). Counts before = after (39/91/220/38). Prior values snapshotted locally for rollback (not committed).
+- **API after:** `/api/startups` lists "Hasura (maker of PromptQL)"; `/api/founders/29` cites the Fractal page; stats 39/91/220/38, 55
+  domains, 45 backgrounds.
