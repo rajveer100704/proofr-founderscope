@@ -1,11 +1,35 @@
-# FounderScope — Final assignment audit and release gate
+# FounderScope — Final assignment audit, release and post-deployment verification
 
 **Date:** 6 Dec 2026 · **Deadline:** Mon 7 Dec 2026, 6 PM IST
 **Audited:** `main` at `7b2ea83` (docs) with backend `756c6a0` live on Render, the Vercel production site (deployment `756c6a0`, Ready),
 the Supabase database, the public Google Doc, and the local `SUBMISSION.md`.
-**Fixes:** branch `audit/final-fixes`, 7 commits on top of `7b2ea83` (a fast-forward of `main`). **Not merged, pushed to `main` or
-deployed. Waiting for release approval.**
+**Fixes:** branch `audit/final-fixes`, 7 commits on top of `7b2ea83`. **Released 6 Dec 2026 with your approval:** `main` fast-forwarded to
+`bd3d726` and pushed (no force, no rebase). Render (`founderscope-api`) and Vercel Production both run `bd3d726`. Post-deployment checks
+A–H all passed (§0). Sections 1–19 keep the pre-release audit record; where they say "after release", that state is now live.
 Companion files: `ASSIGNMENT_REQUIREMENT_MATRIX.csv`, `LIMITATIONS_REGISTER.md`, `TEST_EVIDENCE.md`.
+
+## 0. Release and post-deployment verification (6 Dec 2026)
+
+| Item | Result |
+|---|---|
+| Pre-release gate | 7 commits in order after `7b2ea83`; `origin/main` still `7b2ea83`; clean tree (`SUBMISSION.md` ignored); backend 90, frontend 14, `tsc`, ESLint, `next build` all pass |
+| Merge / push | `git merge --ff-only audit/final-fixes`; `git push origin main` `7b2ea83..bd3d726`; remote `main` = `bd3d726` |
+| Render | `founderscope-api`, Free, Blueprint-managed; auto-deploy "New commit via Auto-Deploy" started 10:08 PM, **Live** on `bd3d726` 10:09 PM; no settings or environment variables changed |
+| Vercel | Production deployment from `bd3d726` on `main`: **Ready**; https://proofr-founderscope.vercel.app; Hobby, root `frontend`, no settings changed |
+| A. Proxy chain | **PASS.** Render log: `X-Forwarded-For chain (right to left, 3 entries): internal < proxy < client`; no public non-Cloudflare hop; `TRUSTED_PROXY_CIDRS` not set |
+| B. Rate limit in production | **PASS.** `POST /api/profiles/parse-cv` (limit 30/h, default; no override in Render), synthetic CV, a different spoofed XFF prefix on every request: 1 earlier + 29 → 200, then 429, 429. Spoofed values do not create new identities. Distinct real clients could not be tested from one network; covered by 8 tests and the local proxy-chain run |
+| C. Health and data | **PASS.** Health 200; stats 39 / 91 / 220 / 38 contacts / 55 domains; 45/91 backgrounds; data unchanged across the deploy restart; no seed lines in the log; workspace tables 0 after cleanup |
+| D. Mobile 390 px | **PASS.** `scrollWidth` = `clientWidth` (375) on `/discover` (91 cards; was 621), `/saved` (3 cards), `/emails`, `/dashboard`, `/outreach`, `/profile`. The only elements past the edge are designations inside `truncate` (overflow hidden) |
+| E. Demo export UX | **PASS.** No test address: the hint "Your profile has no test address yet. Add one in My Profile, then export." (link `/profile`) shows beside the disabled export button; with a typed reserved `example.com` address, the error box appears visibly beside the export section. Nothing sent |
+| F. Appsmith drafts | **PASS.** Fresh demo drafts for all three Appsmith founders: no "AWS", no "maps closely to … space" sentence; facts are the founder source, Appsmith's sourced description and sector, and the sample profile |
+| G. Email safety | **PASS.** Founder send 403; test export to the profile's own `example.com` address 200 (`test-only`); another address 403; no SMTP/mail-provider code on `main` |
+| H. Keepalive | **PASS.** On `main`, active; manual `workflow_dispatch` run https://github.com/rajveer100704/proofr-founderscope/actions/runs/47675235784: **success** (head `bd3d726`, printed `ok`). One manual run does not guarantee scheduled runs or Supabase availability |
+| Cleanup | 3 synthetic workspaces created (browser demo, API demo, API custom) and deleted (204, then 404); read-only DB check: profiles, saved_founders, email_drafts, outreach, activities all 0 |
+| Google Doc | Unchanged at revision 23; anyone with the link: Viewer; anonymous export 200 |
+| Not done | No paid service, billing or plan change; no email sent; no Proofr submission; no database or credential change |
+
+**Decision: READY TO SUBMIT WITH DISCLOSED LIMITATIONS.** Remaining for you: rewrite the draft product-direction paragraph in
+`SUBMISSION.md` in your own words.
 
 ## 1. Executive assessment
 
@@ -33,8 +57,8 @@ The first audit pass found nine problems that matter for grading. Their state no
 | 8 | Rate limit bypassable with a spoofed `X-Forwarded-For` | Medium | Fixed on the branch with 8 tests and a local proxy-chain test. **The production chain shape must be confirmed after deploy.** |
 | 9 | Submission form unfilled | Critical | **Filled locally** (git-ignored). The future-direction paragraph is a marked draft for you to rewrite. |
 
-**Recommendation: READY TO SUBMIT WITH DISCLOSED LIMITATIONS**, once you approve the release and the post-deploy checks in §17 pass.
-Until then, production still carries findings 3–8.
+**Recommendation: READY TO SUBMIT WITH DISCLOSED LIMITATIONS.** The release was approved and deployed, and the post-deploy checks in §0
+passed; findings 3–8 are fixed in production (finding 7 mitigated, not guaranteed).
 
 ## 2. Original assignment requirements
 
@@ -312,7 +336,7 @@ See `LIMITATIONS_REGISTER.md`: 27 items.
 - the proposed data corrections (your decision);
 - no CSP.
 
-## 17. Release plan (for approval)
+## 17. Release plan (approved and executed 6 Dec 2026; results in §0)
 
 - **Merge:**
   - Fast-forward `main` from `7b2ea83` to the head of `audit/final-fixes`.
@@ -352,7 +376,7 @@ See `LIMITATIONS_REGISTER.md`: 27 items.
   - describes the email check and the cost per 1,000;
   - holds the marked draft paragraph on product direction.
 
-## 19. Submission-readiness decision
+## 19. Submission-readiness decision (pre-release record; superseded by §0)
 
 - **Today (production unchanged): READY TO SUBMIT WITH DISCLOSED LIMITATIONS**, conditional on release.
 - **Not recommended to submit before release.** Production still shows:
@@ -370,4 +394,4 @@ weaknesses are the disclosed ones.
 - **Not read from the dashboards:**
   - the values of Render's TTL and AUTO_SEED (inferred from Blueprint sync);
   - Vercel's `NEXT_PUBLIC_API_URL` (inferred from network requests).
-- **Not yet observable:** the production rate-limit behaviour, which needs the deploy.
+- **Production rate-limit behaviour:** observed after the deploy (§0 A–B).

@@ -1,7 +1,7 @@
 # FounderScope — Limitations register (audit of 6 Dec 2026)
 
 Severity: **Critical** (must fix before submission) · **High** (materially affects the assignment) · **Medium** (should be disclosed) · **Low** (future improvement).
-"Branch" = fixed on branch `audit/final-fixes`, **not merged, not deployed** (awaiting release approval). Updated after remediation, 6 Dec 2026: a **Status** line follows the table.
+"Branch" = fixed on branch `audit/final-fixes`, **released to production in `bd3d726` on 6 Dec 2026** (post-deployment checks passed). Updated after remediation, 6 Dec 2026: a **Status** line follows the table.
 
 | # | Limitation | Severity | Evaluator impact | Probability | Evidence | Mitigation | Acceptable? |
 |---|---|---|---|---|---|---|---|
@@ -39,13 +39,13 @@ Severity: **Critical** (must fix before submission) · **High** (materially affe
 |---|---|
 | L1 | **Resolved.** Google Doc updated in place (revision 23): nine headings in order, lists restart, verified via anonymous export. Repo copy on branch. |
 | L2 | **Resolved locally.** SUBMISSION.md filled (git-ignored, not committed). Future-direction paragraph is a marked draft you must rewrite. |
-| L3 | Fixed on branch (`437b54f`, 2 tests). **Open in production until release.** |
+| L3 | **Resolved in production** (`bd3d726`): fresh drafts for all three Appsmith founders contain no sector-implied company fact. |
 | L4 | **Resolved** in the Google Doc (§3 check method, §7 cost per 1,000). |
-| L5 | Fixed on branch (`437b54f`, browser-verified). **Open in production until release.** |
-| L6 | **Mitigated on branch** (`6c45ba8`): free keepalive every ≤3 days, validated; active only after merge; manual `workflow_dispatch` possible only then. Not a guarantee (GitHub may delay/skip schedules and disables them after 60 days of repo inactivity; Supabase's exact inactivity rule unverified). Severity stays High until a successful run is observed. |
-| L7 | Fixed on branch: branch build at 390 px `/discover` 360 = 360; production still 621 px in a 375 px viewport. **Open until release.** |
-| L8 | Fixed on branch (`437b54f`, 4 tests). Open until release. |
-| L10 | **Fixed on branch** (`10dde99`): key = right-most X-Forwarded-For entry that is neither non-public nor in Cloudflare's published ranges (configurable `TRUSTED_PROXY_CIDRS`); 8 tests; local proxy-chain run `[201,201,429]` despite spoofing. Residual: production chain shape must be confirmed from the once-per-process log line after deploy; if Render adds a public non-Cloudflare hop, users share a bucket (over-limiting, not bypass) until that range is configured. Uvicorn access logs still show the left-most (spoofable) address. |
+| L5 | **Resolved in production:** hint and error shown beside the export button (verified in the browser after deploy). |
+| L6 | **Mitigated on branch** (`6c45ba8`): free keepalive every ≤3 days, validated; active only after merge; manual `workflow_dispatch` possible only then. Not a guarantee (GitHub may delay/skip schedules and disables them after 60 days of repo inactivity; Supabase's exact inactivity rule unverified). A manual run on `main` succeeded on 6 Dec (run 47675235784); scheduled runs still unobserved, so this stays a mitigation. |
+| L7 | **Resolved in production:** at 390 px, `/discover` and `/saved` 375 = 375 (was 621). |
+| L8 | **Resolved in production** (`437b54f` deployed; 4 regression tests). |
+| L10 | **Fixed on branch** (`10dde99`): key = right-most X-Forwarded-For entry that is neither non-public nor in Cloudflare's published ranges (configurable `TRUSTED_PROXY_CIDRS`); 8 tests; local proxy-chain run `[201,201,429]` despite spoofing. **Confirmed in production:** log shape `internal < proxy < client`; 31 requests with rotating spoofed XFF hit 429 at the limit. Residual: distinct real clients not tested from production (one network); if Render's chain ever changes, re-check the log line. Uvicorn access logs still show the left-most (spoofable) address. |
 | L24 | Partly addressed: a scheduled workflow exists on branch (keepalive), still no test CI. |
 | Others | Unchanged; disclosed. |
 

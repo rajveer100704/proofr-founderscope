@@ -131,7 +131,7 @@ had recorded the caller-supplied `203.0.113.77` as the client, so the left-most 
 right, skipping non-public hops and Cloudflare's published ranges. `tests/test_client_ip.py` (8 tests) pass. Local uvicorn with
 `--proxy-headers --forwarded-allow-ips=*`, limit 2, simulated chain `client, CF, internal`: client A `[201, 201, 429]`; client A with rotating
 spoofed left entries `[201, 201, 429]` (previously `[201, 201, 201]`); client C `201`. Logged shape `internal < proxy < client` (no addresses).
-**Production behaviour not yet observed** (requires the deploy).
+Production behaviour: see §12 (observed after the deploy).
 
 **Keepalive (`6c45ba8`).** YAML parses (`schedule: 17 6 */3 * *`, `workflow_dispatch`), `permissions: {}`, no `secrets.`/token references,
 8-minute timeout, output only `ok` / `API did not answer`. Run step executed locally: `ok` in 1.1 s. `workflow_dispatch` **not executed**
@@ -160,3 +160,33 @@ cells of the DOCX present. Sharing: anyone with the link, Viewer. Temporary impo
 
 **SUBMISSION.md.** Filled locally; the personal-details block is byte-identical to before (SHA-256 compared); still excluded from git
 (`git status` clean; `git check-ignore` matches).
+
+## 12. Post-deployment verification (release `bd3d726`, 6 Dec 2026)
+
+Pre-release gate rerun on `bd3d726`: backend **90 passed**, frontend **14 passed**, `tsc` clean, ESLint clean, `next build` compiled.
+`git merge --ff-only` then `git push origin main` (`7b2ea83..bd3d726`); remote `main` = `bd3d726`.
+
+- **Render:** events "Deploy started for bd3d726 … New commit via Auto-Deploy" (10:08 PM) and "Deploy live for bd3d726" (10:09 PM).
+- **Vercel:** Production deployment from `bd3d726` (`main`) Ready.
+- **A. Proxy chain:** after one synthetic `POST /api/profiles/parse-cv` (200, 1.25 s), the application log printed
+  `X-Forwarded-For chain (right to left, 3 entries): internal < proxy < client`.
+- **B. Rate limit:** 31 further parse requests (synthetic PDF), each with a different caller-supplied prefix
+  `X-Forwarded-For: 198.51.x.y, 5.i.j.9`: 29 × 200, then 429, 429 (1 + 29 = the default 30/h limit). No workspace created.
+- **C. Data:** `/api/health` 200; stats 39/91/220/38/55, 45 backgrounds, `last_verified` 2026-12-05 (unchanged); log search "seed": none in
+  the last hour. Read-only DB after all cleanup: startups 39, founders 91, founder_contacts 38, sources 220, profiles 0, saved_founders 0,
+  email_drafts 0, outreach 0, activities 0; RLS 9/9; no anon/authenticated grants.
+- **D. Mobile:** demo workspace, 390 px same-origin iframes: `/discover` 375/375 (91 founder cards; 10 elements past the edge, all inside
+  `truncate` containers with `overflow-x: hidden`), `/saved` 375/375 (3 cards), `/emails`, `/dashboard`, `/outreach`, `/profile` 375/375.
+- **E. Export UX:** hint visible next to the disabled export button, linking to `/profile`; with a typed `example.com` address the red
+  error "Add your own test email address to your profile before exporting a test message." appears beside the export section.
+- **F. Truthfulness:** demo drafts for founders 1–3 (Appsmith): no `AWS` in subject, body or facts; no "maps closely" sentence. Facts:
+  founder designation (source), "Appsmith's public description mentions: open-source, developers", "Appsmith is categorised as Developer
+  Tools", and the sample profile's headline, experience and project.
+- **G. Safety:** synthetic custom profile: test export to its own `example.com` address 200 (`mode=test-only`), to another address 403,
+  founder send 403. `git grep` on `main` for smtplib/sendmail/nodemailer/resend/sendgrid/mailgun/postmark/aiosmtp: no matches.
+- **H. Keepalive:** `gh workflow run keepalive.yml --ref main` → run 47675235784, event `workflow_dispatch`, head `bd3d726`, conclusion
+  **success**, step output `ok`.
+- **Cleanup:** 3 synthetic workspaces deleted (204) and confirmed gone (404).
+- **Google Doc:** revision 23 (unchanged), permissions anyoneWithLink reader, anonymous export 200.
+
+Totals: F + G script 21/21; all checks A–H PASS. No email sent, no paid service, no setting or data changed.
