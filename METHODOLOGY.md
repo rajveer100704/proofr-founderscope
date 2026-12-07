@@ -402,11 +402,19 @@ Postgres plus an always-on API would be the first real cost, at an order of magn
   for rejected rows and a scheduled freshness re-check of every `source_url`.
 - **Infrastructure:** the first paid step would be an always-on API and a backed-up Postgres; everything else fits free tiers.
 
+### Product direction
+FounderScope should stay a trust-first tool rather than become a volume mailer. Today every founder fact it shows or writes into a
+draft points to a cited page, and it never sends mail itself (built). The next addition is **source freshness**: a scheduled re-check
+of each cited page, so a new funding round or a changed title becomes a timely, verified reason to write and stale facts are flagged
+instead of reused (future work). Scaling to 1,000+ founders means moving research and re-checks into background jobs, caching each
+founder's extracted concepts at import and keeping per-profile scores until the profile changes (future work). The longer-term
+direction is a place where students discover companies and founders worth working with: fewer, better-researched messages.
+
 ## Appendix A. Testing and validation
 
 **Automated (all passing at submission time)**
-- **Backend: 90 pytest tests.** These cover the matching engine (weights, determinism, bounds, aliases, neutral unknown stage, custom weights),
-  data pipeline (validation, duplicate startups, founders and emails, rejection of unsourced founders and fake LinkedIn hosts,
+- **Backend: 92 pytest tests.** These cover the matching engine (weights, determinism, bounds, aliases, neutral unknown stage, custom weights),
+  data pipeline (validation, duplicate startups, founders and emails, rejection of unsourced founders and fake LinkedIn hosts, background citations stored as founder-linked sources,
   contact status rules, registrable-domain logic, and a test that the **real shipped dataset imports with zero rejections**), API
   (profile CRUD and validation errors, search, filters and ranking order, founder detail provenance, save and unsave, draft
   generate, edit, persist and regenerate, test-send recipient policy, blocked founder send, outreach CRUD, dashboard counts, demo isolation,

@@ -117,7 +117,7 @@ To reset the local database, delete `backend/founderscope.db` and restart the AP
 
 ## Tests
 ```bash
-cd backend  && python -m pytest -q        # 90 tests: matching, data validation, dedupe, contacts, email, API, CV upload, workspace isolation, expiry, rate-limit client IP
+cd backend  && python -m pytest -q        # 92 tests: matching, data validation, background citations, dedupe, contacts, email, API, CV upload, workspace isolation, expiry, rate-limit client IP
 cd frontend && npm test                   # 14 tests: API client + components
 cd frontend && npm run build              # type-check + lint + production build
 ```
