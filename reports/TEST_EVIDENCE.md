@@ -206,3 +206,36 @@ of Fractal".
   `evidence`). Counts before = after (39/91/220/38). Prior values snapshotted locally for rollback (not committed).
 - **API after:** `/api/startups` lists "Hasura (maker of PromptQL)"; `/api/founders/29` cites the Fractal page; stats 39/91/220/38, 55
   domains, 45 backgrounds.
+
+## 14. Final release `6ff24c4` (7 Dec 2026) — founder backgrounds and product direction
+
+**Suites:** backend `python -m pytest -q` **92 passed**; frontend `npm test` **14 passed**; `npx tsc --noEmit` clean; `npx eslint src`
+clean; `npm run build` compiled (`/founders/[id]` 4.6 kB).
+
+**Research verification:** 46 founders researched; 73 quotes on 44 pages (28 domains) fetched and matched verbatim after normalising
+entities, whitespace, quotes and dashes: 71 matched, 2 did not (dropped; both founders kept another verified quote). Reviewer edits
+tightened or reworded 7 backgrounds to match their quotes; 2 entries excluded; 4 not found. Identity checks for speaker/guest bios: each names the
+founder's company.
+
+**Dataset:** generator rebuilt `data/startups_india.json`; fresh SQLite import: 39/91/288/38, 71 domains, 85 backgrounds, 0 orphan
+founders, 0 founder sources pointing at another startup, 0 duplicate founder keys, 0 non-https URLs, 91/91 founder pages 200, Hasura
+"(maker of PromptQL)" and the Fractal citation intact.
+
+**Production data:** `apply_backgrounds.py --dry-run` then `--commit`: before (39, 91, 220, 38, 45 backgrounds) → after
+(39, 91, 288, 38, 85); every founder matched exactly one row with no existing background. Public API stats equal the fresh import.
+
+**Deploy:** Render "Deploy live for 6ff24c4"; Vercel Production `6ff24c4` Ready. Site 200, `/docs` 200, API headers `nosniff`, `DENY`,
+`no-store`, `no-referrer`.
+
+**Production checks:** probe 43/44 (header-lookup defect in the probe; curl confirms); cross-workspace 404s; founder send 403;
+F/G script 21/21 (Appsmith drafts without sector-implied facts; own-address export 200, other 403). 390 px sweep in production of
+6 app pages + 91 founder pages: **97/97 without horizontal overflow**; 40 pages show background evidence quotes, 6 show *Not publicly
+documented*, 22 show the first-pass note. All synthetic workspaces deleted (204 → 404); read-only DB afterwards: profiles,
+saved_founders, email_drafts, outreach, activities = 0; RLS 9/9; no anon/authenticated grants.
+
+**Google Doc:** updated in place from the regenerated DOCX; anonymous export 200; nine headings in order; "Product direction",
+"288", "85 of 91" present; 209/209 DOCX paragraphs present; numbered lists restart; sharing anyone-with-link Viewer; temporary
+import doc trashed.
+
+**Security:** release diff `638e34a..6ff24c4` scanned for keys, tokens, connection strings, emails and phone numbers: none. No mail
+code. `SUBMISSION.md` git-ignored and uncommitted.

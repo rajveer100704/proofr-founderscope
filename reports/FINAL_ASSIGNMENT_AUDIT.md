@@ -1,4 +1,61 @@
-# FounderScope — Final assignment audit, release and post-deployment verification
+# FounderScope — Final assignment audit
+
+## FINAL STATE (7 Dec 2026) — read this first
+
+**Deployed:** `main` = `6ff24c4` (Render `founderscope-api` live; Vercel Production Ready). Database: 39 startups, 91 founders,
+288 sources (71 domains), 38 contacts, 85/91 founders with a sourced background, 0 workspace rows.
+**Result: 23/23 requirements PASS** (authoritative checklist: `ASSIGNMENT_REQUIREMENT_MATRIX.csv`, final columns).
+**Recommendation: READY TO SUBMIT WITH DISCLOSED LIMITATIONS** (limitations: `LIMITATIONS_REGISTER.md`).
+Everything below this section is the historical audit record of 6 Dec 2026 (pre-remediation findings, the first release and its
+checks). Where it conflicts with this section, this section is current.
+
+| ID | Requirement (brief) | Final | Evidence |
+|---|---|---|---|
+| A1 | Build your own cold-emailing tool; Mapped as workflow reference only | **PASS** | Prod probe 7 Dec 43/44 (the 1 is the probe's case-sensitive header lookup; curl shows all 4 headers); F/G 21/21; 390 px sweep of 97 pages |
+| C1 | User uploads a CV or adds a profile and a few answers | **PASS** | Prod PDF/DOCX parse 200; custom profile 201; profile edit persists |
+| C2 | Tool extracts the facts it will use: education, past companies, skills, interests | **PASS** | 437b54f deployed; 4 regression tests; synthetic CV suite |
+| D1 | Ranked list of people with role, company and the reason each is relevant | **PASS** | Points sum to score 91/91; benchmark of 7 profiles |
+| E1 | Profile view: each person's experience and background | **PASS** | 85/91 founders with sourced background (40 added 7 Dec, 68 founder-linked citations, 73 quotes machine-checked on live pages, 2 rejected); all 91 founder pages 200 and fit 390 px; 6 labelled 'Not publicly documented' |
+| F1 | Short personalised email built from what the user and the person have in common | **PASS** | Appsmith drafts 7 Dec: no sector-implied 'AWS'; facts panel lists only sourced/profile facts |
+| F2 | User reviews and edits it | **PASS** | Probe: edit persists and re-reads; regenerate gives variant |
+| F3 | Then sends it; a test send to yourself is enough | **PASS** | Test export to own address 200 (test-only), other address 403; hint/error visible beside export |
+| G1 | Track outreach: who was contacted and what happened next | **PASS** | Probe: status/notes/follow-up persist; invalid status 422 |
+| B1 | Your own database of startups in India you would want to work at; source it yourself | **PASS** | Prod 39/91/288/38, 71 domains; 0 orphans/duplicates; Hasura and Fractal corrections applied |
+| I1 | Explain how you would find the founder emails | **PASS** | Doc §3 email-finding hierarchy, no guessing |
+| I2 | How you would check that they work | **PASS** | Doc §3 'How we would check that an address works' (built vs future, no SMTP probing) |
+| I3 | What that would cost per 1,000 founders | **PASS** | Doc §7 'Cost per 1,000 founders' with labelled assumptions |
+| J1 | A working approach on a real sample matters more than a big database | **PASS** | Real 39-startup sample with provenance; 30-claim random re-check: 0 unsupported |
+| K1 | No API keys needed; open-source/free tools only; frugal | **PASS** | No paid APIs or services; keepalive is free on a public repo |
+| K2 | Never put API keys in your repository | **PASS** | Release diffs scanned: no keys, tokens, connection strings or personal data |
+| K3 | Respect site terms; do not scrape against rules; do not email real founders | **PASS** | Founder send 403 (7 Dec); no SMTP/mail-provider code |
+| L1 | Hosted link or GitHub link with clear setup steps | **PASS** | Render live 6ff24c4; Vercel Production Ready 6ff24c4; /docs 200; keepalive dispatch run success |
+| L2 | GitHub repository with source code and a short README | **PASS** | README counts and test numbers match the deployed version (92 + 14 tests; 288 sources) |
+| M1 | Methodology Google Doc open to anyone with the link | **PASS** | Anyone with link: Viewer; anonymous export 200 |
+| M2 | Methodology uses the required headings in this order: Approach; Data sourcing; Email-findi… | **PASS** | Nine headings in order in anonymous export (7 Dec); 209/209 DOCX paragraphs present |
+| M3 | Beyond the product: what you would add, how you would engineer it to scale, how you would … | **PASS** | §9 covers additions (roadmap), scale ('Engineering it to scale') and direction ('Product direction', from the paragraph you approved 7 Dec) |
+| N1 | Submission form: personal details, portfolio, hours spent | **PASS** | SUBMISSION.md (local, git-ignored): all fields present, approved direction paragraph, no placeholders; personal block unchanged (hash) |
+
+### What changed on 7 Dec 2026
+- **E1 founder backgrounds** (`8d8e7ac`): 46 founders without a background were researched from free public pages (official
+  pages, investor pages, interviews, reputable press; no LinkedIn or aggregators). 73 evidence quotes were machine-checked against
+  the live page text (2 failed and were dropped); each background was reviewed so it states only what its quotes say. **40 added**
+  (45 → 85 of 91), with **68 founder-linked citations**. Excluded on review: 2 (identity not confirmed; no employer or role named).
+  Not found: 4 (only aggregator/LinkedIn-derived pages, or name and title only). Production: one transaction, dry run first,
+  40 single-row updates + 68 inserts; counts asserted (sources 220 → 288; founders, startups, contacts unchanged).
+- **Founder page:** background shows its citation and evidence quotes; missing backgrounds say *Not publicly documented in the
+  sources we checked*; first-pass backgrounds without a single linked page say so; long "Other links" wrap at 390 px.
+- **M3 product direction** (`6ff24c4`): "Product direction" subsection added to §9 of the methodology from the paragraph you
+  approved; DOCX regenerated; Google Doc updated in place and verified anonymously.
+- **Tests:** backend 92 passed (+2: background citations), frontend 14 passed, `tsc` and ESLint clean, `next build` succeeds.
+
+### Remaining limitations (not removed)
+Sparse public biographies for 6 founders; no structured work-history fields; ranking effectively per startup; CV parser misses
+unusual headings; free-tier cold starts and Supabase pause risk (keepalive mitigates, does not guarantee); in-memory rate limits reset
+on restart; no real email sending (by design); no CSP on the frontend; no load or penetration test.
+
+---
+
+# Historical record (6 Dec 2026)
 
 **Date:** 6 Dec 2026 · **Deadline:** Mon 7 Dec 2026, 6 PM IST
 **Audited:** `main` at `7b2ea83` (docs) with backend `756c6a0` live on Render, the Vercel production site (deployment `756c6a0`, Ready),

@@ -33,7 +33,15 @@ Severity: **Critical** (must fix before submission) · **High** (materially affe
 | L26 | `EmailDraft` has no unique (profile, founder) constraint; a double-click race could create two drafts | Low | Duplicate draft in list | Very low | models.py | Add unique constraint + migration | Yes |
 | L27 | `mx_lookup` maps every DNS error (incl. timeout) to "no MX" | Low | Maintenance tool only | Low | contact_validation.py | Return None on timeout | Yes |
 
-## Status after remediation (6 Dec 2026)
+## Final status (7 Dec 2026, deployed `6ff24c4`)
+- **L21 (founder backgrounds): reduced to Low.** 85/91 founders now have a sourced background (40 added 7 Dec with 68 founder-linked,
+  machine-checked citations). Still open: 6 founders without public biographies (labelled in the UI), no structured work-history
+  fields, and 22 first-pass backgrounds without a single linked page (labelled).
+- **L1, L2, L4: resolved** (Doc structure; SUBMISSION complete with your approved direction paragraph; email check and cost in Doc).
+- **L3, L5, L7, L8, L10: resolved in production** (see below). **L6: mitigated** (keepalive run succeeded; not a guarantee).
+- All other items unchanged and still disclosed.
+
+## Status after remediation (6 Dec 2026) (superseded where it conflicts with the final status above)
 
 | # | Status |
 |---|---|
