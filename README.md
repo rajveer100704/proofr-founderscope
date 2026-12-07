@@ -36,7 +36,7 @@ source, plus **explainable matching** and **hallucination-proof drafting**.
 *Screenshots are of the running production build, in demo mode with the fictional sample profile.*
 
 ## The data
-**39 Indian startups · 91 founders · 220 citations across 55 domains · 38 published contact addresses.**
+**39 Indian startups · 91 founders (85 with a sourced background) · 288 citations across 71 domains · 38 published contact addresses.**
 Of those addresses, **36 are shared company inboxes** (e.g. `hello@`, `contact@`) and only **2 are founder-published** (both SigNoz).
 A company inbox is always labelled *Company inbox only* and never presented as a founder's email. One of the two founder addresses
 (`ankit@signoz.io`) is marked *Public source, unconfirmed* because the page's link points to a different address.

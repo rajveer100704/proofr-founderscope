@@ -97,3 +97,32 @@ def test_real_dataset_is_valid(db_session):
         for s in db.query(Startup):
             assert s.source_url.startswith("http")
             assert s.founders, f"{s.name} has no founders"
+
+
+def test_background_citations_become_founder_sources(db_session):
+    rec = json.loads(json.dumps(FIXTURE[1]))
+    rec["founders"][0]["background"] = "Previously worked at Example Bank."
+    rec["founders"][0]["background_sources"] = [{
+        "url": "https://news.example.net/profile", "source_name": "Example News - profile",
+        "evidence": "He previously worked at Example Bank", "date_checked": "2026-12-07"}]
+    with db_session() as db:
+        rep = import_records(db, [rec])
+        assert not rep.rejected
+        f = db.query(Founder).one()
+        cites = db.query(Source).filter(Source.founder_id == f.id).all()
+        bg = [s for s in cites if s.url == "https://news.example.net/profile"]
+        assert len(cites) == 2 and len(bg) == 1          # founder citation + background citation
+        assert bg[0].supports == "Test Founder Three — background"
+        assert bg[0].evidence == "He previously worked at Example Bank"
+
+
+def test_real_dataset_backgrounds_are_cited(db_session):
+    """Every background added by a research pass carries a founder-linked citation with a quote."""
+    if not DATASET_PATH.exists():
+        return
+    records = load_records(DATASET_PATH)
+    for r in records:
+        for f in r["founders"]:
+            for s in f.get("background_sources", []):
+                assert f.get("background"), f["name"]
+                assert s["evidence"] and s["url"].startswith("https://"), f["name"]

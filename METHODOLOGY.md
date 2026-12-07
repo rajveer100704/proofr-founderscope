@@ -60,12 +60,25 @@ Profile-driven discovery, a person page with background, per-person drafts and a
 |---|---|
 | Startups | **39** |
 | Founders (each with a citation) | **91** |
-| Source rows | **220** (129 startup-level + 91 founder citations), across **55** distinct domains |
+| Source rows | **288** (129 startup-level + 91 founder citations + 68 founder-background citations), across **71** distinct domains |
 | Founders with a self-published email | **2** (2%) |
 | Startups with an official company inbox | **25** |
 | Contact addresses total | **38**: **36 company inboxes** (shared `hello@`/`contact@`-style addresses, never presented as a founder's email) and **2 founder-published** addresses |
 | Founders with LinkedIn URL *linked from an official page* | **16** |
-| Founders with a sourced professional background | **45** |
+| Founders with a sourced professional background | **85** of 91 (45 from the first research pass, 40 added on 7 Dec 2026) |
+
+#### Founder background research (7 Dec 2026)
+The first pass gave 45 of 91 founders a background. A second pass researched the other 46 from free public pages, in order of
+preference: the startup's own pages (leadership pages, author bios, company blog), investor pages, interviews and reputable
+publications. LinkedIn, Crunchbase-style aggregators and paywalled pages were not used. Every new background:
+- cites at least one page with a **verbatim quote**, stored as a source row linked to that founder (68 such rows);
+- was **machine-checked**: the quote had to appear on the live page after normalising whitespace and entities (73 quotes checked,
+  2 rejected because the page text did not match; those founders kept another verified quote);
+- says only what its quotes state (past roles in past tense; reviewer edits removed words the quotes did not support).
+
+Result: **40 added, 85/91 covered.** Six founders stay *Not publicly documented*: two had only aggregator or LinkedIn-derived pages,
+two had nothing beyond their name and title, one source named no employer or role, and one candidate page could not be tied to
+the right person. No background was written for them.
 
 #### How we chose startups we would want to work at
 - Technology companies founded in India or with a substantial Indian founding team and Indian base.

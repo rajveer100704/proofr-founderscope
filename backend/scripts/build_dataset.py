@@ -115,6 +115,25 @@ def main() -> None:
     if missing:
         raise SystemExit(f"corrections reference unknown records: {missing}")
 
+    # Founder backgrounds researched after the first build (one file per research pass). Each entry must name an existing
+    # founder without a background and cite at least one page with a verbatim quote; the citations become founder sources.
+    by_name = {r["name"]: r for r in merged.values()}
+    for path in sorted(RESEARCH.glob("backgrounds_*.json")):
+        for e in json.loads(path.read_text(encoding="utf-8")):
+            rec = by_name.get(e["startup"])
+            f = next((x for x in (rec or {}).get("founders", []) if x["name"] == e["founder"]), None)
+            if f is None:
+                raise SystemExit(f"{path.name}: unknown founder {e['founder']} at {e['startup']}")
+            if f.get("background"):
+                raise SystemExit(f"{path.name}: {e['founder']} already has a background")
+            if not e.get("sources") or not all(s.get("evidence") for s in e["sources"]):
+                raise SystemExit(f"{path.name}: {e['founder']} needs sources with evidence quotes")
+            f["background"] = e["background"]
+            f["background_sources"] = [{"url": s["url"], "source_name": s["source_name"],
+                                        "supports": f"{e['founder']} — background", "evidence": s["evidence"],
+                                        "date_checked": s["date_checked"]} for s in e["sources"]]
+            log.append(f"background added for {e['founder']} ({e['startup']}) from {path.name}")
+
     for rec in merged.values():
         kept = []
         for f in rec["founders"]:

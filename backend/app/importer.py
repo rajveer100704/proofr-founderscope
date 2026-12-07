@@ -60,6 +60,8 @@ class FounderIn(BaseModel):
     other_links: list[str] = []
     source_url: HttpUrl
     evidence: str | None = None
+    # Citations for `background`, recorded as source rows linked to this founder.
+    background_sources: list[SourceIn] = []
 
     @field_validator("linkedin_url")
     @classmethod
@@ -198,6 +200,7 @@ def import_records(db: Session, records: list[dict], dry_run: bool = False) -> I
         if not rec.founders:
             rep.warnings.append(f"{rec.name}: no sourced founders")
         seen_founders: dict[str, Founder] = {}
+        background_citations: list[tuple[Founder, list[SourceIn]]] = []
         for f in rec.founders:
             fk = normalize_key(f.name)
             if fk in seen_founders:
@@ -209,6 +212,7 @@ def import_records(db: Session, records: list[dict], dry_run: bool = False) -> I
                 source_url=str(f.source_url), evidence=f.evidence, last_verified=TODAY,
             )
             seen_founders[fk] = founder
+            background_citations.append((founder, f.background_sources))
             startup.founders.append(founder)
             rep.founders_added += 1
 
@@ -253,6 +257,15 @@ def import_records(db: Session, records: list[dict], dry_run: bool = False) -> I
                 date_checked=TODAY,
             ))
             rep.sources_added += 1
+        # Background citations: one source row per cited page, linked to the founder it describes.
+        for founder, cites in background_citations:
+            for s in cites:
+                startup.sources.append(Source(
+                    founder=founder, source_name=s.source_name, url=str(s.url),
+                    supports=s.supports or f"{founder.name} — background", evidence=s.evidence,
+                    date_checked=s.date_checked or TODAY, notes=s.notes,
+                ))
+                rep.sources_added += 1
 
         if not dry_run:
             db.add(startup)

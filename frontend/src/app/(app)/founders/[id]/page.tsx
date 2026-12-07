@@ -10,7 +10,9 @@ import { useWorkspace } from "@/lib/workspace";
 import { MatchBreakdown } from "@/components/MatchBreakdown";
 import { Badge, Button, ButtonLink, Card, ErrorBox, ExternalLink, ScoreRing, Spinner, hostOf } from "@/components/ui";
 
-function Field({ label, value, source }: { label: string; value: React.ReactNode | null; source?: string | null }) {
+function Field({ label, value, source, missing = "Not publicly available" }: {
+  label: string; value: React.ReactNode | null; source?: string | null; missing?: string;
+}) {
   const present = value !== null && value !== undefined && value !== "";
   return (
     <div className="grid grid-cols-[120px_1fr] gap-3 border-b border-line py-2.5 text-sm last:border-0 sm:grid-cols-[150px_1fr]">
@@ -27,7 +29,7 @@ function Field({ label, value, source }: { label: string; value: React.ReactNode
           </div>
         ) : (
           <span className="inline-flex items-center gap-1 text-ink-3">
-            <CircleDashed className="size-3.5" aria-hidden /> Not publicly available
+            <CircleDashed className="size-3.5 shrink-0" aria-hidden /> {missing}
           </span>
         )}
       </div>
@@ -90,6 +92,10 @@ export default function FounderPage() {
 
   const startupSources = f.sources.filter((x) => x.founder_id === null);
   const founderSources = f.sources.filter((x) => x.founder_id === f.id);
+  // Background citations: founder-linked "… — background" sources; older records cite backgrounds on a startup source.
+  const backgroundSources = founderSources.filter((x) => x.supports?.endsWith("— background"));
+  const backgroundSource =
+    backgroundSources[0]?.url ?? startupSources.find((x) => x.supports?.toLowerCase().includes("background"))?.url ?? null;
 
   return (
     <div className="space-y-6">
@@ -141,13 +147,40 @@ export default function FounderPage() {
             <h2 className="mb-1 font-medium">Founder</h2>
             <Field label="Name" value={f.name} source={f.source_url} />
             <Field label="Designation" value={f.designation} source={f.source_url} />
-            <Field label="Background" value={f.background} />
+            <Field
+              label="Background"
+              value={f.background}
+              source={f.background ? backgroundSource : null}
+              missing="Not publicly documented in the sources we checked (no biography is written without a source)"
+            />
+            {f.background && !backgroundSource && (
+              <p className="border-b border-line pb-2.5 text-xs text-ink-3">
+                From the original research pass; no single page is linked to this background (see Sources &amp; provenance).
+              </p>
+            )}
+            {backgroundSources.some((x) => x.evidence) && (
+              <ul className="mt-1 space-y-1 border-b border-line pb-2.5 text-xs text-ink-3">
+                {backgroundSources.map((x) => x.evidence && (
+                  <li key={x.id}>
+                    Background evidence ({hostOf(x.url)}): “{x.evidence}”
+                  </li>
+                ))}
+              </ul>
+            )}
             <Field label="LinkedIn" value={f.linkedin_url && <ExternalLink href={f.linkedin_url}>Profile linked from official site</ExternalLink>} />
             <Field
               label="Other links"
-              value={f.other_links.length ? f.other_links.map((l) => <ExternalLink key={l} href={l} className="mr-2">{hostOf(l)}</ExternalLink>) : null}
+              value={f.other_links.length ? (
+                <span className="flex flex-wrap gap-x-3 gap-y-1">
+                  {f.other_links.map((l) => <ExternalLink key={l} href={l} className="break-all">{hostOf(l)}</ExternalLink>)}
+                </span>
+              ) : null}
             />
             {f.evidence && <p className="mt-2 text-xs text-ink-3">Evidence quote: “{f.evidence}”</p>}
+            <p className="mt-2 text-xs text-ink-3">
+              Experience and education are shown only as far as the cited sources state them in the background above; FounderScope does not
+              store a separate work history or degree list it could not source.
+            </p>
           </Card>
 
           <Card className="p-5">

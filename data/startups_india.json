@@ -30,11 +30,27 @@
       {
         "name": "Nikhil Nandagopal",
         "designation": "Co-founder",
-        "background": null,
+        "background": "Previously worked at healthtech company Cure.fit, where he led product and engineering for its Eat.fit healthy food delivery vertical.",
         "linkedin_url": null,
         "other_links": [],
         "source_url": "https://inc42.com/?p=306069",
-        "evidence": "Founded in 2019 by Arpit Mohan, Abhishek Nayak and Nikhil Nandagopal"
+        "evidence": "Founded in 2019 by Arpit Mohan, Abhishek Nayak and Nikhil Nandagopal",
+        "background_sources": [
+          {
+            "url": "https://www.flagsmith.com/podcast/appsmith",
+            "source_name": "Flagsmith - The Craft of Open Source podcast: Appsmith (interview with Nikhil Nandagopal)",
+            "supports": "Nikhil Nandagopal — background",
+            "evidence": "Fast forward a couple of years, I was working for this healthtech giant called Cure.fit in India.",
+            "date_checked": "2026-12-07"
+          },
+          {
+            "url": "https://www.flagsmith.com/podcast/appsmith",
+            "source_name": "Flagsmith - The Craft of Open Source podcast: Appsmith (interview with Nikhil Nandagopal)",
+            "supports": "Nikhil Nandagopal — background",
+            "evidence": "Over there, I led Product and Engineering for this healthy food delivery vertical called Eat.fit.",
+            "date_checked": "2026-12-07"
+          }
+        ]
       }
     ],
     "contacts": [
@@ -262,20 +278,38 @@
       {
         "name": "Akash Sinha",
         "designation": "CEO/Co-Founder",
-        "background": null,
+        "background": "Alumnus of IIIT Hyderabad.",
         "linkedin_url": null,
         "other_links": [],
         "source_url": "https://www.cashfree.com/about-us/",
-        "evidence": "Akash Sinha: CEO/Co-Founder"
+        "evidence": "Akash Sinha: CEO/Co-Founder",
+        "background_sources": [
+          {
+            "url": "https://cxotoday.com/press-release/cashfree-collaborates-with-ritu-kumar-to-help-the-brand-sell-globally/",
+            "source_name": "CXOToday - Cashfree collaborates with Ritu Kumar to help the brand sell globally (press release)",
+            "supports": "Akash Sinha — background",
+            "evidence": "Founded by IIIT Hyderabad alumnus Akash Sinha and IIT Kharagpur graduate Reeju Datta",
+            "date_checked": "2026-12-07"
+          }
+        ]
       },
       {
         "name": "Reeju Datta",
         "designation": "Co-Founder",
-        "background": null,
+        "background": "Graduate of IIT Kharagpur.",
         "linkedin_url": null,
         "other_links": [],
         "source_url": "https://www.cashfree.com/about-us/",
-        "evidence": "Reeju Datta: Co-Founder"
+        "evidence": "Reeju Datta: Co-Founder",
+        "background_sources": [
+          {
+            "url": "https://cxotoday.com/press-release/cashfree-collaborates-with-ritu-kumar-to-help-the-brand-sell-globally/",
+            "source_name": "CXOToday - Cashfree collaborates with Ritu Kumar to help the brand sell globally (press release)",
+            "supports": "Reeju Datta — background",
+            "evidence": "Founded by IIIT Hyderabad alumnus Akash Sinha and IIT Kharagpur graduate Reeju Datta",
+            "date_checked": "2026-12-07"
+          }
+        ]
       }
     ],
     "contacts": [],
@@ -454,11 +488,20 @@
       {
         "name": "Ankush Sabharwal",
         "designation": "Founder and CEO",
-        "background": null,
+        "background": "Previously worked in the corporate sector, leading tech development for companies including Wipro, Misys, Altisource and Digital Harbour.",
         "linkedin_url": null,
         "other_links": [],
         "source_url": "https://inc42.com/buzz/bharatgpt-maker-corover-raises-4-mn-to-bolster-its-genai-ops/",
-        "evidence": "Ankush Sabharwal, founder and CEO of CoRover, told Inc42."
+        "evidence": "Ankush Sabharwal, founder and CEO of CoRover, told Inc42.",
+        "background_sources": [
+          {
+            "url": "https://yourstory.com/2020/08/asksarkar-app-bengaluru-based-startup-corover-aatmanirbhar-bharat",
+            "source_name": "YourStory - AskSarkar: how this Made in India app by Bengaluru-based CoRover is disrupting the AI chatbot segment in India",
+            "supports": "Ankush Sabharwal — background",
+            "evidence": "he worked in the corporate sector and led techn development for many companies, including Wipro, Misys, Altisource, and Digital Harbour.",
+            "date_checked": "2026-12-07"
+          }
+        ]
       },
       {
         "name": "Kunal Bhakhri",
@@ -525,29 +568,70 @@
       {
         "name": "Jayant Paleti",
         "designation": "Co-founder; co-CEO",
-        "background": null,
+        "background": "Previously worked in corporate advisory and investment banking at EY; graduated from IIT Madras and IIM Lucknow.",
         "linkedin_url": null,
         "other_links": [],
         "source_url": "https://inc42.com/buzz/teachers-venture-growth-doubles-down-on-darwinbox-with-fresh-investment/",
-        "evidence": "Darwinbox's co-CEO Jayant Paleti said."
+        "evidence": "Darwinbox's co-CEO Jayant Paleti said.",
+        "background_sources": [
+          {
+            "url": "https://darwinbox.com/author/jayant-paleti",
+            "source_name": "Darwinbox - Author bio: Jayant Paleti",
+            "supports": "Jayant Paleti — background",
+            "evidence": "leveraging his extensive background in corporate advisory and investment banking from his tenure at EY",
+            "date_checked": "2026-12-07"
+          },
+          {
+            "url": "https://darwinbox.com/author/jayant-paleti",
+            "source_name": "Darwinbox - Author bio: Jayant Paleti",
+            "supports": "Jayant Paleti — background",
+            "evidence": "An IIT Madras and IIM Lucknow graduate, Jayant co-founded Darwinbox in 2015 along with Rohit Chennamaneni and Chaitanya",
+            "date_checked": "2026-12-07"
+          }
+        ]
       },
       {
         "name": "Rohit Chennamaneni",
         "designation": "Co-founder",
-        "background": null,
+        "background": "Started his career as a product analyst at Google; later worked at McKinsey, consulting organizations in the US, Africa and India.",
         "linkedin_url": null,
         "other_links": [],
         "source_url": "https://techcrunch.com/2025/03/05/darwinbox-the-hr-upstart-from-india-raises-140m-to-take-on-deel-and-rippling",
-        "evidence": "Paleti, who founded the company with Rohit Chennamaneni and Chaitanya Peddi"
+        "evidence": "Paleti, who founded the company with Rohit Chennamaneni and Chaitanya Peddi",
+        "background_sources": [
+          {
+            "url": "https://darwinbox.com/author/rohit-chennamaneni",
+            "source_name": "Darwinbox - Author bio: Rohit Chennamaneni",
+            "supports": "Rohit Chennamaneni — background",
+            "evidence": "started his career as a product analyst at Google",
+            "date_checked": "2026-12-07"
+          },
+          {
+            "url": "https://darwinbox.com/author/rohit-chennamaneni",
+            "source_name": "Darwinbox - Author bio: Rohit Chennamaneni",
+            "supports": "Rohit Chennamaneni — background",
+            "evidence": "work for companies including Mckinsey- where he consulted organizations across the globe (US, Africa, and India)",
+            "date_checked": "2026-12-07"
+          }
+        ]
       },
       {
         "name": "Chaitanya Peddi",
         "designation": "Co-founder",
-        "background": null,
+        "background": "Previously worked at Ernst & Young advising global firms on organization design and performance management, and at Verizon.",
         "linkedin_url": null,
         "other_links": [],
         "source_url": "https://techcrunch.com/2025/03/05/darwinbox-the-hr-upstart-from-india-raises-140m-to-take-on-deel-and-rippling",
-        "evidence": "Paleti, who founded the company with Rohit Chennamaneni and Chaitanya Peddi"
+        "evidence": "Paleti, who founded the company with Rohit Chennamaneni and Chaitanya Peddi",
+        "background_sources": [
+          {
+            "url": "https://darwinbox.com/author/chaitanya-peddi",
+            "source_name": "Darwinbox - Author bio: Chaitanya Peddi",
+            "supports": "Chaitanya Peddi — background",
+            "evidence": "at Ernst & Young, where he advised global firms on organization design and performance management, and at Verizon",
+            "date_checked": "2026-12-07"
+          }
+        ]
       }
     ],
     "contacts": [
@@ -780,20 +864,52 @@
       {
         "name": "Srikanth Velamakanni",
         "designation": "Co-founder; Whole-Time Director and Group Chief Executive and Executive Vice-Chairman",
-        "background": null,
+        "background": "Previously worked with ICICI Bank and ANZ Investment Bank; holds a B.Tech from IIT Delhi and an MBA from IIM Ahmedabad.",
         "linkedin_url": null,
         "other_links": [],
         "source_url": "https://fractal.ai/about-us/leadership-team/srikanth-velamakanni/",
-        "evidence": "Whole-time Director and Group Chief Executive and Executive Vice-Chairman of Fractal."
+        "evidence": "Whole-time Director and Group Chief Executive and Executive Vice-Chairman of Fractal.",
+        "background_sources": [
+          {
+            "url": "https://fractal.ai/about-us/leadership-team/srikanth-velamakanni/",
+            "source_name": "Fractal - Leadership team: Srikanth Velamakanni",
+            "supports": "Srikanth Velamakanni — background",
+            "evidence": "He holds a B.Tech from IIT Delhi and an MBA from IIM Ahmedabad.",
+            "date_checked": "2026-12-07"
+          },
+          {
+            "url": "https://fractal.ai/about-us/leadership-team/srikanth-velamakanni/",
+            "source_name": "Fractal - Leadership team: Srikanth Velamakanni",
+            "supports": "Srikanth Velamakanni — background",
+            "evidence": "Prior to Fractal, Srikanth worked with ICICI Bank & ANZ Investment Bank.",
+            "date_checked": "2026-12-07"
+          }
+        ]
       },
       {
         "name": "Pranay Agrawal",
         "designation": "Co-founder; Non-Executive Director and Chief Executive Officer, Fractal USA",
-        "background": null,
+        "background": "Holds a bachelor's degree in commerce from Bangalore University and a post-graduate diploma in management from IIM Ahmedabad.",
         "linkedin_url": null,
         "other_links": [],
         "source_url": "https://en.wikipedia.org/wiki/Fractal_Analytics",
-        "evidence": "Fractal Analytics was founded in 2000 in Mumbai by Srikanth Velamakanni, Pranay Agrawal, Nirmal Palaparthi, Pradeep Suryanarayan and Ramakrishna Reddy."
+        "evidence": "Fractal Analytics was founded in 2000 in Mumbai by Srikanth Velamakanni, Pranay Agrawal, Nirmal Palaparthi, Pradeep Suryanarayan and Ramakrishna Reddy.",
+        "background_sources": [
+          {
+            "url": "https://fractal.ai/about-us/leadership-team/pranay-agrawal/",
+            "source_name": "Fractal - Leadership team: Pranay Agrawal",
+            "supports": "Pranay Agrawal — background",
+            "evidence": "a post-graduate diploma in management from the Indian Institute of Management, Ahmedabad.",
+            "date_checked": "2026-12-07"
+          },
+          {
+            "url": "https://fractal.ai/about-us/leadership-team/pranay-agrawal/",
+            "source_name": "Fractal - Leadership team: Pranay Agrawal",
+            "supports": "Pranay Agrawal — background",
+            "evidence": "He holds a bachelor’s of commerce degree from Bangalore University",
+            "date_checked": "2026-12-07"
+          }
+        ]
       }
     ],
     "contacts": [],
@@ -835,20 +951,52 @@
       {
         "name": "Ganesh Gopalan",
         "designation": "Co-Founder & CEO",
-        "background": null,
+        "background": "Previously held leadership roles at IBM and Texas Instruments; was marketing head at Texas Instruments, where he met co-founder Ananth Nagaraj.",
         "linkedin_url": "https://www.linkedin.com/in/ganesh-gopalan/",
         "other_links": [],
         "source_url": "https://gnani.ai/about-us/",
-        "evidence": "Meet the Leadership Ganesh Gopalan Co-Founder & CEO"
+        "evidence": "Meet the Leadership Ganesh Gopalan Co-Founder & CEO",
+        "background_sources": [
+          {
+            "url": "https://pulse2.com/gnani-ai-profile-ganesh-gopalan-interview/",
+            "source_name": "Pulse 2.0 - Gnani.ai: Interview With Co-Founder & CEO Ganesh Gopalan",
+            "supports": "Ganesh Gopalan — background",
+            "evidence": "a technology and business leader, having held leadership roles at IBM and Texas Instruments before founding Gnani.ai.",
+            "date_checked": "2026-12-07"
+          },
+          {
+            "url": "https://yourstory.com/2020/01/techie-tuesday-ananth-nagaraj-gnani-speech-recognition",
+            "source_name": "YourStory - [Techie Tuesday] Ananth Nagaraj, Gnani.ai",
+            "supports": "Ganesh Gopalan — background",
+            "evidence": "This is where he found his future Co-founder Ganesh, who was then the marketing head at Texas Instruments.",
+            "date_checked": "2026-12-07"
+          }
+        ]
       },
       {
         "name": "Ananth Nagaraj",
         "designation": "Co-Founder & CTO",
-        "background": null,
+        "background": "Moved to Texas Instruments India in 2012; while there, co-started 300 Feet Eco Solutions, a waste management solutions company, with two friends.",
         "linkedin_url": "https://www.linkedin.com/in/ananth-nagaraj-gnani/",
         "other_links": [],
         "source_url": "https://gnani.ai/about-us/",
-        "evidence": "Ananth Nagaraj Co-Founder & CTO"
+        "evidence": "Ananth Nagaraj Co-Founder & CTO",
+        "background_sources": [
+          {
+            "url": "https://yourstory.com/2020/01/techie-tuesday-ananth-nagaraj-gnani-speech-recognition",
+            "source_name": "YourStory - [Techie Tuesday] Ananth Nagaraj, Gnani.ai",
+            "supports": "Ananth Nagaraj — background",
+            "evidence": "In 2012, he moved to Texas Instruments India, when the company wanted to open shop in Bengaluru.",
+            "date_checked": "2026-12-07"
+          },
+          {
+            "url": "https://yourstory.com/2020/01/techie-tuesday-ananth-nagaraj-gnani-speech-recognition",
+            "source_name": "YourStory - [Techie Tuesday] Ananth Nagaraj, Gnani.ai",
+            "supports": "Ananth Nagaraj — background",
+            "evidence": "This prodded him to join two other friends and start 300 Feet Eco Solutions, a waste management solutions company, in 2012.",
+            "date_checked": "2026-12-07"
+          }
+        ]
       },
       {
         "name": "Bharath Shankar",
@@ -906,20 +1054,52 @@
       {
         "name": "Aakrit Vaish",
         "designation": "Co-Founder",
-        "background": null,
+        "background": "Engineer from the University of Illinois (B.S. in Industrial Engineering); worked in consulting, then at Flurry, where he was director of Flurry India; co-founded Flat.to before Haptik.",
         "linkedin_url": null,
         "other_links": [],
         "source_url": "https://www.haptik.ai/about-us",
-        "evidence": "Founders Aakrit Vaish Co-Founder"
+        "evidence": "Founders Aakrit Vaish Co-Founder",
+        "background_sources": [
+          {
+            "url": "https://yourstory.com/2013/10/ex-director-of-flurry-india-aakrit-vaish-starts-up-haptik-riding-on-the-messaging-wave",
+            "source_name": "YourStory - Ex-Director of Flurry India, Aakrit Vaish starts up Haptik",
+            "supports": "Aakrit Vaish — background",
+            "evidence": "An engineer from the University of Illinois, Aakrit was into consulting for a couple of years before moving onto Flurry, a mobile application analytics and data-powered advertising company based out the Bay Area.",
+            "date_checked": "2026-12-07"
+          },
+          {
+            "url": "https://ise.illinois.edu/news/haptik-ie-graduate-launches-successful-start",
+            "source_name": "University of Illinois ISE - Haptik: IE Graduate Launches Successful Start-Up",
+            "supports": "Aakrit Vaish — background",
+            "evidence": "Vaish, who has a B.S. in Industrial Engineering, was the director of Flurry India and the co-founder of Flat.to before co-founding Haptik",
+            "date_checked": "2026-12-07"
+          }
+        ]
       },
       {
         "name": "Swapan Rajdev",
         "designation": "Co-Founder",
-        "background": null,
+        "background": "Holds a B.S. in Computer Engineering; previously worked at Accenture in Chicago as a technical consultant on databases and data management, and as an engineer at Radius.",
         "linkedin_url": null,
         "other_links": [],
         "source_url": "https://www.haptik.ai/about-us",
-        "evidence": "Swapan Rajdev Co-Founder"
+        "evidence": "Swapan Rajdev Co-Founder",
+        "background_sources": [
+          {
+            "url": "https://ise.illinois.edu/news/haptik-ie-graduate-launches-successful-start",
+            "source_name": "University of Illinois ISE - Haptik: IE Graduate Launches Successful Start-Up",
+            "supports": "Swapan Rajdev — background",
+            "evidence": "before co-founding Haptik with Rajdev, who has a B.S. in Computer Engineering and was previously an engineer at Radius.",
+            "date_checked": "2026-12-07"
+          },
+          {
+            "url": "https://yourstory.com/2019/10/techie-tuesday-swapan-rajdev-haptik-conversational-ai-startup-reliance",
+            "source_name": "YourStory - Techie Tuesday: Swapan Rajdev, Haptik",
+            "supports": "Swapan Rajdev — background",
+            "evidence": "So he joined Accenture in Chicago as a technical consultant, where he focussed on databases and data management.",
+            "date_checked": "2026-12-07"
+          }
+        ]
       }
     ],
     "contacts": [
@@ -984,11 +1164,27 @@
       {
         "name": "Rajoshi Ghosh",
         "designation": "Co-founder and COO",
-        "background": null,
+        "background": "National University of Singapore alumna; first venture was Dokbuk, a doctor appointment booking system shut within ten months; then started a consulting firm and product lab with Tanmai Gopal.",
         "linkedin_url": null,
         "other_links": [],
         "source_url": "https://techcrunch.com/?p=2274973",
-        "evidence": "Hasura co-founder and COO"
+        "evidence": "Hasura co-founder and COO",
+        "background_sources": [
+          {
+            "url": "https://india.entrepreneur.com/en-in/technology/revolutionising-access-to-instant-and-secure-data/363824",
+            "source_name": "Entrepreneur India - Revolutionising Access to Instant and Secure Data",
+            "supports": "Rajoshi Ghosh — background",
+            "evidence": "The National University of Singapore alumna learnt this lesson while building her first venture Dokbuk, an appointment booking system for doctors, which was shut down within ten months after its launch.",
+            "date_checked": "2026-12-07"
+          },
+          {
+            "url": "https://india.entrepreneur.com/en-in/technology/revolutionising-access-to-instant-and-secure-data/363824",
+            "source_name": "Entrepreneur India - Revolutionising Access to Instant and Secure Data",
+            "supports": "Rajoshi Ghosh — background",
+            "evidence": "Soon after, Ghosh along with an acquaintance from IIT-Madras, Tanmai Gopal started a consulting firm and also a laboratory for some product ideas that they wanted to build and take to the market.",
+            "date_checked": "2026-12-07"
+          }
+        ]
       }
     ],
     "contacts": [],
@@ -1053,11 +1249,27 @@
       {
         "name": "Sourabh Agarwal",
         "designation": "Co-founder",
-        "background": null,
+        "background": "Previously launched SpoonJoy, an on-demand restaurant delivery app in India, with Manish Jethani; after Grofers acquired SpoonJoy, spent a year working at Grofers.",
         "linkedin_url": null,
         "other_links": [],
         "source_url": "https://inc42.com/buzz/hevo-data-grabs-30-mn-funding-from-sequoia-capital-qualgro/",
-        "evidence": "Founded by Manish Jethani and Sourabh Agarwal in 2017"
+        "evidence": "Founded by Manish Jethani and Sourabh Agarwal in 2017",
+        "background_sources": [
+          {
+            "url": "https://techcrunch.com/2017/11/03/hevo-data-gets-1m-in-seed-funding-to-streamline-data-integration/",
+            "source_name": "TechCrunch - Hevo Data gets $1M in seed funding to streamline data integration",
+            "supports": "Sourabh Agarwal — background",
+            "evidence": "Manish Jethani and Sourabh Agarwal previously launched SpoonJoy, an on-demand restaurant delivery app in India.",
+            "date_checked": "2026-12-07"
+          },
+          {
+            "url": "https://techcrunch.com/2017/11/03/hevo-data-gets-1m-in-seed-funding-to-streamline-data-integration/",
+            "source_name": "TechCrunch - Hevo Data gets $1M in seed funding to streamline data integration",
+            "supports": "Sourabh Agarwal — background",
+            "evidence": "Afterward, Jethani and Agarwal spent a year working at Grofers before founding Hevo Data, which has offices in Bangalore and San Francisco.",
+            "date_checked": "2026-12-07"
+          }
+        ]
       }
     ],
     "contacts": [],
@@ -1098,11 +1310,27 @@
       {
         "name": "Ashok Hariharan",
         "designation": "Co-founder & Chief Executive Officer",
-        "background": null,
+        "background": "Holds an MBA from the Indian School of Business and a BSEE from Penn State University; earlier venture was Gaboli, with his friend Vineet.",
         "linkedin_url": null,
         "other_links": [],
         "source_url": "https://inc42.com/?p=548632",
-        "evidence": "Founded in 2011 by Hariharan and Vineet Jawa"
+        "evidence": "Founded in 2011 by Hariharan and Vineet Jawa",
+        "background_sources": [
+          {
+            "url": "https://www.entrepreneurindia.com/techshow/ashok.php",
+            "source_name": "Entrepreneur India Tech Show - Ashok Hariharan speaker profile",
+            "supports": "Ashok Hariharan — background",
+            "evidence": "MBA from the Indian School of Business and a BSEE from Penn State University.",
+            "date_checked": "2026-12-07"
+          },
+          {
+            "url": "https://openthemagazine.com/business/untold-identity-ego-redemption-the-unmaking-makingof-ashok-hariharan",
+            "source_name": "Open Magazine - #UNTOLD: The Unmaking and Making of Ashok Hariharan",
+            "supports": "Ashok Hariharan — background",
+            "evidence": "At Gaboli, his earlier venture with his friend Vineet, a job posting attracted roughly 1,600 applications.",
+            "date_checked": "2026-12-07"
+          }
+        ]
       },
       {
         "name": "Vineet Jawa",
@@ -1268,20 +1496,38 @@
       {
         "name": "Neha Gupta",
         "designation": "Founder",
-        "background": null,
+        "background": "Previously worked as an engineer and product manager at Indian startups including Lenskart and FarEye.",
         "linkedin_url": null,
         "other_links": [],
         "source_url": "https://keploy.io/about",
-        "evidence": "our founder, Neha Gupta"
+        "evidence": "our founder, Neha Gupta",
+        "background_sources": [
+          {
+            "url": "https://osseu2024.sched.com/speaker/neha65",
+            "source_name": "Open Source Summit Europe 2024 (Sched) - Neha Gupta speaker bio",
+            "supports": "Neha Gupta — background",
+            "evidence": "She brings prior experience of working as an engineer as well product manager at Indian startups like Lenskart, and Fareye.",
+            "date_checked": "2026-12-07"
+          }
+        ]
       },
       {
         "name": "Shubham Jain",
         "designation": "Founder",
-        "background": null,
+        "background": "Formerly a consultant at AWS India.",
         "linkedin_url": null,
         "other_links": [],
         "source_url": "https://inc42.com/company/keploy/people/",
-        "evidence": "Keploy was founded by Neha Gupta, Shubham Jain."
+        "evidence": "Keploy was founded by Neha Gupta, Shubham Jain.",
+        "background_sources": [
+          {
+            "url": "https://testguild.com/podcast/a486-shubham/",
+            "source_name": "TestGuild Automation Podcast - How to Create Testing Magic with Zero-code with Shubham Jain",
+            "supports": "Shubham Jain — background",
+            "evidence": "Shubham Jain is a maintainer of the Keploy API Testing Platform. He is a former Consultant @AWS India.",
+            "date_checked": "2026-12-07"
+          }
+        ]
       }
     ],
     "contacts": [
@@ -1384,20 +1630,52 @@
       {
         "name": "Madhusudanan R",
         "designation": "Co-Founder",
-        "background": null,
+        "background": "Previously worked at Visa, his last role being head of prepaid and financial inclusion products for India and South Asia; led Visa's efforts around leveraging UIDAI for rolling out products.",
         "linkedin_url": null,
         "other_links": [],
         "source_url": "https://m2pfintech.com/about-us/",
-        "evidence": "Madhusudanan R, Co-Founder"
+        "evidence": "Madhusudanan R, Co-Founder",
+        "background_sources": [
+          {
+            "url": "https://yourstory.com/2017/12/former-colleagues-turned-entrepreneurship-chai",
+            "source_name": "YourStory - Former colleagues turned entrepreneurs (M2P)",
+            "supports": "Madhusudanan R — background",
+            "evidence": "Madhusudanan has 15 years of experience in payments, and in his last role as head of prepaid and financial inclusion products for India and South Asia at Visa.",
+            "date_checked": "2026-12-07"
+          },
+          {
+            "url": "https://yourstory.com/2017/12/former-colleagues-turned-entrepreneurship-chai",
+            "source_name": "YourStory - Former colleagues turned entrepreneurs (M2P)",
+            "supports": "Madhusudanan R — background",
+            "evidence": "Most recently, he led Visa’s efforts around leveraging UIDAI for rolling out products, working closely with the government.",
+            "date_checked": "2026-12-07"
+          }
+        ]
       },
       {
         "name": "Muthukumar A",
         "designation": "Co-Founder",
-        "background": null,
+        "background": "Previously was technology outsourcing lead at PayPal and before that led engineering efforts for Movida; spent over 20 years in technology and payments companies across Japan, Singapore and India.",
         "linkedin_url": null,
         "other_links": [],
         "source_url": "https://m2pfintech.com/about-us/",
-        "evidence": "Muthukumar A, Co-Founder"
+        "evidence": "Muthukumar A, Co-Founder",
+        "background_sources": [
+          {
+            "url": "https://yourstory.com/2017/12/former-colleagues-turned-entrepreneurship-chai",
+            "source_name": "YourStory - Former colleagues turned entrepreneurs (M2P)",
+            "supports": "Muthukumar A — background",
+            "evidence": "Prior to starting up he was the technology outsourcing lead at PayPal, and before that led the engineering efforts for Movida.",
+            "date_checked": "2026-12-07"
+          },
+          {
+            "url": "https://yourstory.com/2017/12/former-colleagues-turned-entrepreneurship-chai",
+            "source_name": "YourStory - Former colleagues turned entrepreneurs (M2P)",
+            "supports": "Muthukumar A — background",
+            "evidence": "Muthukumar, who has spent over 20 years working across Asia Pacific (he has worked in Japan, Singapore, and India) in technology and payments companies",
+            "date_checked": "2026-12-07"
+          }
+        ]
       },
       {
         "name": "Prabhu R",
@@ -1448,29 +1726,63 @@
       {
         "name": "Ashwini Asokan",
         "designation": "Chief Executive Officer",
-        "background": null,
+        "background": "Was a designer turned Mobile Innovation Lead at Intel Labs, driving mobile research (per a 2015 profile).",
         "linkedin_url": null,
         "other_links": [],
         "source_url": "https://www.vue.ai/about-us",
-        "evidence": "Founding Team Ashwini Asokan Chief Executive Officer"
+        "evidence": "Founding Team Ashwini Asokan Chief Executive Officer",
+        "background_sources": [
+          {
+            "url": "https://yourstory.com/2015/01/mad-street-den-funding",
+            "source_name": "YourStory - Husband-wife duo raise Rs 9 Cr funding for their AI startup Mad Street Den",
+            "supports": "Ashwini Asokan — background",
+            "evidence": "Ashwini is a designer turned Mobile Innovation Lead at Intel Labs, driving cutting edge mobile research",
+            "date_checked": "2026-12-07"
+          }
+        ]
       },
       {
         "name": "Anand Chandrasekaran",
         "designation": "Chief Technology Officer",
-        "background": null,
+        "background": "Neuroscientist turned neuromorphic engineer from Stanford; was part of the team that built Neurogrid, a million-neuron neuromorphic system.",
         "linkedin_url": null,
         "other_links": [],
         "source_url": "https://www.vue.ai/about-us",
-        "evidence": "Dr. Anand Chandrasekaran Chief Technology Officer"
+        "evidence": "Dr. Anand Chandrasekaran Chief Technology Officer",
+        "background_sources": [
+          {
+            "url": "https://yourstory.com/2015/01/mad-street-den-funding",
+            "source_name": "YourStory - Husband-wife duo raise Rs 9 Cr funding for their AI startup Mad Street Den",
+            "supports": "Anand Chandrasekaran — background",
+            "evidence": "Anand is a Neuroscientist turned Neuromorphic Engineer from Stanford, who was a part of the team that built Neurogrid, a million neuron Neuromorphic system.",
+            "date_checked": "2026-12-07"
+          }
+        ]
       },
       {
         "name": "Costa Colbert",
         "designation": "Chief Scientist",
-        "background": null,
+        "background": "Holds MD and PhD degrees in neuroscience from the University of Virginia and biomedical engineering, electrical engineering and computer science degrees from Johns Hopkins; was principal investigator on NIH grants.",
         "linkedin_url": null,
         "other_links": [],
         "source_url": "https://www.vue.ai/about-us",
-        "evidence": "Dr. Costa Colbert Chief Scientist"
+        "evidence": "Dr. Costa Colbert Chief Scientist",
+        "background_sources": [
+          {
+            "url": "https://www.vue.ai/resources/podcasts/a-chatgpt-with-dr-costa-colbert/",
+            "source_name": "Vue.ai - A Chat(GPT) with Dr. Costa Colbert (The Retail Podcast)",
+            "supports": "Costa Colbert — background",
+            "evidence": "Costa holds MD and PhD degrees in neuroscience from the University of Virginia along with biomedical engineering, electrical engineering and computer science degrees from Johns Hopkins University.",
+            "date_checked": "2026-12-07"
+          },
+          {
+            "url": "https://www.vue.ai/resources/podcasts/a-chatgpt-with-dr-costa-colbert/",
+            "source_name": "Vue.ai - A Chat(GPT) with Dr. Costa Colbert (The Retail Podcast)",
+            "supports": "Costa Colbert — background",
+            "evidence": "He has been the principal investigator on grants from the National Institutes of Health and others to study how neurons encode and transmit information.",
+            "date_checked": "2026-12-07"
+          }
+        ]
       }
     ],
     "contacts": [
@@ -1520,20 +1832,52 @@
       {
         "name": "Raviteja Dodda",
         "designation": "Founder & CEO",
-        "background": null,
+        "background": "IIT Kharagpur alumnus; previously co-founded and built DelightCircle, a local-offers mobile app.",
         "linkedin_url": null,
         "other_links": [],
         "source_url": "https://analyticsindiamag.com/ai-news-updates/bengaluru-based-customer-analytics-firm-moengage-raises-25-million",
-        "evidence": "Raviteja Dodda, Founder & CEO, MoEngage"
+        "evidence": "Raviteja Dodda, Founder & CEO, MoEngage",
+        "background_sources": [
+          {
+            "url": "https://www.moengage.com/blog/raviteja2007",
+            "source_name": "MoEngage - Author page: Raviteja Dodda",
+            "supports": "Raviteja Dodda — background",
+            "evidence": "He is an alumnus of IIT-Kharagpur. Ravi has more than 10 years of experience in leading global teams and managing successful products. Prior to MoEngage, he co-founded and built DelightCircle, a local-offers mobile app.",
+            "date_checked": "2026-12-07"
+          },
+          {
+            "url": "https://yourstory.com/2022/07/turning-point-customer-retention-entrepreneurs-moengage/amp",
+            "source_name": "YourStory - How a continuous hunt for customer retention led these entrepreneurs to build MoEngage",
+            "supports": "Raviteja Dodda — background",
+            "evidence": "In 2011, Ravi and Yashwanth came together again to set up Delight-Circle, a mobile-first local offers and coupon network.",
+            "date_checked": "2026-12-07"
+          }
+        ]
       },
       {
         "name": "Yashwanth Kumar",
         "designation": "Co-founder",
-        "background": null,
+        "background": "IIT Kharagpur alumnus; experimented with SMS-marketing startups there, and in 2011 co-founded Delight-Circle, a mobile-first local offers and coupon network.",
         "linkedin_url": null,
         "other_links": [],
         "source_url": "https://analyticsindiamag.com/ai-news-updates/bengaluru-based-customer-analytics-firm-moengage-raises-25-million",
-        "evidence": "Founded by IIT Kharagpur alumnus, Raviteja Dodda and Yashwanth Kumar."
+        "evidence": "Founded by IIT Kharagpur alumnus, Raviteja Dodda and Yashwanth Kumar.",
+        "background_sources": [
+          {
+            "url": "https://yourstory.com/2022/07/turning-point-customer-retention-entrepreneurs-moengage/amp",
+            "source_name": "YourStory - How a continuous hunt for customer retention led these entrepreneurs to build MoEngage",
+            "supports": "Yashwanth Kumar — background",
+            "evidence": "Raviteja Dodda and Yashwanth Kumar were classmates at IIT Kharagpur, where they experimented with small scale startups in the SMS marketing space.",
+            "date_checked": "2026-12-07"
+          },
+          {
+            "url": "https://yourstory.com/2022/07/turning-point-customer-retention-entrepreneurs-moengage/amp",
+            "source_name": "YourStory - How a continuous hunt for customer retention led these entrepreneurs to build MoEngage",
+            "supports": "Yashwanth Kumar — background",
+            "evidence": "In 2011, Ravi and Yashwanth came together again to set up Delight-Circle, a mobile-first local offers and coupon network.",
+            "date_checked": "2026-12-07"
+          }
+        ]
       }
     ],
     "contacts": [],
@@ -1567,20 +1911,45 @@
       {
         "name": "Sharad Sanghi",
         "designation": "Co-founder & CEO",
-        "background": null,
+        "background": "Founded Netmagic in 1998, which NTT acquired in 2012, where he also served as CEO; built India's first internet data center.",
         "linkedin_url": "https://www.linkedin.com/in/sharadsanghi",
         "other_links": [],
         "source_url": "https://neysa.ai/about-us/",
-        "evidence": "Sharad Sanghi Co-founder & CEO"
+        "evidence": "Sharad Sanghi Co-founder & CEO",
+        "background_sources": [
+          {
+            "url": "https://z47.com/podcast/meet-the-founders-of-neysa-networks",
+            "source_name": "Z47 (investor) - Meet the Founders of Neysa Networks",
+            "supports": "Sharad Sanghi — background",
+            "evidence": "He founded among India’s earliest IT infra startups, NetMagic in 1998. In 2012, the IT Services company was acquired by NTT, where Sharad also served as CEO.",
+            "date_checked": "2026-12-07"
+          },
+          {
+            "url": "https://neysa.ai/about-us/",
+            "source_name": "Neysa - About Us",
+            "supports": "Sharad Sanghi — background",
+            "evidence": "the pioneer who built India’s first internet data center and scaled Netmagic into the country’s largest data infrastructure provider, Neysa is reimagining how AI is built and scaled.",
+            "date_checked": "2026-12-07"
+          }
+        ]
       },
       {
         "name": "Anindya Das",
         "designation": "Co-founder & CTO",
-        "background": null,
+        "background": "Was a longtime technology leader at NTT before co-founding Neysa.",
         "linkedin_url": null,
         "other_links": [],
         "source_url": "https://neysa.ai/about-us/",
-        "evidence": "Anindya Das Co-founder & CTO"
+        "evidence": "Anindya Das Co-founder & CTO",
+        "background_sources": [
+          {
+            "url": "https://z47.com/podcast/meet-the-founders-of-neysa-networks",
+            "source_name": "Z47 (investor) - Meet the Founders of Neysa Networks",
+            "supports": "Anindya Das — background",
+            "evidence": "longtime NTT tech leader Anindya Das started Neysa Networks - spotting the opportunity in AI Cloud infrastructure early.",
+            "date_checked": "2026-12-07"
+          }
+        ]
       }
     ],
     "contacts": [
@@ -1915,11 +2284,27 @@
       {
         "name": "Sahil Kini",
         "designation": "Co-founder and CEO",
-        "background": null,
+        "background": "Previously worked at McKinsey and Co. and Ezetap, ran a start-up called Magnetworks, then worked at Aspada Investments; also worked with iSPIRT Foundation as India Stack evangelist.",
         "linkedin_url": null,
         "other_links": [],
         "source_url": "https://setu.co/blog/setu-is-now-a-part-of-pine-labs",
-        "evidence": "Co-founder and CEO at Setu"
+        "evidence": "Co-founder and CEO at Setu",
+        "background_sources": [
+          {
+            "url": "https://setu.co/blog/mentors-first-founders-next-nikhil-and-sahil",
+            "source_name": "Setu Blog - Mentors first, founders next: Nikhil and Sahil",
+            "supports": "Sahil Kini — background",
+            "evidence": "After graduating from college, Sahil started out at McKinsey and Co., then moved on to Ezetap, ran a start-up called Magnetworks and then went on to work at Aspada Investments.",
+            "date_checked": "2026-12-07"
+          },
+          {
+            "url": "https://setu.co/blog/mentors-first-founders-next-nikhil-and-sahil",
+            "source_name": "Setu Blog - Mentors first, founders next: Nikhil and Sahil",
+            "supports": "Sahil Kini — background",
+            "evidence": "Amidst all this, Sahil worked with iSPIRT Foundation as India Stack evangelist.",
+            "date_checked": "2026-12-07"
+          }
+        ]
       },
       {
         "name": "Nikhil Kumar",
@@ -2062,20 +2447,52 @@
       {
         "name": "Arpit Ratan",
         "designation": "Co-founder and CBO",
-        "background": null,
+        "background": "A lawyer by background; spent over 5 years in corporate law and understands the regulatory and legal side of financial services.",
         "linkedin_url": null,
         "other_links": [],
         "source_url": "https://www.signzy.com/about-us",
-        "evidence": "Arpit Ratan, co-founder and CBO"
+        "evidence": "Arpit Ratan, co-founder and CBO",
+        "background_sources": [
+          {
+            "url": "https://www.kalaari.com/portfolio/signzy",
+            "source_name": "Kalaari Capital (investor) - Portfolio: Signzy",
+            "supports": "Arpit Ratan — background",
+            "evidence": "Arpit Ratan has been in corporate law for over 5 years and understands financial services’ regulatory and legal aspects.",
+            "date_checked": "2026-12-07"
+          },
+          {
+            "url": "https://india.entrepreneur.com/en-in/technology/how-signzy-enables-banks-to-onboard-quicker/344380",
+            "source_name": "Entrepreneur India - Making Customer Onboarding Simpler, Faster and More Secure With Tech",
+            "supports": "Arpit Ratan — background",
+            "evidence": "While Ankit is a tech graduate from IIT Delhi, Arpit is a lawyer.",
+            "date_checked": "2026-12-07"
+          }
+        ]
       },
       {
         "name": "Ankur Pandey",
         "designation": "Co-founder and CTO",
-        "background": null,
+        "background": "Completed B.Tech and M.Tech at IIT Kharagpur; co-founded Quesky, an entrance-exam practice platform, in 2014.",
         "linkedin_url": null,
         "other_links": [],
         "source_url": "https://www.signzy.com/about-us",
-        "evidence": "Ankur Pandey, co-founder and CTO"
+        "evidence": "Ankur Pandey, co-founder and CTO",
+        "background_sources": [
+          {
+            "url": "https://indiaai.gov.in/people/ankur-kr-pandey",
+            "source_name": "IndiaAI (Government of India portal) - Ankur Kr. Pandey",
+            "supports": "Ankur Pandey — background",
+            "evidence": "Ankur is the co-founder and CTO at Signzy. He completed his B.tech and M.tech from IIT- Kharagpur.",
+            "date_checked": "2026-12-07"
+          },
+          {
+            "url": "https://indiaai.gov.in/people/ankur-kr-pandey",
+            "source_name": "IndiaAI (Government of India portal) - Ankur Kr. Pandey",
+            "supports": "Ankur Pandey — background",
+            "evidence": "Ankur co-founded Quesky, a platform to practice for the entrance examinations, in 2014 and worked there for over an year.",
+            "date_checked": "2026-12-07"
+          }
+        ]
       }
     ],
     "contacts": [
@@ -2117,20 +2534,38 @@
       {
         "name": "Amritanshu Jain",
         "designation": "Co-founder and CEO",
-        "background": null,
+        "background": "Experience in cloud infrastructure, primarily from his time at Oracle.",
         "linkedin_url": null,
         "other_links": [],
         "source_url": "https://yourstory.com/2024/10/simplismart-bags-7-million-series-a-funding-round-led-by-accel",
-        "evidence": "said Amritanshu Jain, Co-founder and CEO, Simplismart."
+        "evidence": "said Amritanshu Jain, Co-founder and CEO, Simplismart.",
+        "background_sources": [
+          {
+            "url": "https://siliconangle.com/2024/10/17/simplismart-raises-7m-help-enterprises-run-ai-models-rapid-inference-full-control/",
+            "source_name": "SiliconANGLE - Simplismart raises $7M to help enterprises run AI models with rapid inference and full control",
+            "supports": "Amritanshu Jain — background",
+            "evidence": "While Jain’s experience lies in cloud infrastructure, primarily from his time at Oracle Corp.,",
+            "date_checked": "2026-12-07"
+          }
+        ]
       },
       {
         "name": "Devansh Ghatak",
         "designation": "Co-founder",
-        "background": null,
+        "background": "Expertise in search algorithms, developed during his time at Google.",
         "linkedin_url": null,
         "other_links": [],
         "source_url": "https://yourstory.com/2024/10/simplismart-bags-7-million-series-a-funding-round-led-by-accel",
-        "evidence": "Founded by Amritanshu Jain and Devansh Ghatak in 2022"
+        "evidence": "Founded by Amritanshu Jain and Devansh Ghatak in 2022",
+        "background_sources": [
+          {
+            "url": "https://siliconangle.com/2024/10/17/simplismart-raises-7m-help-enterprises-run-ai-models-rapid-inference-full-control/",
+            "source_name": "SiliconANGLE - Simplismart raises $7M to help enterprises run AI models with rapid inference and full control",
+            "supports": "Devansh Ghatak — background",
+            "evidence": "Ghatak’s area of expertise is search algorithms, which was honed during his time at Google LLC.",
+            "date_checked": "2026-12-07"
+          }
+        ]
       }
     ],
     "contacts": [
@@ -2236,29 +2671,77 @@
       {
         "name": "Jay Singh",
         "designation": "Co-Founder & Chief Customer Officer",
-        "background": null,
+        "background": "Previously founded BusinessMojos (later acquired by DAMO Consulting) and VisualMojos Technologies; held senior roles at LeadSquared and Harman International.",
         "linkedin_url": null,
         "other_links": [],
         "source_url": "https://www.testmuai.com/about/",
-        "evidence": "Jay Singh: Co-Founder & Chief Customer Officer"
+        "evidence": "Jay Singh: Co-Founder & Chief Customer Officer",
+        "background_sources": [
+          {
+            "url": "https://www.testmuai.com/learning-hub/author/jay-singh/",
+            "source_name": "TestMu AI - Author bio: Jay Singh",
+            "supports": "Jay Singh — background",
+            "evidence": "Before TestMu AI, he founded BusinessMojos, later acquired by DAMO Consulting, and VisualMojos Technologies.",
+            "date_checked": "2026-12-07"
+          },
+          {
+            "url": "https://www.testmuai.com/learning-hub/author/jay-singh/",
+            "source_name": "TestMu AI - Author bio: Jay Singh",
+            "supports": "Jay Singh — background",
+            "evidence": "He also held senior roles at LeadSquared and Harman International.",
+            "date_checked": "2026-12-07"
+          }
+        ]
       },
       {
         "name": "Mayank Bhola",
         "designation": "Co-Founder & Head of Product",
-        "background": null,
+        "background": "Previously Head of Technology at Juggernaut Books and Senior Software Engineer at PressPlay TV and Zomato; holds a B.Tech in Computer Engineering from JIIT Noida.",
         "linkedin_url": null,
         "other_links": [],
         "source_url": "https://www.testmuai.com/about/",
-        "evidence": "Mayank Bhola: Co-Founder & Head of Product"
+        "evidence": "Mayank Bhola: Co-Founder & Head of Product",
+        "background_sources": [
+          {
+            "url": "https://www.testmuai.com/learning-hub/author/mayank-bhola/",
+            "source_name": "TestMu AI - Author bio: Mayank Bhola",
+            "supports": "Mayank Bhola — background",
+            "evidence": "with earlier roles as Head of Technology at Juggernaut Books and Senior Software Engineer at PressPlay TV and Zomato.",
+            "date_checked": "2026-12-07"
+          },
+          {
+            "url": "https://www.testmuai.com/learning-hub/author/mayank-bhola/",
+            "source_name": "TestMu AI - Author bio: Mayank Bhola",
+            "supports": "Mayank Bhola — background",
+            "evidence": "Mayank holds a B.Tech in Computer Engineering from JIIT Noida.",
+            "date_checked": "2026-12-07"
+          }
+        ]
       },
       {
         "name": "Mudit Singh",
         "designation": "Co-Founder & Head of Growth",
-        "background": null,
+        "background": "Has over 15 years of experience building and marketing software products; holds a B.Tech in Computer Science from Jaypee Institute of Information Technology.",
         "linkedin_url": null,
         "other_links": [],
         "source_url": "https://www.testmuai.com/about/",
-        "evidence": "Mudit Singh: Co-Founder & Head of Growth"
+        "evidence": "Mudit Singh: Co-Founder & Head of Growth",
+        "background_sources": [
+          {
+            "url": "https://www.testmuai.com/learning-hub/author/mudit-singh/",
+            "source_name": "TestMu AI - Author bio: Mudit Singh",
+            "supports": "Mudit Singh — background",
+            "evidence": "holds a B.Tech in Computer Science from Jaypee Institute of Information Technology.",
+            "date_checked": "2026-12-07"
+          },
+          {
+            "url": "https://www.testmuai.com/learning-hub/author/mudit-singh/",
+            "source_name": "TestMu AI - Author bio: Mudit Singh",
+            "supports": "Mudit Singh — background",
+            "evidence": "He brings over 15 years of experience building and marketing software products",
+            "date_checked": "2026-12-07"
+          }
+        ]
       }
     ],
     "contacts": [
@@ -2322,11 +2805,27 @@
       {
         "name": "Navaneeth Padanna Kalathil",
         "designation": "Founder and CEO",
-        "background": null,
+        "background": "Previously worked with enterprise clients as a consultant and as a Ruby developer building internal tools.",
         "linkedin_url": null,
         "other_links": [],
         "source_url": "https://techcrunch.com/2023/02/02/tooljet-an-open-source-low-code-app-builder-wants-to-help-companies-do-more-with-less/",
-        "evidence": "ToolJet founder and CEO Navaneeth Padanna Kalathil explained to TechCrunch."
+        "evidence": "ToolJet founder and CEO Navaneeth Padanna Kalathil explained to TechCrunch.",
+        "background_sources": [
+          {
+            "url": "https://blog.tooljet.com/building-and-launching-tooljet/",
+            "source_name": "ToolJet Blog - Building and launching ToolJet",
+            "supports": "Navaneeth Padanna Kalathil — background",
+            "evidence": "Before I started working on ToolJet, I had worked with a few enterprise clients as a consultant.",
+            "date_checked": "2026-12-07"
+          },
+          {
+            "url": "https://opensource.com/article/22/10/tooljet-open-source-journey",
+            "source_name": "Opensource.com - Our open source startup journey (by Navaneeth PK)",
+            "supports": "Navaneeth Padanna Kalathil — background",
+            "evidence": "As a Ruby developer, I primarily used ActiveAdmin and RailsAdmin to build internal tools.",
+            "date_checked": "2026-12-07"
+          }
+        ]
       }
     ],
     "contacts": [
@@ -2468,11 +2967,27 @@
       {
         "name": "Vara Kumar Namburu",
         "designation": "Co-founder & Chief Executive Officer",
-        "background": null,
+        "background": "Previously worked as a System Architect at Huawei Technologies, where he met Khadim Batti; the two then started SearchEnabler, an SEO platform for small and mid-sized businesses.",
         "linkedin_url": null,
         "other_links": [],
         "source_url": "https://whatfix.com/about-us/",
-        "evidence": "Vara Kumar is the co-founder and CEO at Whatfix, driving innovation and strategic growth for the company."
+        "evidence": "Vara Kumar is the co-founder and CEO at Whatfix, driving innovation and strategic growth for the company.",
+        "background_sources": [
+          {
+            "url": "https://www.unite.ai/vara-kumar-namburu-co-founder-and-head-of-rd-whatfix-interview-series/",
+            "source_name": "Unite.AI - Vara Kumar Namburu, Co-Founder and Head of R&D, Whatfix - Interview Series",
+            "supports": "Vara Kumar Namburu — background",
+            "evidence": "My career began at Huawei Technologies, where I worked as a System Architect and met my future co-founder, Khadim Batti.",
+            "date_checked": "2026-12-07"
+          },
+          {
+            "url": "https://www.unite.ai/vara-kumar-namburu-co-founder-and-head-of-rd-whatfix-interview-series/",
+            "source_name": "Unite.AI - Vara Kumar Namburu, Co-Founder and Head of R&D, Whatfix - Interview Series",
+            "supports": "Vara Kumar Namburu — background",
+            "evidence": "Our first venture together was SearchEnabler, an SEO platform for small and mid-sized businesses.",
+            "date_checked": "2026-12-07"
+          }
+        ]
       }
     ],
     "contacts": [],
@@ -2570,29 +3085,70 @@
       {
         "name": "Raghu Ravinutala",
         "designation": "Chief Executive Officer & Co-founder",
-        "background": null,
+        "background": "Previously worked at Texas Instruments for three years, then Magma Design Automation; was at Broadcom in 2014.",
         "linkedin_url": null,
         "other_links": [],
         "source_url": "https://yellow.ai/about-us/",
-        "evidence": "Chief Executive Officer & Co-founder Raghu Ravinutala"
+        "evidence": "Chief Executive Officer & Co-founder Raghu Ravinutala",
+        "background_sources": [
+          {
+            "url": "https://pulse2.com/yellow-ai-profile-raghu-ravinutala-interview/amp/",
+            "source_name": "Pulse 2.0 - Yellow.ai: Empowering Enterprises To Create Memorable Customer Conversations (interview)",
+            "supports": "Raghu Ravinutala — background",
+            "evidence": "After three fulfilling years at Texas Instruments, I moved on to Magma Design Automation.",
+            "date_checked": "2026-12-07"
+          },
+          {
+            "url": "https://india.entrepreneur.com/technology/using-artificial-intelligence-this-start-up-is-helping/351348",
+            "source_name": "Entrepreneur India - Using Artificial Intelligence, This Start-Up Is Helping Enterprises Connect Better",
+            "supports": "Raghu Ravinutala — background",
+            "evidence": "During conversations that started in 2014, when Ravinutala was at Broadcom and Gollareddy at Myntra,",
+            "date_checked": "2026-12-07"
+          }
+        ]
       },
       {
         "name": "Jaya Kishore Reddy",
         "designation": "Chief Product Officer & Co-founder",
-        "background": null,
+        "background": "Was at Myntra in 2014, when the conversations that led to the company began.",
         "linkedin_url": null,
         "other_links": [],
         "source_url": "https://yellow.ai/about-us/",
-        "evidence": "Chief Product Officer & Co-founder Jaya Kishore Reddy"
+        "evidence": "Chief Product Officer & Co-founder Jaya Kishore Reddy",
+        "background_sources": [
+          {
+            "url": "https://india.entrepreneur.com/technology/using-artificial-intelligence-this-start-up-is-helping/351348",
+            "source_name": "Entrepreneur India - Using Artificial Intelligence, This Start-Up Is Helping Enterprises Connect Better",
+            "supports": "Jaya Kishore Reddy — background",
+            "evidence": "During conversations that started in 2014, when Ravinutala was at Broadcom and Gollareddy at Myntra,",
+            "date_checked": "2026-12-07"
+          }
+        ]
       },
       {
         "name": "Rashid Khan",
         "designation": "Chief Marketing Officer & Head of IR and Co-founder",
-        "background": null,
+        "background": "Earned a Bachelor's Degree in Computer Science and Engineering from NIT Warangal in 2015; previously worked at EdgeVerve Systems building IoT-based backends.",
         "linkedin_url": null,
         "other_links": [],
         "source_url": "https://yellow.ai/about-us/",
-        "evidence": "Chief Marketing Officer & Head of IR and Co-founder Rashid Khan"
+        "evidence": "Chief Marketing Officer & Head of IR and Co-founder Rashid Khan",
+        "background_sources": [
+          {
+            "url": "https://india.entrepreneur.com/entrepreneurs/artificial-intelligence-take-over/444639",
+            "source_name": "Entrepreneur India - Artificial Intelligence Take-Over: Rashid Khan",
+            "supports": "Rashid Khan — background",
+            "evidence": "Rashid started working with EdgeVerve Systems where he was working on building IoT based backends.",
+            "date_checked": "2026-12-07"
+          },
+          {
+            "url": "https://india.entrepreneur.com/entrepreneurs/artificial-intelligence-take-over/444639",
+            "source_name": "Entrepreneur India - Artificial Intelligence Take-Over: Rashid Khan",
+            "supports": "Rashid Khan — background",
+            "evidence": "Completing his Bachelor’s Degree in Computer Science and Engineering in 2015 from NIT Warangal,",
+            "date_checked": "2026-12-07"
+          }
+        ]
       }
     ],
     "contacts": [
